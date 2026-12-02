@@ -41,10 +41,18 @@ import numpy as np
 
 from . import orca
 from .geometry import Geometry, read_xyz
-from .steps import STD_STATE_KJ, Reaction, _read_json, _write_json, reference_names
+from .steps import STD_STATE_KJ, Reaction, _read_json, _write_json, frag_G, reference_names
+from .symmetry import correction_kj
 from .units import kj
 
 SUB = "04_explicit_water"
+EH_KJ = 2625.499639
+
+
+def gsym(rx: Reaction, o: dict) -> float:
+    """G (Eh) of one optimized cluster with the symmetry-number and mirror-image correction (pipeline/symmetry.py,
+    J. Picione 2026-12-01; the cut for "chiral" is 0.1 Å). ORCA's value stays in the JSON as G_eh."""
+    return o["G_eh"] + correction_kj(rx.root, f"{o['dir']}/{o['job']}.out") / EH_KJ
 OH, HOH = 0.96, np.radians(104.5)
 DIST = {"O": 2.75, "N": 2.95, "C": 3.15}           # acceptor···O(water) at the start, Å
 CONE = {("O", 1): 55, ("O", 2): 65, ("O", 3): 70,  # half-angle of the cone around the acceptor's lone-pair axis, °
@@ -393,7 +401,7 @@ def run(rx: Reaction, now: bool, not_before: str | None = None, hard_stop: str |
         for sp in ARRANGEMENTS:
             rows = [r for r in res["opt"].values() if r["species"] == sp and r["n"] == n and r.get("usable")]
             if rows:
-                res["kept"][f"{sp}_w{n}"] = min(rows, key=lambda r: r["G_eh"])["name"]
+                res["kept"][f"{sp}_w{n}"] = min(rows, key=lambda r: gsym(rx, r))["name"]
             else:
                 res["not_kept"][f"{sp}_w{n}"] = "no usable structure"
                 print(f"{time.strftime('%H:%M')} no usable {sp}·(H2O){n}; n = {n} has no single points", flush=True)
@@ -478,6 +486,19 @@ def progress(rx: Reaction, res: dict, man: dict, final: bool = False) -> None:
 
 # ------------------------------------------------------------------ analysis
 def analyse(rx: Reaction, res: dict) -> None:
+    res["rows"] = table_rows(rx, res, res["kept"], res["sp"])
+    rows = res["rows"]
+    res["measured"] = {"dG_TS_1M_kJ": 69.6, "dG_rxn_1M_kJ": 10.5}
+    done_n = [n for n in (1, 2, 3) if rows and rows[-1].get(f"n{n}")]
+    res["contacts"] = {k: contacts(rx.root / res["opt"][v]["dir"] / f"{res['opt'][v]['job']}.xyz", k.split('_w')[0])
+                       for k, v in res["kept"].items() if int(k.split("_w")[1]) in done_n}
+
+
+def table_rows(rx: Reaction, res: dict, kept: dict, sp_all: dict, extra_kj: dict | None = None) -> list[dict]:
+    """ΔG‡ and ΔrG per level and n for the kept arrangements `kept` and single points `sp_all`. Free energies with the
+    symmetry-number and mirror-image correction (J. Picione, 2026-12-01); `extra_kj` = {structure name: kJ/mol}
+    adds a further shift (used for the note on Table S4: the kept TS clusters counted as chiral)."""
+    extra_kj = extra_kj or {}
     frag = _read_json(rx.root / "01_ts/fragments.json")
     diag = _read_json(rx.root / "01_ts/diagnostics.json")
     reac, _ = reference_names(rx, frag)
@@ -489,25 +510,90 @@ def analyse(rx: Reaction, res: dict) -> None:
         base = next(r for r in diag["rows"] if r["level"] == lv)
         row = {"level": lv, "n0": {"dG_TS_1M_kJ": base["dG_TS_vs_separated_1M_kJ"], "dG_rxn_1M_kJ": base["dG_reaction_1M_kJ"]}}
         Eac = frag[ac]["E_eh"] if lv == wl else diag["energies_eh"][lv][ac]
-        Gac = Eac + frag[ac]["G_eh"] - frag[ac]["E_eh"]
+        Gac = Eac + frag_G(rx, frag, ac) - frag[ac]["E_eh"]
         for n in (1, 2, 3):
             keys = [f"{sp}_w{n}" for sp in ARRANGEMENTS]
-            if not all(k in res.get("kept", {}) and (lv == wl or k in res["sp"].get(lv, {})) for k in keys):
+            if not all(k in kept and (lv == wl or k in sp_all.get(lv, {})) for k in keys):
                 row[f"n{n}"] = None                     # not complete (order by n; J. Picione 2026-11-26)
                 continue
             G = {}
             for sp in ARRANGEMENTS:
-                o = res["opt"][res["kept"][f"{sp}_w{n}"]]
-                E = o["E_eh"] if lv == wl else res["sp"][lv][f"{sp}_w{n}"]["E_eh"]
-                G[sp] = E + o["G_eh"] - o["E_eh"]
+                o = res["opt"][kept[f"{sp}_w{n}"]]
+                E = o["E_eh"] if lv == wl else sp_all[lv][f"{sp}_w{n}"]["E_eh"]
+                G[sp] = E + gsym(rx, o) - o["E_eh"] + extra_kj.get(o["name"], 0.0) / EH_KJ
             row[f"n{n}"] = {"dG_TS_1M_kJ": kj(G["ts"] - G["cyanide"] - Gac) - STD_STATE_KJ,
                             "dG_rxn_1M_kJ": kj(G["alkoxide"] - G["cyanide"] - Gac) - STD_STATE_KJ}
         rows.append(row)
-    res["rows"] = rows
-    res["measured"] = {"dG_TS_1M_kJ": 69.6, "dG_rxn_1M_kJ": 10.5}
-    done_n = [n for n in (1, 2, 3) if rows and rows[-1].get(f"n{n}")]
-    res["contacts"] = {k: contacts(rx.root / res["opt"][v]["dir"] / f"{res['opt'][v]['job']}.xyz", k.split('_w')[0])
-                       for k, v in res["kept"].items() if int(k.split("_w")[1]) in done_n}
+    return rows
+
+
+def reanalyse(rx: Reaction) -> dict:
+    """Files only (J. Picione, 2026-12-01): kept arrangements re-chosen with the symmetry-corrected G, table rebuilt
+    (and the earlier n = 3 reference column of the retry), explicit_water.md and card_section.md rewritten. Stops if a
+    kept arrangement changes, since its single points at the other levels would not exist."""
+    out_json = rx.root / SUB / "explicit_water.json"
+    res = _read_json(out_json)
+    for key in res["kept"]:
+        sp, n = key.split("_w")
+        rows = [r for r in res["opt"].values() if r["species"] == sp and r["n"] == int(n) and r.get("usable")]
+        best = min(rows, key=lambda r: gsym(rx, r))["name"]
+        if best != res["kept"][key]:
+            raise SystemExit(f"{key}: kept arrangement changes ({res['kept'][key]} -> {best}); stopped, nothing written")
+    analyse(rx, res)
+    rt = res.get("retry")
+    if rt:
+        sp_b = {lv: dict(d, cyanide_w3=rt["before"]["sp_cyanide_w3"][lv]) for lv, d in res["sp"].items()}
+        rt["before"]["rows"] = table_rows(rx, res, rt["before"]["kept"], sp_b)
+    res["sym_corr_kJ"] = {k: correction_kj(rx.root, f"{o['dir']}/{o['job']}.out") for k, o in res["opt"].items()
+                          if o.get("G_eh") is not None}
+    res["free_energies"] = ("ORCA's G (G_eh) with the symmetry-number and mirror-image correction of "
+                            "00_inputs/symmetry.toml (J. Picione, 2026-12-01); sym_corr_kJ lists it per structure")
+    _write_json(out_json, res)
+    write_md(rx, res)
+    card_section(rx)
+    return res
+
+
+def _level_order(rows: list[dict]) -> list[dict]:
+    """Working level, M06-2X/ma-def2-TZVP, DLPNO-CCSD(T), B3LYP (the order of the note on Table S4)."""
+    key = lambda r: (0 if r["level"].endswith("(working)") else 1 if r["level"].startswith("M06-2X")
+                     else 2 if r["level"].startswith("DLPNO") else 3)
+    return sorted(rows, key=key)
+
+
+def chiral_note(rx: Reaction, res: dict) -> str:
+    """Note for Table S4 (J. Picione, 2026-12-01): the kept TS clusters whose mirror distance lies below the 0.1 Å cut
+    but above the 0.01 Å tolerance are treated as achiral; the barriers if they were counted as chiral."""
+    from .symmetry import CHIRAL_CUT_A, TOL_A, entry
+    names = {}
+    for n in (1, 2, 3):
+        o = res["opt"][res["kept"][f"ts_w{n}"]]
+        e = entry(rx.root, f"{o['dir']}/{o['job']}.out")
+        if not e["chiral"] and e["mirror_distance_A"] > TOL_A:
+            names[n] = (o["name"], o["arr"], e["mirror_distance_A"])
+    if not names:
+        return ""
+    rt2 = 8.314462618e-3 * 298.15 * np.log(2.0)
+    alt = _level_order(table_rows(rx, res, res["kept"], res["sp"], {v[0]: -rt2 for v in names.values()}))
+    parts = [f"the n = {n} barrier would be " + " / ".join(f"{r[f'n{n}']['dG_TS_1M_kJ']:.1f}" for r in alt) + " kJ/mol"
+             for n in names]
+    kept = " and ".join(f"n = {n} ({a}, {d:.3f} Å)" for n, (_, a, d) in names.items())
+    band = []                                        # other clusters between the tolerance and 0.2 Å (not kept)
+    for k, o in sorted(res["opt"].items()):
+        if o.get("G_eh") is None or k in [v[0] for v in names.values()]:
+            continue
+        e = entry(rx.root, f"{o['dir']}/{o['job']}.out")
+        if TOL_A < e["mirror_distance_A"] < 0.2:
+            status = "kept" if res["kept"].get(f"{o['species']}_w{o['n']}") == k else "not kept"
+            band.append(f"{o['species']}·(H₂O){o['n']} {o['arr']} ({e['mirror_distance_A']:.3f} Å, {status})")
+    other = (f"; among the other clusters only {', '.join(band)} lies in between" if band else "")
+    return (f"**Mirror images in this table.** This is the only place where the {CHIRAL_CUT_A:.1f} Å cut for a "
+            f"chiral structure matters. The kept transition-state clusters for {kept} have mirror images closer than "
+            f"{CHIRAL_CUT_A:.1f} Å and are treated as achiral: the two mirror images are closer than the thermal motion "
+            "of the soft modes, so they are one well, not two (outside this test every structure lies below 0.01 Å or "
+            f"above 0.2 Å{other}). If {'both were' if len(names) > 1 else 'it were'} counted as chiral, "
+            + " and ".join(parts) + " (working level / M06-2X/ma-def2-TZVP / DLPNO-CCSD(T)/ma-def2-TZVP / "
+            "B3LYP/ma-def2-TZVP).")
 
 
 def contacts(xyz: Path, sp: str) -> list[dict]:
@@ -555,6 +641,9 @@ def write_md(rx: Reaction, res: dict) -> None:
                                                           for k in ("n0", "n1", "n2", "n3")) + " |"
                      + (f" {fm(old[r['level']]['n3'][key])} |" if changed else ""))
         L += [f"| Measured | {fm(meas)} | | | |" + (" |" if changed else ""), ""]
+    note = chiral_note(rx, res)                      # J. Picione, 2026-12-01
+    if note:
+        L += [note, ""]
     L += [reading_sentence(res), ""]
     if rt:
         o_new = {k: res["opt"][k] for k in RETRY}
@@ -706,12 +795,18 @@ def reading_sentence(res: dict) -> str:
             f"to {n3:+.1f} kJ/mol at n = 3, still above the measured +10.5 kJ/mol and not yet levelled off.")
 
 
+def _symdiff(res: dict, a: str, b: str) -> float:
+    """Symmetry correction of structure a minus that of b (kJ/mol), as stored by reanalyse."""
+    c = res.get("sym_corr_kJ", {})
+    return c.get(a, 0.0) - c.get(b, 0.0)
+
+
 def why_sentence(res: dict) -> str:
     """One sentence: why the earlier n = 3 reference was replaced."""
     rt, o = res["retry"], res["opt"]
     old, new = rt["before"]["kept"]["cyanide_w3"], rt["kept_cyanide_w3"]
     first = abs(rt["before"]["opt"][new]["imaginary_cm"][0])
-    dG = (o[old]["G_eh"] - o[new]["G_eh"]) * 2625.49962
+    dG = (o[old]["G_eh"] - o[new]["G_eh"]) * 2625.49962 + _symdiff(res, old, new)
     lo = res["lowest_freqs"][new]["lowest_cm"]
     a, b = old.split("_")[-1], new.split("_")[-1]
     return (f"The earlier n = 3 reference, cyanide·(H₂O)3 {a} (last column), was replaced because {b}, which still had "
@@ -731,7 +826,7 @@ def card_section(rx: Reaction) -> str:
     energy = md.split("\n\n", 1)[1].split("\n\n**Reading.**", 1)[0]
     hb = "**Lowest structures" + md.split("**Lowest structures", 1)[1].split("\n\n**Lowest frequency", 1)[0]
     hb = re.sub(r" \(-(\d+i cm)", r" (\1", hb)
-    rel = lambda a, b: ((o[a]["E_eh"] - o[b]["E_eh"]) * EH, (o[a]["G_eh"] - o[b]["G_eh"]) * EH)
+    rel = lambda a, b: ((o[a]["E_eh"] - o[b]["E_eh"]) * EH, (o[a]["G_eh"] - o[b]["G_eh"]) * EH + _symdiff(e, a, b))
     kj = lambda x: f"{x:.1f} kJ/mol ({x * K:.1f} kcal/mol)"
     dE_cc, dG_cc = rel("cyanide_w2_CC", "cyanide_w2_NC")
     dE_ncc, dG_ncc = rel("cyanide_w3_NCC", "cyanide_w3_NNC")
@@ -773,6 +868,8 @@ def main() -> None:
         run(rx, "--now" in a, opt("--not-before"), opt("--hard-stop"))
     elif cmd == "md":
         write_md(rx, _read_json(rx.root / SUB / "explicit_water.json"))
+    elif cmd == "reanalyse":
+        reanalyse(rx)
     elif cmd == "retry":
         retry(rx)
     elif cmd == "card_section":

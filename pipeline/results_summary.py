@@ -35,6 +35,7 @@ import numpy as np
 from .geometry import read_xyz_frames
 from .path_quality import region
 from .steps import Reaction, reference_names
+from .symmetry import CHIRAL_CUT_A, REFERENCE, correction_kj, entry
 from .thermo import atom, orca_block
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,6 +107,38 @@ def geom(p: Path):
     return read_xyz_frames(x if x.exists() else p.parent / "start.xyz")[-1]
 
 
+def sym_sentence(R: Path, outs: dict, symc: dict, used: list) -> str:
+    """The convention paragraph of the summary, naming the species whose free energy it changes."""
+    used = [k for k in dict.fromkeys(used) if k in outs]
+    head = ("**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., "
+            "Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's "
+            "plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA "
+            "the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately "
+            f"(chiral: its mirror image lies more than {CHIRAL_CUT_A:.1f} Å, all-atom RMSD, from it). ")
+    def what(k):
+        e = entry(R, outs[k])
+        bits = []
+        if e["sigma"] != e["orca_sigma"]:
+            bits.append(f"σ = {e['sigma']} (ORCA: {e['orca_point_group']}, σ = {e['orca_sigma']})")
+        if e["chiral"]:
+            bits.append(f"chiral (mirror image {e['mirror_distance_A']:.2f} Å away)")
+        return f"{nice(k)}: {', '.join(bits)}, {kj(symc[k], 2, True)}"
+    nz = [k for k in used if abs(symc[k]) > 1e-9]
+    cz = [k for k in used if abs(symc[k]) < 1e-9 and entry(R, outs[k])["chiral"]]
+    if nz and all(abs(symc[k] - symc[nz[0]]) < 1e-9 for k in nz) and len(nz) == len(used):
+        txt = (f"Here every structure is chiral (mirror images {min(entry(R, outs[k])['mirror_distance_A'] for k in used):.2f}"
+               f" Å or more away) and has σ = 1, so each free energy moves by {kj(symc[nz[0]], 2, True)} and the "
+               "correction cancels in every difference.")
+    elif nz:
+        txt = "Changed here: " + "; ".join(what(k) for k in nz) + "."
+    else:
+        txt = "No free energy changes here."
+    if cz:
+        txt += (" Unchanged although chiral: " + ", ".join(nice(k) for k in cz) + " (σ = 2 with two mirror images, "
+                "the same count as ORCA's σ = 1).")
+    return head + txt
+
+
 def main(rxname: str, out: str) -> None:
     rx = Reaction.load(ROOT / "reactions" / rxname)
     R = rx.root
@@ -160,6 +193,12 @@ def main(rxname: str, out: str) -> None:
             a = atom(sym[0], 1)
             assert abs(a["G_minus_E_kJ"] - gk) < 0.01, (k, a["G_minus_E_kJ"], gk)
             th[k] = {"H_minus_E_kJ": a["H_minus_E_kJ"], "G_minus_E_kJ": gk}
+    # symmetry numbers and mirror images (J. Picione, 2026-12-01; pipeline/symmetry.py, 00_inputs/symmetry.toml):
+    # G = G(ORCA) + RT ln(σ/σ_ORCA) − RT ln 2 if chiral; H unchanged
+    symc = {k: correction_kj(R, p) for k, p in outs.items()}
+    for k, c in symc.items():
+        th[k]["G_minus_E_kJ"] += c
+        Gwork[k] += c / EH
     E = {None: Ework, **{lv: {**diag["energies_eh"][lv], **{k: v["sp"][lv] for k, v in zc.items()}}
                          for _, lv, _ in LEVELS[1:]}}
     zoff = uni and react[0] != "reactant_complex"      # the zero is not the form the path reaches
@@ -290,6 +329,8 @@ def main(rxname: str, out: str) -> None:
     w("**Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. " + zt +
       " ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) "
       "to the electronic energy of the level named. ΔH needs no standard-state term.")
+    w("")
+    w(sym_sentence(R, outs, symc, ["ts", "reactant_complex", "product_complex"] + react + prods + refs_other + list(zc)))
     w("")
     if any(v != "final" for v in status.values()):
         w("**Draft.** " + "; ".join(f"{nm}: {status[lv]}" for nm, lv, _ in LEVELS if status[lv] != "final")
@@ -672,8 +713,10 @@ def main(rxname: str, out: str) -> None:
     if notes.get("limitations"):
         w("Limitations recorded for this comparison (card notes, `00_inputs/card_notes.toml`):")
         w("")
-        for x in notes["limitations"]:
+        for i, x in enumerate(notes["limitations"], start=1):
             w(f"- {x}")
+            if str(i) in snotes.get("limitation_notes", {}):    # dated note under a limitation (summary_notes.toml)
+                w(f"  _{snotes['limitation_notes'][str(i)]}_")
         w("")
 
     # ---- 8. job times

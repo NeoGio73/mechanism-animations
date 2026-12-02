@@ -11,6 +11,8 @@
 
 ΔG adds the M06-2X-D3(0)/ma-def2-SVP thermal corrections (298.15 K, quasi-RRHO) to each level's electronic energies; there is one molecule throughout, so no standard-state correction applies.
 
+Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because its two mirror images count separately. Every structure here is chiral, so the mirror-image term cancels in every difference.
+
 ## Measured value
 
 None for this direction: the 3-methyl-2-butyl cation has not been observed directly.

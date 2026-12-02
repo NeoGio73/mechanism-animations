@@ -11,6 +11,8 @@
 
 ΔG adds the M06-2X-D3(0)/ma-def2-SVP thermal corrections (298.15 K, quasi-RRHO) to each level's electronic energies; there is one molecule throughout, so no standard-state correction applies.
 
+Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because its two mirror images count separately. Every structure here is chiral, so the mirror-image term cancels in every difference.
+
 ## Comparison with the measurement at 135 K
 
 ΔG‡ at 135 K, from the lowest conformer of the cation (`01_ts/rotamer_zero.json`; same thermal model as at 298.15 K). Measured: 13.0 ± 0.4 kJ/mol (3.1 ± 0.1 kcal/mol), from ¹³C NMR line broadening in a superacid solution (SO₂ClF/SO₂F₂), 135 K.

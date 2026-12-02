@@ -137,6 +137,34 @@ def _read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def frag_out(name: str, frag: dict) -> str:
+    """The ORCA output of a separated species, relative to the reaction folder."""
+    return f"01_ts/fragments/{name}/{frag[name].get('job', name)}.out"
+
+
+def end_out(ep: dict, key: str) -> str:
+    """The ORCA output of an IRC end minimum (endpoints.json entry), relative to the reaction folder."""
+    return Path(ep[key]["xyz"]).with_suffix(".out").as_posix()
+
+
+def ts_out(rx: "Reaction") -> str:
+    return Path(f"{rx.ts_stem()}.out").relative_to(rx.root).as_posix()
+
+
+def sym_eh(rx: "Reaction", out: str, T: float = 298.15) -> float:
+    """Symmetry-number and mirror-image correction of one species' free energy, in Eh (pipeline/symmetry.py; the
+    rule of J. Picione, 2026-12-01: RT ln(σ/σ_ORCA) − RT ln 2 if chiral)."""
+    from .symmetry import correction_kj
+    from .thermo import EH_KJ
+    return correction_kj(rx.root, out, T) / EH_KJ
+
+
+def frag_G(rx: "Reaction", frag: dict, name: str) -> float | None:
+    """Working-level G (Eh) of a separated species with the symmetry correction; None without a free energy."""
+    g = frag[name].get("G_eh")
+    return None if g is None else g + sym_eh(rx, frag_out(name, frag))
+
+
 def reference_names(rx: "Reaction", frag: dict) -> tuple[list[str], list[str]]:
     """Separated reactants and products that define the energy zero (rule of J. Picione, 2026-11-17): each species
     is represented by its lowest-energy conformer by free energy at the working level, chosen among the species itself
@@ -156,7 +184,7 @@ def reference_names(rx: "Reaction", frag: dict) -> tuple[list[str], list[str]]:
         if missing:
             raise RuntimeError(f"reference conformers {missing} of {n} have no working-level free energy yet; "
                                "run the fragments step first")
-        return min(cands, key=lambda c: frag[c]["G_eh"])
+        return min(cands, key=lambda c: frag_G(rx, frag, c))     # G with the symmetry correction (2026-12-01)
 
     reac = [pick(n) for n, v in frag.items() if v["role"] == "reactants"]
     prod = [pick(n) for n, v in frag.items() if v["role"] == "products"]
@@ -742,9 +770,10 @@ def barriers(rx: Reaction) -> dict:
                                  "rule": "lowest-energy conformer by working-level free energy (J. Picione 2026-11-17)"},
            "labels": {"working": rx.level(), "sp": rx.level(sp=True)},
            "working": table(E_svp), "sp": table(sp)}
-    G = {n: v["G_eh"] for n, v in frag.items()}
-    G.update(ts=tsj["G_eh"], reactant_complex=ep["reactant_complex"]["G_eh"],
-             product_complex=ep["product_complex"]["G_eh"])
+    G = {n: frag_G(rx, frag, n) for n in frag}                     # symmetry-corrected (2026-12-01)
+    G.update(ts=tsj["G_eh"] + sym_eh(rx, ts_out(rx)),
+             reactant_complex=ep["reactant_complex"]["G_eh"] + sym_eh(rx, end_out(ep, "reactant_complex")),
+             product_complex=ep["product_complex"]["G_eh"] + sym_eh(rx, end_out(ep, "product_complex")))
     if all(v is not None for v in G.values()):
         out["working_gibbs_298K_1atm"] = table(G)
     _write_json(rx.root / "02_irc" / "barriers.json", out)
@@ -781,21 +810,7 @@ def diagnostics(rx: Reaction) -> None:
 
     Free-energy barriers use the working-level thermal corrections (G - E at the working level)
     and the 1 atm → 1 M standard-state correction for the bimolecular step."""
-    frag = _read_json(rx.root / "01_ts/fragments.json")
-    tsj = _read_json(rx.root / "01_ts/ts.json")
-    ep = _read_json(rx.root / "02_irc/endpoints.json")
-    reac, prod = reference_names(rx, frag)
-    gcorr = {n: v["G_eh"] - v["E_eh"] for n, v in frag.items() if v["G_eh"] is not None}
-    gcorr["ts"] = tsj["G_eh"] - tsj["E_eh"]
-    for k in ("reactant_complex", "product_complex"):
-        gcorr[k] = ep[k]["G_eh"] - ep[k]["E_eh"]
-
-    levels = [{"label": rx.level().replace("/", "_") + " (working)", "E": {
-        **{n: v["E_eh"] for n, v in frag.items()}, "ts": tsj["E_eh"],
-        "reactant_complex": ep["reactant_complex"]["E_eh"],
-        "product_complex": ep["product_complex"]["E_eh"]}}]
-    levels.append({"label": rx.level(sp=True).replace("/", "_") + " (protocol)",
-                   "E": _read_json(rx.root / "01_ts/sp_tzvp.json")})
+    levels = _base_levels(rx)
     for lv in rx.cfg.get("diagnostic_levels", []):
         E = {}
         for name, (xyz, q, m) in _stationary_points(rx).items():
@@ -811,6 +826,41 @@ def diagnostics(rx: Reaction) -> None:
             E[name] = r.energy_eh
         if E:
             levels.append({"label": lv["label"], "E": E})
+    diagnostics_table(rx, levels)
+
+
+def _base_levels(rx: Reaction) -> list[dict]:
+    """Working level (stored optimization energies) and protocol level (01_ts/sp_tzvp.json)."""
+    frag = _read_json(rx.root / "01_ts/fragments.json")
+    tsj = _read_json(rx.root / "01_ts/ts.json")
+    ep = _read_json(rx.root / "02_irc/endpoints.json")
+    return [{"label": rx.level().replace("/", "_") + " (working)", "E": {
+                **{n: v["E_eh"] for n, v in frag.items()}, "ts": tsj["E_eh"],
+                "reactant_complex": ep["reactant_complex"]["E_eh"],
+                "product_complex": ep["product_complex"]["E_eh"]}},
+            {"label": rx.level(sp=True).replace("/", "_") + " (protocol)",
+             "E": _read_json(rx.root / "01_ts/sp_tzvp.json")}]
+
+
+def diagnostics_files(rx: Reaction) -> None:
+    """Rebuild 01_ts/diagnostics.json and .md from energies already on disk (no ORCA job): the working and protocol
+    levels from the stored JSON files, the other levels from diagnostics.json's own energies_eh."""
+    old = _read_json(rx.root / "01_ts/diagnostics.json")
+    levels = _base_levels(rx) + [{"label": k, "E": v} for k, v in old["energies_eh"].items()]
+    diagnostics_table(rx, levels)
+
+
+def diagnostics_table(rx: Reaction, levels: list[dict]) -> None:
+    """Barrier table per level. Free energies: the working-level thermal correction (G − E) of each species with the
+    symmetry-number and mirror-image correction (pipeline/symmetry.py; J. Picione, 2026-12-01)."""
+    frag = _read_json(rx.root / "01_ts/fragments.json")
+    tsj = _read_json(rx.root / "01_ts/ts.json")
+    ep = _read_json(rx.root / "02_irc/endpoints.json")
+    reac, prod = reference_names(rx, frag)
+    gcorr = {n: frag_G(rx, frag, n) - v["E_eh"] for n, v in frag.items() if v["G_eh"] is not None}
+    gcorr["ts"] = tsj["G_eh"] - tsj["E_eh"] + sym_eh(rx, ts_out(rx))
+    for k in ("reactant_complex", "product_complex"):
+        gcorr[k] = ep[k]["G_eh"] - ep[k]["E_eh"] + sym_eh(rx, end_out(ep, k))
 
     rows = []
     for lv in levels:
@@ -1134,7 +1184,9 @@ def profile(rx: Reaction) -> None:
                     ref[role] = "separated molecules"
                 continue
             e_frag = e_reac if role == "reactants" else e_prod
-            g_frag = frag[(reac_ref if role == "reactants" else prod_ref)[0]]["G_eh"]
+            # both G with the symmetry-number and mirror-image correction (J. Picione, 2026-12-01)
+            g_end += sym_eh(rx, end_out(ep, key))
+            g_frag = frag_G(rx, frag, (reac_ref if role == "reactants" else prod_ref)[0])
             if g_end < g_frag - 1e-9:
                 print(f"NOTE optimized IRC end ({key}) lies {kj(g_frag - g_end):.2f} kJ/mol below the "
                       f"reference {role[:-1]} in G: a lower conformer; it is the zero/reference")
@@ -1363,4 +1415,4 @@ def from_stationary(rx: Reaction) -> None:
 
 STEPS = {"profile_levels": profile_levels, "from_stationary": from_stationary, "fragments": fragments, "ts": ts, "irc": irc, "endpoints": endpoints,
          "singlepoints": singlepoints, "barriers": barriers, "profile": profile,
-         "diagnostics": diagnostics, "path_singlepoints": path_singlepoints}
+         "diagnostics": diagnostics, "diagnostics_files": diagnostics_files, "path_singlepoints": path_singlepoints}

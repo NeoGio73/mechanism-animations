@@ -12,7 +12,8 @@ level a single point with the production input on the same geometry, run here, s
 Every new output is read back: ORCA must print "Radius for Br used is ... 2.6000 Ang." or the script stops.
 
 Output: <rx>/03_br_radius/<level>/<name>/ (jobs), <rx>/03_br_radius/br_radius.json and br_radius.md.
-Usage: python -X utf8 -m pipeline.br_radius_check <reaction folder> [--test]
+Usage: python -X utf8 -m pipeline.br_radius_check <reaction folder> [--test | --report]
+  --report: no ORCA job; rebuild the rows and br_radius.md from br_radius.json and 01_ts/diagnostics.json.
   --test: the bromide jobs at the working level only (both radii), radius lines printed.
 """
 import json
@@ -113,10 +114,20 @@ def main() -> None:
     if test:
         return
 
-    # barriers and reaction energies, both radii: the production rows plus the shift from the Br-containing species
+    rebuild_rows(rx, res, [lv["label"] for lv in levels], diag)
+    _write_json(out_json, res)
+    write_md(rx, res)
+    print(json.dumps(res["rows"], indent=1, ensure_ascii=False))
+
+
+def rebuild_rows(rx: Reaction, res: dict, labels: list[str], diag: dict) -> None:
+    """Barriers and reaction energies, both radii: the production rows of 01_ts/diagnostics.json (free energies with
+    the symmetry-number and mirror-image correction since 2026-12-01) plus the shift from the Br-containing species."""
+    frag = _read_json(rx.root / "01_ts/fragments.json")
     reac, prod = reference_names(rx, frag)
     rows = []
-    for lv in levels:
+    for label in labels:
+        lv = {"label": label}
         d = {n: v["delta_kJ"] for n, v in res["levels"][lv["label"]].items()}
         sh = lambda names: sum(d.get(n, 0.0) for n in names)
         base = next(r for r in diag["rows"] if r["level"] == lv["label"])
@@ -130,9 +141,6 @@ def main() -> None:
         rows[-1]["new"] = {k: rows[-1]["std"][k] + s[k] for k in rows[-1]["std"]}
     res["reference_species"] = {"reactants": reac, "products": prod}
     res["rows"] = rows
-    _write_json(out_json, res)
-    write_md(rx, res)
-    print(json.dumps(rows, indent=1, ensure_ascii=False))
 
 
 def _lvname(label: str) -> str:
@@ -204,7 +212,13 @@ def write_md(rx: Reaction, res: dict) -> None:
 
 
 if __name__ == "__main__":
-    if "--md" in sys.argv[2:]:
+    if "--report" in sys.argv[2:]:                      # files only: rows from br_radius.json + diagnostics.json
+        _rx = Reaction.load(Path(sys.argv[1]))
+        _res = _read_json(_rx.root / "03_br_radius" / "br_radius.json")
+        rebuild_rows(_rx, _res, [r["level"] for r in _res["rows"]], _read_json(_rx.root / "01_ts/diagnostics.json"))
+        _write_json(_rx.root / "03_br_radius" / "br_radius.json", _res)
+        write_md(_rx, _res)
+    elif "--md" in sys.argv[2:]:
         _rx = Reaction.load(Path(sys.argv[1]))
         write_md(_rx, _read_json(_rx.root / "03_br_radius" / "br_radius.json"))
     else:

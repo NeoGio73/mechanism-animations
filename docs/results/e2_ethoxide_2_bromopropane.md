@@ -1,8 +1,10 @@
 # Results summary: E2, ethoxide + 2-bromopropane
 
-`EtO⁻ + (CH₃)₂CHBr → CH₂=CHCH₃ + EtOH + Br⁻`, in ethanol (SMD), 298.15 K. Reaction folder `reactions/e2_ethoxide_2_bromopropane_m062x`. Written 2026-11-25 06:27 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
+`EtO⁻ + (CH₃)₂CHBr → CH₂=CHCH₃ + EtOH + Br⁻`, in ethanol (SMD), 298.15 K. Reaction folder `reactions/e2_ethoxide_2_bromopropane_m062x`. Written 2026-12-01 08:20 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
 
 **Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. "Separated reactants" means ethoxide + 2-bromopropane, each optimized on its own (each the conformer lowest in free energy (SI entry 9)). Steps that change the number of molecules use the 1 M standard state (RT ln 24.47 = 7.93 kJ/mol per mole of solute: subtracted for each molecule lost, added for each gained); steps from the reactant complex involve no change in the number of molecules, so no standard-state term applies. ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) to the electronic energy of the level named. ΔH needs no standard-state term.
+
+**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: TS: chiral (mirror image 0.79 Å away), -1.72 kJ/mol (-0.41 kcal/mol); reactant complex: chiral (mirror image 0.77 Å away), -1.72 kJ/mol (-0.41 kcal/mol); product complex: chiral (mirror image 1.09 Å away), -1.72 kJ/mol (-0.41 kcal/mol); ethanol: chiral (mirror image 0.45 Å away), -1.72 kJ/mol (-0.41 kcal/mol).
 
 ## 1. Path
 
@@ -44,16 +46,16 @@
 |---|---|---|---|---|---|
 | ethoxide (`CC[O-]`, job `ethoxide`) | separated reactant | C–C 1.532 Å, C–O 1.377 Å | none | — | — |
 | 2-bromopropane (`CC(C)Br`, job `2-bromopropane`) | separated reactant | C–Br 1.994 Å, C–C 1.513 Å | none | — | — |
-| reactant complex (`reactant_complex_irc`) | reactant end of the path | O–H 2.623 Å, Cβ–H 1.102 Å, Cα–Br 1.997 Å, Cα–Cβ 1.513 Å | none | -9.7 (-2.3) | +29.2 (+7.0) |
-| TS |  | O–H 1.295 Å, Cβ–H 1.348 Å, Cα–Br 2.258 Å, Cα–Cβ 1.441 Å | 1 | +50.0 (+12.0) | +77.6 (+18.5) |
-| product complex (`product_complex_irc`) | product end of the path | O–H 0.969 Å, Cβ–H 2.544 Å, Cα–Br 4.593 Å, Cα–Cβ 1.337 Å | none | -109.9 (-26.3) | -79.4 (-19.0) |
+| reactant complex (`reactant_complex_irc`) | reactant end of the path | O–H 2.623 Å, Cβ–H 1.102 Å, Cα–Br 1.997 Å, Cα–Cβ 1.513 Å | none | -9.7 (-2.3) | +27.4 (+6.6) |
+| TS |  | O–H 1.295 Å, Cβ–H 1.348 Å, Cα–Br 2.258 Å, Cα–Cβ 1.441 Å | 1 | +50.0 (+12.0) | +75.8 (+18.1) |
+| product complex (`product_complex_irc`) | product end of the path | O–H 0.969 Å, Cβ–H 2.544 Å, Cα–Br 4.593 Å, Cα–Cβ 1.337 Å | none | -109.9 (-26.3) | -81.2 (-19.4) |
 | propene (`C=CC`, job `propene`) | separated product | C–C 1.335–1.497 Å | none | — | — |
 | ethanol (`CCO`, job `ethanol`) | separated product | C–C 1.516 Å, C–O 1.421 Å | none | — | — |
 | bromide (`[Br-]`, job `bromide`) | separated product | single atom | none | — | — |
-| propene + ethanol + bromide | separated products | | | -92.6 (-22.1) | -119.3 (-28.5) |
+| propene + ethanol + bromide | separated products | | | -92.6 (-22.1) | -121.0 (-28.9) |
 
 The products are 3 separate molecules (propene + ethanol + bromide); the product complex holds them together at the end of the path. Reaction energies use the separated products.
-Conformer kept on record, not the zero: ethanol_trans (`CCO`) lies -0.08 kJ/mol in E and +0.90 kJ/mol in G from ethanol (SI entry 9).
+Conformer kept on record, not the zero: ethanol_trans (`CCO`) lies -0.08 kJ/mol in E and +2.62 kJ/mol in G from ethanol (SI entry 9).
 The reactant end of the path ended 0.203 Å (RMSD) from the reactant-end minimum, the product end 0.402 Å from the product-end minimum (section 6).
 
 ## 3. Barriers and reaction energies
@@ -64,10 +66,10 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔE‡ | ΔH‡ | ΔG‡ |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | 50.0 (12.0) | 39.9 (9.5) | 77.6 (18.5) |
-| M06-2X/ma-def2-TZVP | 56.8 (13.6) | 46.7 (11.2) | 84.4 (20.2) |
-| B3LYP/ma-def2-TZVP | 48.6 (11.6) | 38.5 (9.2) | 76.2 (18.2) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 72.1 (17.2) | 62.0 (14.8) | 99.6 (23.8) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 50.0 (12.0) | 39.9 (9.5) | 75.8 (18.1) |
+| M06-2X/ma-def2-TZVP | 56.8 (13.6) | 46.7 (11.2) | 82.7 (19.8) |
+| B3LYP/ma-def2-TZVP | 48.6 (11.6) | 38.5 (9.2) | 74.5 (17.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 72.1 (17.2) | 62.0 (14.8) | 97.9 (23.4) |
 
 **Barriers, zero = reactant complex, 298.15 K:**
 
@@ -82,10 +84,10 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔrE | ΔrH | ΔrG | Reactant complex, ΔE / ΔG | Reverse barrier from the product complex, ΔE‡ / ΔG‡ |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | -92.6 (-22.1) | -90.5 (-21.6) | -119.3 (-28.5) | -9.7 (-2.3) / +29.2 (+7.0) | 159.9 (38.2) / 157.0 (37.5) |
-| M06-2X/ma-def2-TZVP | -88.4 (-21.1) | -86.3 (-20.6) | -115.1 (-27.5) | -9.6 (-2.3) / +29.3 (+7.0) | 161.2 (38.5) / 158.3 (37.8) |
-| B3LYP/ma-def2-TZVP | -88.4 (-21.1) | -86.3 (-20.6) | -115.1 (-27.5) | -5.6 (-1.3) / +33.2 (+7.9) | 151.8 (36.3) / 148.9 (35.6) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -81.5 (-19.5) | -79.5 (-19.0) | -108.3 (-25.9) | -6.9 (-1.6) / +31.9 (+7.6) | 166.9 (39.9) / 164.0 (39.2) |
+| M06-2X/ma-def2-SVP (working level, geometries) | -92.6 (-22.1) | -90.5 (-21.6) | -121.0 (-28.9) | -9.7 (-2.3) / +27.4 (+6.6) | 159.9 (38.2) / 157.0 (37.5) |
+| M06-2X/ma-def2-TZVP | -88.4 (-21.1) | -86.3 (-20.6) | -116.8 (-27.9) | -9.6 (-2.3) / +27.6 (+6.6) | 161.2 (38.5) / 158.3 (37.8) |
+| B3LYP/ma-def2-TZVP | -88.4 (-21.1) | -86.3 (-20.6) | -116.8 (-27.9) | -5.6 (-1.3) / +31.5 (+7.5) | 151.8 (36.3) / 148.9 (35.6) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -81.5 (-19.5) | -79.5 (-19.0) | -110.0 (-26.3) | -6.9 (-1.6) / +30.2 (+7.2) | 166.9 (39.9) / 164.0 (39.2) |
 
 ΔrH was not asked for; it is given because it costs nothing. The reactant complex lies below separated reactants in E but above them in G at 1 M at every level: the binding energy does not pay for the entropy lost on association.
 
@@ -138,7 +140,7 @@ A highest frame after the TS frame means the level puts the top of the barrier l
   - Entry 3 (decision of J. Picione, 2026-11-16, `02_irc/true_irc/end_check_decision.md`): on each side Opt Freq from the last frame reached a slightly different form of the hand-built complex (covalent key distances within 0.001 Å; reactant side ethoxide O···Hβ 2.623 vs 2.688 Å, product side Cβ···H(ethanol) 2.544 vs 2.443 Å; E lower by 0.267 and 0.279 kJ/mol). The reached minima are the official end structures (`reactant_complex_irc`, `product_complex_irc`); the hand-built complexes stay on record. Barriers from separated reactants are unaffected.
   - Entry 4: the same rule for every path.
   - Entry 5: the side-end row above.
-  - Entry 9 (lowest-free-energy conformers): trans ethanol is 0.90 kJ/mol (0.22 kcal/mol) above gauche in G, so gauche ethanol stays the reference; nothing changes.
+  - Entry 9 (lowest-free-energy conformers): trans ethanol is 0.90 kJ/mol (0.22 kcal/mol) above gauche in G, so gauche ethanol stays the reference; nothing changes. With the two mirror-image gauche forms counted (entry 16, 2026-12-01) the gap is 2.62 kJ/mol (0.63 kcal/mol); gauche stays the reference.
 
 ## 7. Experiment
 
@@ -149,10 +151,10 @@ Experiment: 2-bromopropane + 1 N NaOEt in dry ethanol, 25.0 °C (M. L. Dhar, E. 
 | Level | ΔG‡ |
 |---|---|
 | Measured | 105.1 (25.1) |
-| M06-2X/ma-def2-SVP (working level, geometries) | 77.6 (18.5), -27.5 (-6.6) |
-| M06-2X/ma-def2-TZVP | 84.4 (20.2), -20.7 (-5.0) |
-| B3LYP/ma-def2-TZVP | 76.2 (18.2), -28.9 (-6.9) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 99.6 (23.8), -5.5 (-1.3) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 75.8 (18.1), -29.3 (-7.0) |
+| M06-2X/ma-def2-TZVP | 82.7 (19.8), -22.4 (-5.4) |
+| B3LYP/ma-def2-TZVP | 74.5 (17.8), -30.6 (-7.3) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 97.9 (23.4), -7.2 (-1.7) |
 
 Limitations recorded for this comparison (card notes, `00_inputs/card_notes.toml`):
 
@@ -191,10 +193,10 @@ Sensitivity check only: every other number in this summary stays on standard SMD
 
 | Level | Standard SMD (Br 3.06 Å) | SMD18 Br (2.60 Å) | Change |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | 77.6 (18.5) | 71.0 (17.0) | -6.6 (-1.6) |
-| M06-2X/ma-def2-TZVP | 84.4 (20.2) | 78.1 (18.7) | -6.3 (-1.5) |
-| B3LYP/ma-def2-TZVP | 76.2 (18.2) | 70.1 (16.8) | -6.1 (-1.5) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 99.6 (23.8) | 93.8 (22.4) | -5.8 (-1.4) |
+| M06-2X/ma-def2-SVP (working level) | 75.8 (18.1) | 69.2 (16.5) | -6.6 (-1.6) |
+| M06-2X/ma-def2-TZVP | 82.7 (19.8) | 76.4 (18.3) | -6.3 (-1.5) |
+| B3LYP/ma-def2-TZVP | 74.5 (17.8) | 68.4 (16.4) | -6.1 (-1.5) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 97.9 (23.4) | 92.1 (22.0) | -5.8 (-1.4) |
 | Measured | 105.1 (25.1) | | |
 
 **ΔG‡ from the reactant complex (298.15 K):**
@@ -210,14 +212,14 @@ Sensitivity check only: every other number in this summary stays on standard SMD
 
 | Level | Standard SMD (Br 3.06 Å) | SMD18 Br (2.60 Å) | Change |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | -119.3 (-28.5) | -148.8 (-35.6) | -29.5 (-7.1) |
-| M06-2X/ma-def2-TZVP | -115.1 (-27.5) | -143.7 (-34.4) | -28.7 (-6.8) |
-| B3LYP/ma-def2-TZVP | -115.1 (-27.5) | -142.7 (-34.1) | -27.6 (-6.6) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -108.3 (-25.9) | -137.2 (-32.8) | -28.9 (-6.9) |
+| M06-2X/ma-def2-SVP (working level) | -121.0 (-28.9) | -150.6 (-36.0) | -29.5 (-7.1) |
+| M06-2X/ma-def2-TZVP | -116.8 (-27.9) | -145.5 (-34.8) | -28.7 (-6.8) |
+| B3LYP/ma-def2-TZVP | -116.8 (-27.9) | -144.4 (-34.5) | -27.6 (-6.6) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -110.0 (-26.3) | -138.9 (-33.2) | -28.9 (-6.9) |
 
 **Findings.**
 
-- **Barrier.** With the SMD18 radius every barrier drops by 5.8–6.6 kJ/mol (1.4–1.6 kcal/mol), a little less than in the SN2 check (7.3–8.0 kJ/mol). The TS gains about 26 % of what free bromide gains (−8.2 against −31.3 kJ/mol at DLPNO-CCSD(T)), while 2-bromopropane and the reactant complex gain only 2.4 kJ/mol. DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ from separated reactants goes from 99.6 to 93.8 kJ/mol, against 105.1 measured: from 5.5 kJ/mol below to 11.3 kJ/mol below. For this reaction the new radius moves the barrier away from experiment.
+- **Barrier.** With the SMD18 radius every barrier drops by 5.8–6.6 kJ/mol (1.4–1.6 kcal/mol), a little less than in the SN2 check (7.3–8.0 kJ/mol). The TS gains about 26 % of what free bromide gains (−8.2 against −31.3 kJ/mol at DLPNO-CCSD(T)), while 2-bromopropane and the reactant complex gain only 2.4 kJ/mol. DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ from separated reactants goes from 97.9 to 92.1 kJ/mol, against 105.1 measured: from 7.2 kJ/mol below to 13.0 kJ/mol below. For this reaction the new radius moves the barrier away from experiment.
 - **Reaction free energy.** ΔrG drops by 27.6–29.5 kJ/mol (6.6–7.1 kcal/mol), almost all of it from bromide. There is no measured ΔrG for this reaction to compare with.
-- **SN2 and E2 together.** The radius moves the two barriers by similar amounts in the same direction. It brings SN2 closer to experiment (+5.5 → −1.8 kJ/mol) and E2 further away (−5.5 → −11.3 kJ/mol), so it does not improve both at once.
+- **SN2 and E2 together.** The radius moves the two barriers by similar amounts in the same direction. It moves both away from experiment: SN2 from +2.7 to −4.5 kJ/mol and E2 from −7.2 to −13.0 kJ/mol (computed − measured).
 - **Geometries** are the standard-SMD ones; no structure was reoptimized with the new radius.

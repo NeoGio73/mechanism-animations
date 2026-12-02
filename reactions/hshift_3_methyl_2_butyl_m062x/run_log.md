@@ -2484,3 +2484,7 @@ No ORCA job. card_details.md (Farcasiu and Norton note, from card_notes.toml): t
 No ORCA job. The stall watchdog (`pipeline.stall_watchdog`, pids 32464 and 31464, running since 2026-11-22 13:37) was stopped at J. Picione's request: the queue is empty and no further calculation is planned for this project. Line added to `docs/stall_log.md`. If a job is ever queued again, the watchdog is restarted then, on his instruction.
 
 Correction 2026-11-28 01:29: the restart guard restarted the watchdog at 01:25:54 (pids 70572 and 58816; `docs/guard_log.md`). At J. Picione's word it was stopped again at 01:29:36, and the guard held it at 01:29:37 (`docs/GUARD_HOLD`: stopped twice within one hour, not restarted). The guard is unchanged and runs to 2026-12-02 12:00. No watchdog process runs.
+
+## 2026-12-01 08:23 — symmetry numbers and mirror images in the free energies (J. Picione, 2026-12-01)
+
+No ORCA job. Rule (docs/si_corrections.md entry 16): G = G(ORCA) + RT ln(σ/σ_ORCA) − RT ln 2 if the structure is chiral (mirror image more than 0.1 Å RMSD away); settings in `00_inputs/symmetry.toml` (ORCA's point group and σ kept alongside), applied by `pipeline/symmetry.py`. Every species is chiral with σ = 1, so the correction cancels in every difference, including the anti form's own barrier (18.6 kJ/mol): numbers unchanged. `02_irc/zero.json` records that G is compared with the correction; zero unchanged (secondary_anti). The one-page card does not fit with the convention clause, so `card_symmetry_clause = false` and the convention is in card_details.md only.

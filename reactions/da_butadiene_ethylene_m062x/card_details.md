@@ -4,12 +4,14 @@
 
 | Level | ΔE‡ from separated reactants | ΔE‡ from the reactant complex | Reaction energy ΔrE | ΔG‡ from separated reactants (298 K, 1 M) | ΔG‡ from the reactant complex (298 K) | Reaction free energy ΔrG (298 K, 1 M) |
 |---|---|---|---|---|---|---|
-| M06-2X-D3(0)/ma-def2-SVP (geometries) | 78.4 kJ/mol (18.7 kcal/mol) | 75.6 kJ/mol (18.1 kcal/mol) | −218.1 kJ/mol (−52.1 kcal/mol) | 126.0 kJ/mol (30.1 kcal/mol) | 96.2 kJ/mol (23.0 kcal/mol) | −151.7 kJ/mol (−36.2 kcal/mol) |
-| M06-2X-D3(0)/ma-def2-TZVP | 84.2 kJ/mol (20.1 kcal/mol) | 80.0 kJ/mol (19.1 kcal/mol) | −198.2 kJ/mol (−47.4 kcal/mol) | 131.9 kJ/mol (31.5 kcal/mol) | 100.5 kJ/mol (24.0 kcal/mol) | −131.8 kJ/mol (−31.5 kcal/mol) |
-| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | 96.7 kJ/mol (23.1 kcal/mol) | 90.2 kJ/mol (21.6 kcal/mol) | −189.7 kJ/mol (−45.3 kcal/mol) | 144.4 kJ/mol (34.5 kcal/mol) | 110.7 kJ/mol (26.5 kcal/mol) | −123.3 kJ/mol (−29.5 kcal/mol) |
-| B3LYP-D3(BJ)/ma-def2-TZVP | 79.8 kJ/mol (19.1 kcal/mol) | 72.5 kJ/mol (17.3 kcal/mol) | −171.3 kJ/mol (−41.0 kcal/mol) | 127.4 kJ/mol (30.5 kcal/mol) | 93.0 kJ/mol (22.2 kcal/mol) | −104.9 kJ/mol (−25.1 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-SVP (geometries) | 78.4 kJ/mol (18.7 kcal/mol) | 75.6 kJ/mol (18.1 kcal/mol) | −218.1 kJ/mol (−52.1 kcal/mol) | 126.0 kJ/mol (30.1 kcal/mol) | 97.9 kJ/mol (23.4 kcal/mol) | −151.7 kJ/mol (−36.2 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-TZVP | 84.2 kJ/mol (20.1 kcal/mol) | 80.0 kJ/mol (19.1 kcal/mol) | −198.2 kJ/mol (−47.4 kcal/mol) | 131.9 kJ/mol (31.5 kcal/mol) | 102.3 kJ/mol (24.4 kcal/mol) | −131.8 kJ/mol (−31.5 kcal/mol) |
+| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | 96.7 kJ/mol (23.1 kcal/mol) | 90.2 kJ/mol (21.6 kcal/mol) | −189.7 kJ/mol (−45.3 kcal/mol) | 144.4 kJ/mol (34.5 kcal/mol) | 112.4 kJ/mol (26.9 kcal/mol) | −123.3 kJ/mol (−29.5 kcal/mol) |
+| B3LYP-D3(BJ)/ma-def2-TZVP | 79.8 kJ/mol (19.1 kcal/mol) | 72.5 kJ/mol (17.3 kcal/mol) | −171.3 kJ/mol (−41.0 kcal/mol) | 127.4 kJ/mol (30.5 kcal/mol) | 94.8 kJ/mol (22.6 kcal/mol) | −104.9 kJ/mol (−25.1 kcal/mol) |
 
 ΔG adds the M06-2X-D3(0)/ma-def2-SVP thermal corrections (298.15 K, quasi-RRHO) to each level's electronic energies, and the 1 atm → 1 M standard-state correction for steps that change the number of molecules; the reactant complex → TS step needs none.
+
+Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because its two mirror images count separately. Chiral: reactant complex. Chiral with σ = 2, so unchanged: butadiene_s-cis, cyclohexene.
 
 ## Comparison with the gas-phase experiment
 

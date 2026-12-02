@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Reaction | (CH₃)₂C⁺–CH(CH₃)₂ → (CH₃)₂CH–C⁺(CH₃)₂, in dichloromethane |
-| Level of theory | Geometries, reaction path and orbitals: M06-2X-D3(0)/ma-def2-SVP, with the SMD model of dichloromethane. Energies (the default curve in the viewer and video): DLPNO-CCSD(T)/ma-def2-TZVP single points on those geometries, SMD dichloromethane; thermal corrections from M06-2X-D3(0)/ma-def2-SVP frequencies. |
+| Level of theory | Geometries, reaction path and orbitals: M06-2X-D3(0)/ma-def2-SVP, with the SMD model of dichloromethane. Energies (the default curve in the viewer and video): DLPNO-CCSD(T)/ma-def2-TZVP single points on those geometries, SMD dichloromethane; thermal corrections from M06-2X-D3(0)/ma-def2-SVP frequencies, counting rotational symmetry numbers and mirror images (Fernández-Ramos et al., Theor. Chem. Acc. 2007). |
 | Free energy of activation at 135 K, ΔG‡ (from the lowest conformer of the cation) | **16.1 kJ/mol (3.8 kcal/mol)** at DLPNO-CCSD(T)/ma-def2-TZVP; measured 13.0 ± 0.4 kJ/mol (3.1 ± 0.1 kcal/mol), from ¹³C NMR line broadening in a superacid solution (SO₂ClF/SO₂F₂), 135 K; computed − measured +3.1 kJ/mol (+0.7 kcal/mol) |
 | Free energy of activation at 298 K, ΔG‡ (same zero) | 17.0 kJ/mol (4.1 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP; computed only |
 | Reaction free energy, ΔrG | 0.0 kJ/mol (0.0 kcal/mol): the product is the same ion (a degenerate shift) |

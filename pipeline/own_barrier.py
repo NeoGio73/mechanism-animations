@@ -12,7 +12,8 @@ connection, the displaced optimizations of rotation_ts.json agree with it); `irc
 
 `own_barriers(rx)` -> {name, ts_key, ts_folder, rows: {level: {dE, dH, dG}}}, level None = working level; ΔH and ΔG
 add the working-level thermal corrections (ORCA quasi-RRHO block of each .out, 298.15 K) to the electronic energy of
-the level, as everywhere else. One molecule throughout: no standard-state term. Reads finished jobs only.
+the level, as everywhere else, with the symmetry-number and mirror-image correction of each (pipeline/symmetry.py).
+One molecule throughout: no standard-state term. Reads finished jobs only.
 """
 from __future__ import annotations
 
@@ -36,7 +37,8 @@ def own_barriers(rx: Reaction) -> dict | None:
     ts_out = R / ts["folder"] / "ts" / "ts.out"
     form_out = R / f"{form['job']}.out"
     bt, bf = orca_block(ts_out), orca_block(form_out)
-    gcorr = bt["G_minus_E_kJ"] - bf["G_minus_E_kJ"]
+    from .symmetry import correction_kj                # symmetry numbers and mirror images (J. Picione, 2026-12-01)
+    gcorr = (bt["G_minus_E_kJ"] + correction_kj(R, ts_out)) - (bf["G_minus_E_kJ"] + correction_kj(R, form_out))
     hcorr = bt["H_minus_E_kJ"] - bf["H_minus_E_kJ"]
     assert abs((ts["G_eh"] - ts["E_eh"]) * EH - bt["G_minus_E_kJ"]) < 0.01      # the .out is the job the JSON reports
     assert abs((form["G_eh"] - form["E_eh"]) * EH - bf["G_minus_E_kJ"]) < 0.01

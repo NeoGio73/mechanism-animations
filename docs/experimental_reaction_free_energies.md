@@ -45,10 +45,12 @@ corrections from the M06-2X/ma-def2-SVP frequencies; bromide from the standard f
 
 | Level | ΔrG° computed | Computed − table |
 |---|---|---|
-| M06-2X/ma-def2-TZVP | −93.7 kJ/mol (−22.4 kcal/mol) | +7.1 kJ/mol |
-| DLPNO-CCSD(T)/ma-def2-TZVP | −85.3 kJ/mol (−20.4 kcal/mol) | +15.5 kJ/mol |
-| B3LYP/ma-def2-TZVP | −82.0 kJ/mol (−19.6 kcal/mol) | +18.8 kJ/mol |
-| M06-2X/ma-def2-SVP (working level) | −109.8 kJ/mol (−26.2 kcal/mol) | −9.0 kJ/mol |
+| M06-2X/ma-def2-TZVP | −96.4 kJ/mol (−23.0 kcal/mol) | +4.4 kJ/mol |
+| DLPNO-CCSD(T)/ma-def2-TZVP | −88.1 kJ/mol (−21.0 kcal/mol) | +12.7 kJ/mol |
+| B3LYP/ma-def2-TZVP | −84.7 kJ/mol (−20.2 kcal/mol) | +16.1 kJ/mol |
+| M06-2X/ma-def2-SVP (working level) | −112.5 kJ/mol (−26.9 kcal/mol) | −11.7 kJ/mol |
+
+Updated 2026-12-01 (J. Picione; `docs/si_corrections.md` entry 16): bromomethane is C3v, symmetry number 3, but ORCA used 1 for it, so its free energy was RT ln 3 = 2.72 kJ/mol too low; every computed value above is 2.72 kJ/mol more negative than before (−93.7, −85.3, −82.0 and −109.8 kJ/mol).
 
 All three single-point levels make the reaction less exergonic than the tables. Reading (not tested): the
 reaction exchanges a small, strongly hydrated anion (OH⁻) for a large, weakly hydrated one (Br⁻), so the

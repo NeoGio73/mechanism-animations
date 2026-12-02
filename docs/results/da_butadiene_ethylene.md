@@ -1,8 +1,10 @@
 # Results summary: Diels–Alder, butadiene + ethylene
 
-`CH₂=CH–CH=CH₂ + CH₂=CH₂ → cyclohexene`, in toluene (SMD), 298.15 K. Reaction folder `reactions/da_butadiene_ethylene_m062x`. Written 2026-11-21 05:11 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
+`CH₂=CH–CH=CH₂ + CH₂=CH₂ → cyclohexene`, in toluene (SMD), 298.15 K. Reaction folder `reactions/da_butadiene_ethylene_m062x`. Written 2026-12-01 08:20 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
 
 **Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. "Separated reactants" means butadiene_s-trans + ethylene, each optimized on its own (each the conformer lowest in free energy (SI entry 9)). Steps that change the number of molecules use the 1 M standard state (RT ln 24.47 = 7.93 kJ/mol per mole of solute: subtracted for each molecule lost, added for each gained); steps from the reactant complex involve no change in the number of molecules, so no standard-state term applies. ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) to the electronic energy of the level named. ΔH needs no standard-state term.
+
+**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: reactant complex: chiral (mirror image 0.58 Å away), -1.72 kJ/mol (-0.41 kcal/mol). Unchanged although chiral: cyclohexene, butadiene_s-cis (σ = 2 with two mirror images, the same count as ORCA's σ = 1).
 
 ## 1. Path
 
@@ -44,7 +46,7 @@
 |---|---|---|---|---|---|
 | butadiene_s-trans (`C=CC=C`, job `butadiene_s-trans`) | separated reactant | C–C 1.339–1.463 Å | none | — | — |
 | ethylene (`C=C`, job `ethylene`) | separated reactant | C–C 1.331 Å | none | — | — |
-| reactant complex (`reactant_complex_irc`) | reactant end of the path | C1–C6 3.473 Å, C4–C5 3.664 Å, C2–C3 1.473 Å, C1–C2 1.339 Å, C3–C4 1.339 Å, C5–C6 1.332 Å | none | +2.7 (+0.7) | +29.9 (+7.1) |
+| reactant complex (`reactant_complex_irc`) | reactant end of the path | C1–C6 3.473 Å, C4–C5 3.664 Å, C2–C3 1.473 Å, C1–C2 1.339 Å, C3–C4 1.339 Å, C5–C6 1.332 Å | none | +2.7 (+0.7) | +28.2 (+6.7) |
 | TS |  | C1–C6 2.263 Å, C4–C5 2.263 Å, C2–C3 1.413 Å, C1–C2 1.378 Å, C3–C4 1.378 Å, C5–C6 1.381 Å | 1 | +78.4 (+18.7) | +126.0 (+30.1) |
 | product complex | product end of the path | C1–C6 1.541 Å, C4–C5 1.542 Å, C2–C3 1.338 Å, C1–C2 1.505 Å, C3–C4 1.505 Å, C5–C6 1.547 Å | none | -195.1 (-46.6) | -130.4 (-31.2) |
 | cyclohexene (`C1CCC=CC1`) | separated product | C–C 1.339–1.529 Å | none | -218.1 (-52.1) | -151.7 (-36.2) |
@@ -70,19 +72,19 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔE‡ | ΔH‡ | ΔG‡ |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | 75.6 (18.1) | 75.2 (18.0) | 96.2 (23.0) |
-| M06-2X/ma-def2-TZVP | 80.0 (19.1) | 79.5 (19.0) | 100.5 (24.0) |
-| B3LYP/ma-def2-TZVP | 72.5 (17.3) | 72.0 (17.2) | 93.0 (22.2) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 90.2 (21.6) | 89.7 (21.4) | 110.7 (26.5) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 75.6 (18.1) | 75.2 (18.0) | 97.9 (23.4) |
+| M06-2X/ma-def2-TZVP | 80.0 (19.1) | 79.5 (19.0) | 102.3 (24.4) |
+| B3LYP/ma-def2-TZVP | 72.5 (17.3) | 72.0 (17.2) | 94.8 (22.6) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 90.2 (21.6) | 89.7 (21.4) | 112.4 (26.9) |
 
 **Reaction, zero = separated reactants; product = separated cyclohexene, 298.15 K, ΔG at 1 M:**
 
 | Level | ΔrE | ΔrH | ΔrG | Reactant complex, ΔE / ΔG | Reverse barrier from cyclohexene, ΔE‡ / ΔG‡ |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | -218.1 (-52.1) | -199.6 (-47.7) | -151.7 (-36.2) | +2.7 (+0.7) / +29.9 (+7.1) | 296.4 (70.8) / 277.7 (66.4) |
-| M06-2X/ma-def2-TZVP | -198.2 (-47.4) | -179.7 (-42.9) | -131.8 (-31.5) | +4.2 (+1.0) / +31.4 (+7.5) | 282.4 (67.5) / 263.7 (63.0) |
-| B3LYP/ma-def2-TZVP | -171.3 (-41.0) | -152.8 (-36.5) | -104.9 (-25.1) | +7.2 (+1.7) / +34.4 (+8.2) | 251.1 (60.0) / 232.4 (55.5) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -189.7 (-45.3) | -171.2 (-40.9) | -123.3 (-29.5) | +6.5 (+1.6) / +33.7 (+8.0) | 286.3 (68.4) / 267.6 (64.0) |
+| M06-2X/ma-def2-SVP (working level, geometries) | -218.1 (-52.1) | -199.6 (-47.7) | -151.7 (-36.2) | +2.7 (+0.7) / +28.2 (+6.7) | 296.4 (70.8) / 277.7 (66.4) |
+| M06-2X/ma-def2-TZVP | -198.2 (-47.4) | -179.7 (-42.9) | -131.8 (-31.5) | +4.2 (+1.0) / +29.6 (+7.1) | 282.4 (67.5) / 263.7 (63.0) |
+| B3LYP/ma-def2-TZVP | -171.3 (-41.0) | -152.8 (-36.5) | -104.9 (-25.1) | +7.2 (+1.7) / +32.7 (+7.8) | 251.1 (60.0) / 232.4 (55.5) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -189.7 (-45.3) | -171.2 (-40.9) | -123.3 (-29.5) | +6.5 (+1.6) / +31.9 (+7.6) | 286.3 (68.4) / 267.6 (64.0) |
 
 ΔrH was not asked for; it is given because it costs nothing. The reactant complex lies above in E and above in G at M06-2X/ma-def2-SVP; above in E and above in G at M06-2X/ma-def2-TZVP; above in E and above in G at B3LYP/ma-def2-TZVP; above in E and above in G at DLPNO-CCSD(T)/ma-def2-TZVP (separated reactants as zero, 1 M).
 

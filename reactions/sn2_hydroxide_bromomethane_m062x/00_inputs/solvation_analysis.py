@@ -13,6 +13,7 @@ Split of the reaction free energy error (computed − measured, solution):
   ΔrG(solution) = ΔrG(gas) + Σ ν·ΔG_solv  (ν = −1 reactants, +1 products), in both computation and experiment, so
   error = [ΔrG(gas, computed) − ΔrG(gas, measured)] + Σ ν·[ΔG_solv(computed) − ΔG_solv(measured)]
   with ΔrG(gas, measured) = ΔrG(solution, measured) − Σ ν·ΔG_solv(measured). Exact, no remainder.
+Free energies with the symmetry-number and mirror-image correction (pipeline/symmetry.py; J. Picione, 2026-12-01).
 Output: 03_solvation/solvation.json, 03_solvation/solvation.md.
 """
 import json
@@ -23,6 +24,8 @@ from pathlib import Path
 RX = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RX.parents[1]))
 from pipeline.units import kj                                  # noqa: E402
+from pipeline.symmetry import correction_kj                     # noqa: E402
+EH = 2625.499639
 
 NU = {"hydroxide": -1, "bromomethane": -1, "methanol": 1, "bromide": 1}
 LEVELS = ["working", "M06-2X_ma-def2-TZVP", "B3LYP_ma-def2-TZVP", "DLPNO-CCSD(T)_ma-def2-TZVP"]
@@ -55,8 +58,10 @@ def main():
             f, g = frag[k], gas[k]
             e_sol = f["E_eh"] if lv == "working" else diag[lv][k]
             e_gas = g["E_eh"] if lv == "working" else g["sp"][lv]
-            Gsol[k] = e_sol + (f["G_eh"] - f["E_eh"])
-            Ggas[k] = e_gas + (g["G_eh"] - g["E_eh"])
+            # symmetry numbers and mirror images (J. Picione, 2026-12-01; pipeline/symmetry.py): bromomethane is C3v,
+            # sigma 3, in both phases (ORCA used 1 for the SMD structure, 3 for the gas structure)
+            Gsol[k] = e_sol + (f["G_eh"] - f["E_eh"]) + correction_kj(RX, f"01_ts/fragments/{k}/{f['job']}.out") / EH
+            Ggas[k] = e_gas + (g["G_eh"] - g["E_eh"]) + correction_kj(RX, f"{g['job']}.out") / EH
             dGs[k] = kj(Gsol[k] - Ggas[k])
         dGr_sol = kj(sum(NU[k] * Gsol[k] for k in NU))
         dGr_gas = kj(sum(NU[k] * Ggas[k] for k in NU))
@@ -145,7 +150,10 @@ def main():
           "1 bar → 1 mol/kg); FreeSolv's value used here for bromomethane corresponds to +4.53 kJ/mol for the same "
           "step. That moves the derived gas-phase value, and the split between (a) and the bromomethane term, by "
           "0.17 kJ/mol; the total error is unchanged. Gas-phase G uses the working-level frequencies of the gas "
-          "geometry; solution G those of the SMD geometry. No structure had an imaginary frequency."]
+          "geometry; solution G those of the SMD geometry. No structure had an imaginary frequency. Symmetry numbers "
+          "(J. Picione, 2026-12-01; `00_inputs/symmetry.toml`): bromomethane is C3v, σ = 3, in both phases; ORCA "
+          "used σ = 3 for the gas structure but σ = 1 for the SMD structure (printed Cs), so the SMD free energy is "
+          "corrected by RT ln 3 = 2.72 kJ/mol. The other three species need no correction."]
     (RX / "03_solvation/solvation.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 

@@ -4,6 +4,8 @@ Rule: the zero is the lowest-free-energy conformer of the reactant (working-leve
 species (docs/protocol.md, "Reference conformers"), not automatically the form the path reaches (frame 0 and its
 optimized end minimum, `reactant_complex` in 02_irc/endpoints.json). Candidates are the reactant end minimum and every
 `[[zero_conformers]]` entry in reaction.toml (name, result = a JSON with E_eh, G_eh, job and sp = {level label: E_eh}).
+G is compared with the symmetry-number and mirror-image correction (pipeline/symmetry.py, J. Picione 2026-12-01);
+`G_eh` stays ORCA's value and `G_sym_eh` is the corrected one.
 
 `zero(rx)` returns the chosen conformer and its energy at every level. `python -m pipeline.unimolecular_zero <folder>`
 writes 02_irc/zero.json (choice, offsets of frame 0 and of the end minimum) and rewrites the kJ/mol and kcal/mol
@@ -38,7 +40,10 @@ def zero(rx: Reaction) -> dict:
         if missing:
             raise RuntimeError(f"zero conformer {c['name']} has no single point at {missing}")
         cands[c["name"]] = {"minimum": c["name"], "E_eh": j["E_eh"], "G_eh": j["G_eh"], "job": j["job"], "sp": j["sp"]}
-    best = min(cands, key=lambda k: cands[k]["G_eh"])
+    from .symmetry import correction_kj                # symmetry numbers and mirror images (J. Picione, 2026-12-01)
+    for v in cands.values():
+        v["G_sym_eh"] = v["G_eh"] + correction_kj(R, f"{v['job']}.out") / 2625.499639
+    best = min(cands, key=lambda k: cands[k]["G_sym_eh"])
     z = cands[best]
     return {"name": best, "minimum": z["minimum"], "job": z["job"], "G_eh": z["G_eh"],
             "E_eh": {None: z["E_eh"], **z["sp"]}, "candidates": cands}
@@ -69,7 +74,9 @@ def main(folder: str) -> None:
     nm = lambda k: ep["minimum"] if k == "reactant_complex" else k   # in zero.json the path end is named by its minimum
     rep = {"rule": "zero = lowest-free-energy conformer of the reactant, working-level G (J. Picione, 2026-11-19)",
            "zero": nm(z["name"]), "zero_minimum": z["minimum"], "zero_job": z["job"],
-           "candidates_G_kJ_vs_zero": {nm(k): kj(v["G_eh"] - z["G_eh"]) for k, v in z["candidates"].items()},
+           "candidates_G_kJ_vs_zero": {nm(k): kj(v["G_sym_eh"] - z["candidates"][z["name"]]["G_sym_eh"])
+                                       for k, v in z["candidates"].items()},
+           "free_energies": "ORCA's G with the symmetry-number and mirror-image correction (00_inputs/symmetry.toml)",
            "path_end_minimum": ep["minimum"], "levels": {}}
     files = {None: R / "02_irc/energies.csv",
              **{lb: R / f"02_irc/energies_{lb}.csv" for lb in z["E_eh"] if lb is not None}}
@@ -99,7 +106,7 @@ def main(folder: str) -> None:
                 d["frame0_dE_kJ"] = kj(float(m[-1]) - e0) if m else None
             d["files"] = "level still running; rerun this after it finishes"
         rep["levels"]["working" if lb is None else lb] = d
-    gc = lambda k: z["candidates"][k]["G_eh"] - z["candidates"][k]["E_eh"]
+    gc = lambda k: z["candidates"][k]["G_sym_eh"] - z["candidates"][k]["E_eh"]
     for lb, d in rep["levels"].items():
         d["end_minimum_dG_kJ"] = d["end_minimum_dE_kJ"] + kj(gc("reactant_complex") - gc(z["name"]))
     (R / "02_irc/zero.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")

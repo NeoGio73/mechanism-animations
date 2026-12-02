@@ -4,13 +4,15 @@
 
 | Level | ΔE‡ from separated reactants | ΔE‡ from the reactant complex | Reaction energy ΔrE | ΔG‡ from separated reactants (298 K, 1 M) | ΔG‡ from the reactant complex (298 K) | Reaction free energy ΔrG (298 K, 1 M) |
 |---|---|---|---|---|---|---|
-| M06-2X-D3(0)/ma-def2-SVP (geometries) | 50.0 kJ/mol (12.0 kcal/mol) | 59.7 kJ/mol (14.3 kcal/mol) | −92.6 kJ/mol (−22.1 kcal/mol) | 77.6 kJ/mol (18.5 kcal/mol) | 48.4 kJ/mol (11.6 kcal/mol) | −119.3 kJ/mol (−28.5 kcal/mol) |
-| M06-2X-D3(0)/ma-def2-TZVP | 56.8 kJ/mol (13.6 kcal/mol) | 66.4 kJ/mol (15.9 kcal/mol) | −88.4 kJ/mol (−21.1 kcal/mol) | 84.4 kJ/mol (20.2 kcal/mol) | 55.1 kJ/mol (13.2 kcal/mol) | −115.1 kJ/mol (−27.5 kcal/mol) |
-| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | 72.1 kJ/mol (17.2 kcal/mol) | 79.0 kJ/mol (18.9 kcal/mol) | −81.5 kJ/mol (−19.5 kcal/mol) | 99.6 kJ/mol (23.8 kcal/mol) | 67.7 kJ/mol (16.2 kcal/mol) | −108.3 kJ/mol (−25.9 kcal/mol) |
-| B3LYP-D3(BJ)/ma-def2-TZVP | 48.6 kJ/mol (11.6 kcal/mol) | 54.3 kJ/mol (13.0 kcal/mol) | −88.4 kJ/mol (−21.1 kcal/mol) | 76.2 kJ/mol (18.2 kcal/mol) | 43.0 kJ/mol (10.3 kcal/mol) | −115.1 kJ/mol (−27.5 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-SVP (geometries) | 50.0 kJ/mol (12.0 kcal/mol) | 59.7 kJ/mol (14.3 kcal/mol) | −92.6 kJ/mol (−22.1 kcal/mol) | 75.8 kJ/mol (18.1 kcal/mol) | 48.4 kJ/mol (11.6 kcal/mol) | −121.0 kJ/mol (−28.9 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-TZVP | 56.8 kJ/mol (13.6 kcal/mol) | 66.4 kJ/mol (15.9 kcal/mol) | −88.4 kJ/mol (−21.1 kcal/mol) | 82.7 kJ/mol (19.8 kcal/mol) | 55.1 kJ/mol (13.2 kcal/mol) | −116.8 kJ/mol (−27.9 kcal/mol) |
+| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | 72.1 kJ/mol (17.2 kcal/mol) | 79.0 kJ/mol (18.9 kcal/mol) | −81.5 kJ/mol (−19.5 kcal/mol) | 97.9 kJ/mol (23.4 kcal/mol) | 67.7 kJ/mol (16.2 kcal/mol) | −110.0 kJ/mol (−26.3 kcal/mol) |
+| B3LYP-D3(BJ)/ma-def2-TZVP | 48.6 kJ/mol (11.6 kcal/mol) | 54.3 kJ/mol (13.0 kcal/mol) | −88.4 kJ/mol (−21.1 kcal/mol) | 74.5 kJ/mol (17.8 kcal/mol) | 43.0 kJ/mol (10.3 kcal/mol) | −116.8 kJ/mol (−27.9 kcal/mol) |
 | **Measured** | — | — | — | 105.1 kJ/mol (25.1 kcal/mol) | — | — |
 
 ΔG adds the M06-2X-D3(0)/ma-def2-SVP thermal corrections (298.15 K, quasi-RRHO) to each level's electronic energies, and the 1 atm → 1 M standard-state correction for steps that change the number of molecules; the reactant complex → TS step needs none.
+
+Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because its two mirror images count separately. Chiral: transition state, reactant complex, product complex, ethanol.
 
 Measured ΔG‡: from the E2 part of the measured rate (1 M sodium ethoxide in ethanol, 25 °C).
 
@@ -18,10 +20,10 @@ Measured ΔG‡: from the E2 part of the measured rate (1 M sodium ethoxide in e
 
 | Level | ΔG‡ from separated reactants |
 |---|---|
-| M06-2X-D3(0)/ma-def2-SVP (geometries) | −27.5 kJ/mol (−6.6 kcal/mol) |
-| M06-2X-D3(0)/ma-def2-TZVP | −20.7 kJ/mol (−5.0 kcal/mol) |
-| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | −5.5 kJ/mol (−1.3 kcal/mol) |
-| B3LYP-D3(BJ)/ma-def2-TZVP | −28.9 kJ/mol (−6.9 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-SVP (geometries) | −29.3 kJ/mol (−7.0 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-TZVP | −22.4 kJ/mol (−5.4 kcal/mol) |
+| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | −7.2 kJ/mol (−1.7 kcal/mol) |
+| B3LYP-D3(BJ)/ma-def2-TZVP | −30.6 kJ/mol (−7.3 kcal/mol) |
 
 ## Barrier from the highest point of the DLPNO-CCSD(T)/ma-def2-TZVP curve
 
@@ -29,8 +31,8 @@ The barrier quoted first is the one at the working-level transition state (IRC f
 
 | ΔG‡ (298 K, 1 M), DLPNO-CCSD(T)/ma-def2-TZVP | Value | Computed − measured |
 |---|---|---|
-| From the working-level TS frame (IRC frame 132) | 99.6 kJ/mol (23.8 kcal/mol) | −5.5 kJ/mol (−1.3 kcal/mol) |
-| From the curve maximum (IRC frame 134; thermal correction from the TS frame) | 100.7 kJ/mol (24.1 kcal/mol) | −4.4 kJ/mol (−1.1 kcal/mol) |
+| From the working-level TS frame (IRC frame 132) | 97.9 kJ/mol (23.4 kcal/mol) | −7.2 kJ/mol (−1.7 kcal/mol) |
+| From the curve maximum (IRC frame 134; thermal correction from the TS frame) | 99.0 kJ/mol (23.7 kcal/mol) | −6.1 kJ/mol (−1.5 kcal/mol) |
 | **Measured**, from the E2 part of the measured rate (1 M sodium ethoxide in ethanol, 25 °C) | 105.1 kJ/mol (25.1 kcal/mol) | — |
 
 ## The measured value: source and derivation
@@ -39,7 +41,7 @@ Experiment: 2-bromopropane + 1 M sodium ethoxide (1 N NaOEt) in dry ethanol, 25.
 
 ## A second measurement
 
-V. J. Shiner, Jr., J. Am. Chem. Soc. 1952, 74, 5285: overall rate constant 2.82 × 10⁻⁶ L/(mol·s), olefin fraction 0.625, elimination rate constant 1.76 × 10⁻⁶ L/(mol·s), which is ΔG‡ = 105.9 kJ/mol (25.3 kcal/mol) at 298.15 K (Eyring, 1 M standard state); computed − measured −6.2 kJ/mol (−1.5 kcal/mol) against it (DLPNO-CCSD(T)/ma-def2-TZVP, 99.6 kJ/mol (23.8 kcal/mol)). Deuterium on the beta carbons slows the elimination by a factor of 6.7 per hydrogen. The card keeps Dhar, Hughes and Ingold as its measured value.
+V. J. Shiner, Jr., J. Am. Chem. Soc. 1952, 74, 5285: overall rate constant 2.82 × 10⁻⁶ L/(mol·s), olefin fraction 0.625, elimination rate constant 1.76 × 10⁻⁶ L/(mol·s), which is ΔG‡ = 105.9 kJ/mol (25.3 kcal/mol) at 298.15 K (Eyring, 1 M standard state); computed − measured −8.0 kJ/mol (−1.9 kcal/mol) against it (DLPNO-CCSD(T)/ma-def2-TZVP, 97.9 kJ/mol (23.4 kcal/mol)). Deuterium on the beta carbons slows the elimination by a factor of 6.7 per hydrogen. The card keeps Dhar, Hughes and Ingold as its measured value.
 
 ## Path and orbitals
 
@@ -49,7 +51,7 @@ V. J. Shiner, Jr., J. Am. Chem. Soc. 1952, 74, 5285: overall rate constant 2.82 
 
 ## Technical notes
 
-- M06-2X underestimates this barrier: ΔG‡ = 84.4 kJ/mol (20.2 kcal/mol) at M06-2X-D3(0)/ma-def2-TZVP versus 99.6 kJ/mol (23.8 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP (15 kJ/mol lower). Against experiment the DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ is −5.5 kJ/mol (−1.3 kcal/mol) from the TS frame and −4.4 kJ/mol (−1.1 kcal/mol) from the curve maximum (IRC frame 134; table above).
+- M06-2X underestimates this barrier: ΔG‡ = 82.7 kJ/mol (19.8 kcal/mol) at M06-2X-D3(0)/ma-def2-TZVP versus 97.9 kJ/mol (23.4 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP (15 kJ/mol lower). Against experiment the DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ is −7.2 kJ/mol (−1.7 kcal/mol) from the TS frame and −6.1 kJ/mol (−1.5 kcal/mol) from the curve maximum (IRC frame 134; table above).
 - Ion–dipole wells: the reactant complex lies 9.7 kJ/mol (2.3 kcal/mol) below separated reactants on the working-level curve but only 9.6 kJ/mol (2.3 kcal/mol) below at ma-def2-TZVP, and 6.9 kJ/mol (1.6 kcal/mol) below at DLPNO-CCSD(T)/ma-def2-TZVP. In ethanol the deep double well of gas-phase ion–molecule reactions is largely washed out; what remains here is a shallow, partly artificial well (a teaching point, not a failure).
 - Implicit solvent only: no explicit ethanol molecules, so no specific hydrogen bonds to the base/nucleophile or leaving group.
 - The optimized product complex used for the energies (−109.9 kJ/mol) is a different local minimum on a flat surface from the last frame of the path (−104.9 kJ/mol, the IRC end shown in the viewer and video), 5.0 kJ/mol (1.2 kcal/mol) lower (working level, relative to separated reactants).

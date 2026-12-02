@@ -705,6 +705,9 @@ against −100.8 kJ/mol measured). Small jobs; no path rerun.
   + bromomethane +3.6 + methanol +1.8. Bromide's solvation carries most of the error: SMD solvates it by −222.9
   kJ/mol against −285.8 measured, at every level within 2 kJ/mol. The two ions together (proton-independent) give
   +18.5 kJ/mol: SMD's bromide − hydroxide difference is +170.8 against +152.3 measured.
+- **Update 2026-12-01 (symmetry numbers, `docs/si_corrections.md` entry 16):** bromomethane in water is C3v,
+  σ = 3, but ORCA used σ = 1 for it (σ = 3 for the gas structure). With the correction the total is +12.7 kJ/mol
+  and the bromomethane term +0.9 kJ/mol; the gas-phase part and the other species do not change.
 
 ### Sensitivity check: SMD18 bromine radius, SN2 and E2 (J. Picione, 2026-11-20)
 
@@ -728,6 +731,10 @@ Huber, Chem. Eur. J. 2018, doi:10.1002/chem.201803652) changed the SMD Coulomb r
   The radius lowers both barriers by similar amounts (SN2 7.3, E2 5.8 kJ/mol at DLPNO-CCSD(T)), so it cannot bring
   both closer to experiment. Production numbers stay on standard SMD. `reactions/e2_ethoxide_2_bromopropane_m062x/03_br_radius/br_radius.md`;
   it enters the E2 results summary when that summary is built.
+- **Update 2026-12-01 (symmetry numbers and mirror images, `docs/si_corrections.md` entry 16):** SN2 ΔG‡ from
+  separated reactants 97.6 → 90.4 kJ/mol (computed − measured +2.7 → −4.5), ΔrG −88.1 → −117.9 kJ/mol (error
+  +12.7 → −17.1); E2 97.9 → 92.1 kJ/mol (−7.2 → −13.0). The radius now moves both barriers away from experiment;
+  the sentence above that the SN2 barrier moves closer no longer holds.
 
 ### Sensitivity test: explicit waters on cyanide + acetone, cluster-continuum (J. Picione, 2026-11-20)
 

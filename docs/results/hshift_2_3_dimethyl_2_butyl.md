@@ -1,8 +1,10 @@
 # Results summary: 1,2-Hydride shift, 2,3-dimethyl-2-butyl cation (degenerate)
 
-`(CH₃)₂C⁺–CH(CH₃)₂ → (CH₃)₂CH–C⁺(CH₃)₂`, in dichloromethane (SMD), 298.15 K. Reaction folder `reactions/hshift_2_3_dimethyl_2_butyl_m062x`. Written 2026-11-22 17:20 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
+`(CH₃)₂C⁺–CH(CH₃)₂ → (CH₃)₂CH–C⁺(CH₃)₂`, in dichloromethane (SMD), 298.15 K. Reaction folder `reactions/hshift_2_3_dimethyl_2_butyl_m062x`. Written 2026-12-01 08:20 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
 
 **Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. "Separated reactant" means dimethylbutyl_cation, optimized on its own (the conformer lowest in free energy (SI entry 9)). Steps that change the number of molecules use the 1 M standard state (RT ln 24.47 = 7.93 kJ/mol per mole of solute: subtracted for each molecule lost, added for each gained); steps from the reactant complex involve no change in the number of molecules, so no standard-state term applies. ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) to the electronic energy of the level named. ΔH needs no standard-state term.
+
+**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Here every structure is chiral (mirror images 0.46 Å or more away) and has σ = 1, so each free energy moves by -1.72 kJ/mol (-0.41 kcal/mol) and the correction cancels in every difference.
 
 ## 1. Path
 

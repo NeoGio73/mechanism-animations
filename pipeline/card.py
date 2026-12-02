@@ -148,6 +148,43 @@ def _one_molecule(rx: Reaction) -> dict | None:
             "zero": rs.LAST["react"][0], "own": own}
 
 
+def _sym_note(rx: Reaction) -> str:
+    """Card details: the symmetry convention and the species it changes (J. Picione, 2026-12-01)."""
+    from .steps import end_out, frag_out, ts_out
+    from .symmetry import entry, correction_from
+    r = rx.root
+    frag = _read_json(r / "01_ts/fragments.json")
+    ep = _read_json(r / "02_irc/endpoints.json")
+    outs = {"transition state": ts_out(rx), "reactant complex": end_out(ep, "reactant_complex"),
+            "product complex": end_out(ep, "product_complex"), **{n: frag_out(n, frag) for n in frag}}
+    for c in rx.cfg.get("zero_conformers", []):
+        j = _read_json(r / c["result"])
+        outs[c["name"]] = f"{j['job']}.out"
+    ch, sg, c2 = [], [], []
+    for name, o in dict.fromkeys(outs.items()):
+        e = entry(r, o)
+        if e["sigma"] != e["orca_sigma"] and not e["chiral"]:
+            sg.append(f"{name} (σ = {e['sigma']}; ORCA used {e['orca_sigma']})")
+        elif e["chiral"] and abs(correction_from(e)) < 1e-9:
+            c2.append(name)
+        elif e["chiral"]:
+            ch.append(name)
+    txt = ("Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, "
+           "R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' "
+           "free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto "
+           "itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because "
+           "its two mirror images count separately.")
+    if sg:
+        txt += f" Symmetry number different from ORCA's: {', '.join(sg)}."
+    if ch and len(ch) == len(outs):
+        txt += " Every structure here is chiral, so the mirror-image term cancels in every difference."
+    elif ch:
+        txt += f" Chiral: {', '.join(ch)}."
+    if c2:
+        txt += f" Chiral with σ = 2, so unchanged: {', '.join(c2)}."
+    return txt
+
+
 def card(rx: Reaction) -> None:
     r = rx.root
     ts = _read_json(r / "01_ts/ts.json")
@@ -458,7 +495,11 @@ def _write_split(rx, notes, ts, meta, man, tr, diag, changing, min_ovl, cm, auto
     course = "" if "__" in course else course
     level_txt = (f"Geometries, reaction path and orbitals: {work}, with the SMD model of {sol}. Energies (the default "
                  f"curve in the viewer and video): {cc_name} single points on those geometries, SMD {sol}; thermal "
-                 f"corrections from {work} frequencies.")
+                 f"corrections from {work} frequencies" + (
+                     ", counting rotational symmetry numbers and mirror images (Fernández-Ramos et al., Theor. Chem. "
+                     "Acc. 2007)." if notes.get("card_symmetry_clause", True) else "."))
+    # card_symmetry_clause = false in card_notes.toml: the card would not fit on one page; the convention is then
+    # stated in card_details.md only (J. Picione's one-page rule; 2026-12-01)
     if kind == "gas":
         # short form on the one-page card (J. Picione, 2026-11-27); the method is in card_details.md
         level_txt += " Comparison with the gas-phase measurement: separate gas-phase calculations at the same levels."
@@ -566,7 +607,7 @@ def _write_split(rx, notes, ts, meta, man, tr, diag, changing, min_ovl, cm, auto
                  "there is one molecule throughout, so no standard-state correction applies." if one else
                  f"ΔG adds the {work} thermal corrections (298.15 K, quasi-RRHO) to each level's electronic energies, "
                  "and the 1 atm → 1 M standard-state correction for steps that change the number of molecules; the "
-                 "reactant complex → TS step needs none."), ""]
+                 "reactant complex → TS step needs none."), "", _sym_note(rx), ""]
     if kind == "two" and ms.get("dG_TS_kJ") is not None:
         det += [f"Measured ΔG‡: {ms['label']}"
                 + (f"; measured ΔrG: {ms.get('dG_reaction_label', ms['label'])}" if ms.get("dG_reaction_kJ")

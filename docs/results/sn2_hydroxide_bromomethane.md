@@ -1,8 +1,10 @@
 # Results summary: SN2, hydroxide + bromomethane
 
-`HO⁻ + CH₃Br → CH₃OH + Br⁻`, in water (SMD), 298.15 K. Reaction folder `reactions/sn2_hydroxide_bromomethane_m062x`. Written 2026-11-20 05:31 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
+`HO⁻ + CH₃Br → CH₃OH + Br⁻`, in water (SMD), 298.15 K. Reaction folder `reactions/sn2_hydroxide_bromomethane_m062x`. Written 2026-12-01 08:20 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
 
 **Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. "Separated reactants" means hydroxide + bromomethane, each optimized on its own (single conformers). Steps that change the number of molecules use the 1 M standard state (RT ln 24.47 = 7.93 kJ/mol per mole of solute: subtracted for each molecule lost, added for each gained); steps from the reactant complex involve no change in the number of molecules, so no standard-state term applies. ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) to the electronic energy of the level named. ΔH needs no standard-state term.
+
+**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: bromomethane: σ = 3 (ORCA: Cs, σ = 1), +2.72 kJ/mol (+0.65 kcal/mol).
 
 ## 1. Path
 
@@ -41,12 +43,12 @@
 |---|---|---|---|---|---|
 | hydroxide (`[OH-]`, job `hydroxide`) | separated reactant | O–H 0.964 Å | none | — | — |
 | bromomethane (`CBr`, job `bromomethane`) | separated reactant | C–Br 1.946 Å | none | — | — |
-| reactant complex (`reactant_complex_irc`) | reactant end of the path | C–O 3.309 Å, C–Br 1.949 Å | none | -6.2 (-1.5) | +16.7 (+4.0) |
-| TS |  | C–O 2.112 Å, C–Br 2.323 Å | 1 | +61.1 (+14.6) | +91.5 (+21.9) |
-| product complex | product end of the path | C–O 1.422 Å, C–Br 3.576 Å | none | -134.2 (-32.1) | -98.4 (-23.5) |
+| reactant complex (`reactant_complex_irc`) | reactant end of the path | C–O 3.309 Å, C–Br 1.949 Å | none | -6.2 (-1.5) | +13.9 (+3.3) |
+| TS |  | C–O 2.112 Å, C–Br 2.323 Å | 1 | +61.1 (+14.6) | +88.8 (+21.2) |
+| product complex | product end of the path | C–O 1.422 Å, C–Br 3.576 Å | none | -134.2 (-32.1) | -101.1 (-24.2) |
 | methanol (`CO`, job `methanol`) | separated product | C–O 1.417 Å | none | — | — |
 | bromide (`[Br-]`, job `bromide`) | separated product | single atom | none | — | — |
-| methanol + bromide | separated products | | | -130.2 (-31.1) | -109.8 (-26.2) |
+| methanol + bromide | separated products | | | -130.2 (-31.1) | -112.5 (-26.9) |
 
 The products are 2 separate molecules (methanol + bromide); the product complex holds them together at the end of the path. Reaction energies use the separated products.
 The reactant end of the path ended 0.001 Å (RMSD) from the reactant-end minimum, the product end 0.031 Å from the product-end minimum (section 6).
@@ -59,10 +61,10 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔE‡ | ΔH‡ | ΔG‡ |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | 61.1 (14.6) | 63.5 (15.2) | 91.5 (21.9) |
-| M06-2X/ma-def2-TZVP | 63.7 (15.2) | 66.1 (15.8) | 94.1 (22.5) |
-| B3LYP/ma-def2-TZVP | 49.0 (11.7) | 51.4 (12.3) | 79.4 (19.0) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 69.9 (16.7) | 72.3 (17.3) | 100.4 (24.0) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 61.1 (14.6) | 63.5 (15.2) | 88.8 (21.2) |
+| M06-2X/ma-def2-TZVP | 63.7 (15.2) | 66.1 (15.8) | 91.4 (21.8) |
+| B3LYP/ma-def2-TZVP | 49.0 (11.7) | 51.4 (12.3) | 76.7 (18.3) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 69.9 (16.7) | 72.3 (17.3) | 97.6 (23.3) |
 
 **Barriers, zero = reactant complex, 298.15 K:**
 
@@ -77,10 +79,10 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔrE | ΔrH | ΔrG | Reactant complex, ΔE / ΔG | Reverse barrier from the product complex, ΔE‡ / ΔG‡ |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | -130.2 (-31.1) | -117.3 (-28.0) | -109.8 (-26.2) | -6.2 (-1.5) / +16.7 (+4.0) | 195.3 (46.7) / 189.9 (45.4) |
-| M06-2X/ma-def2-TZVP | -114.1 (-27.3) | -101.2 (-24.2) | -93.7 (-22.4) | -6.8 (-1.6) / +16.1 (+3.9) | 182.0 (43.5) / 176.5 (42.2) |
-| B3LYP/ma-def2-TZVP | -102.4 (-24.5) | -89.5 (-21.4) | -82.0 (-19.6) | -4.8 (-1.1) / +18.1 (+4.3) | 153.2 (36.6) / 147.7 (35.3) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -105.8 (-25.3) | -92.9 (-22.2) | -85.3 (-20.4) | -5.4 (-1.3) / +17.5 (+4.2) | 177.7 (42.5) / 172.3 (41.2) |
+| M06-2X/ma-def2-SVP (working level, geometries) | -130.2 (-31.1) | -117.3 (-28.0) | -112.5 (-26.9) | -6.2 (-1.5) / +13.9 (+3.3) | 195.3 (46.7) / 189.9 (45.4) |
+| M06-2X/ma-def2-TZVP | -114.1 (-27.3) | -101.2 (-24.2) | -96.4 (-23.0) | -6.8 (-1.6) / +13.4 (+3.2) | 182.0 (43.5) / 176.5 (42.2) |
+| B3LYP/ma-def2-TZVP | -102.4 (-24.5) | -89.5 (-21.4) | -84.7 (-20.2) | -4.8 (-1.1) / +15.4 (+3.7) | 153.2 (36.6) / 147.7 (35.3) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -105.8 (-25.3) | -92.9 (-22.2) | -88.1 (-21.0) | -5.4 (-1.3) / +14.8 (+3.5) | 177.7 (42.5) / 172.3 (41.2) |
 
 ΔrH was not asked for; it is given because it costs nothing. The reactant complex lies below separated reactants in E but above them in G at 1 M at every level: the binding energy does not pay for the entropy lost on association.
 
@@ -144,10 +146,10 @@ Experiment: k₂(HO⁻ + CH₃Br, water) measured at six temperatures, 292.69–
 | Level | ΔG‡ | ΔrG |
 |---|---|---|
 | Measured | 94.9 (22.7) | -100.8 (-24.1) |
-| M06-2X/ma-def2-SVP (working level, geometries) | 91.5 (21.9), -3.4 (-0.8) | -109.8 (-26.2), -9.0 (-2.1) |
-| M06-2X/ma-def2-TZVP | 94.1 (22.5), -0.8 (-0.2) | -93.7 (-22.4), +7.1 (+1.7) |
-| B3LYP/ma-def2-TZVP | 79.4 (19.0), -15.5 (-3.7) | -82.0 (-19.6), +18.8 (+4.5) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 100.4 (24.0), +5.5 (+1.3) | -85.3 (-20.4), +15.5 (+3.7) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 88.8 (21.2), -6.1 (-1.5) | -112.5 (-26.9), -11.7 (-2.8) |
+| M06-2X/ma-def2-TZVP | 91.4 (21.8), -3.5 (-0.8) | -96.4 (-23.0), +4.4 (+1.0) |
+| B3LYP/ma-def2-TZVP | 76.7 (18.3), -18.2 (-4.4) | -84.7 (-20.2), +16.1 (+3.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 97.6 (23.3), +2.7 (+0.7) | -88.1 (-21.0), +12.7 (+3.0) |
 
 Limitations recorded for this comparison (card notes, `00_inputs/card_notes.toml`):
 
@@ -173,20 +175,20 @@ kJ/mol (kcal/mol), 298.15 K, 1 M (gas) → 1 M (solution).
 
 | Level | Hydroxide | Bromomethane | Methanol | Bromide | Bromide − hydroxide |
 |---|---|---|---|---|---|
-| M06-2X-D3(0)/ma-def2-SVP | -409.5 (-97.9) | -7.9 (-1.9) | -22.5 (-5.4) | -224.0 (-53.5) | +185.5 (+44.3) |
-| M06-2X/ma-def2-TZVP | -400.3 (-95.7) | -7.8 (-1.9) | -19.9 (-4.7) | -222.9 (-53.3) | +177.4 (+42.4) |
-| B3LYP/ma-def2-TZVP | -388.1 (-92.8) | -7.7 (-1.8) | -19.0 (-4.6) | -221.9 (-53.0) | +166.1 (+39.7) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -393.8 (-94.1) | -7.0 (-1.7) | -19.5 (-4.7) | -222.9 (-53.3) | +170.8 (+40.8) |
+| M06-2X-D3(0)/ma-def2-SVP | -409.5 (-97.9) | -5.2 (-1.2) | -22.5 (-5.4) | -224.0 (-53.5) | +185.5 (+44.3) |
+| M06-2X/ma-def2-TZVP | -400.3 (-95.7) | -5.0 (-1.2) | -19.9 (-4.7) | -222.9 (-53.3) | +177.4 (+42.4) |
+| B3LYP/ma-def2-TZVP | -388.1 (-92.8) | -5.0 (-1.2) | -19.0 (-4.6) | -221.9 (-53.0) | +166.1 (+39.7) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -393.8 (-94.1) | -4.3 (-1.0) | -19.5 (-4.7) | -222.9 (-53.3) | +170.8 (+40.8) |
 | Measured | -438.1 (-104.7) | -3.4 (-0.8) | -21.3 (-5.1) | -285.8 (-68.3) | +152.3 (+36.4) |
 
 **Reaction free energy and its error split** (measured: solution -100.8 (-24.1), gas -235.2 (-56.2) = solution minus the measured hydration terms):
 
 | Level | ΔrG, solution | ΔrG, gas | Error, total | (a) gas-phase ΔrG | (b) hydroxide | (b) bromomethane | (b) methanol | (b) bromide |
 |---|---|---|---|---|---|---|---|---|
-| M06-2X-D3(0)/ma-def2-SVP | -109.8 (-26.2) | -280.8 (-67.1) | -9.0 (-2.1) | -45.6 (-10.9) | -28.5 (-6.8) | +4.5 (+1.1) | -1.1 (-0.3) | +61.8 (+14.8) |
-| M06-2X/ma-def2-TZVP | -93.7 (-22.4) | -259.0 (-61.9) | +7.1 (+1.7) | -23.8 (-5.7) | -37.7 (-9.0) | +4.3 (+1.0) | +1.5 (+0.4) | +62.8 (+15.0) |
-| B3LYP/ma-def2-TZVP | -82.0 (-19.6) | -236.8 (-56.6) | +18.8 (+4.5) | -1.6 (-0.4) | -50.0 (-11.9) | +4.2 (+1.0) | +2.3 (+0.5) | +63.8 (+15.3) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -85.3 (-20.4) | -243.7 (-58.2) | +15.5 (+3.7) | -8.5 (-2.0) | -44.3 (-10.6) | +3.6 (+0.9) | +1.8 (+0.4) | +62.8 (+15.0) |
+| M06-2X-D3(0)/ma-def2-SVP | -112.5 (-26.9) | -280.8 (-67.1) | -11.7 (-2.8) | -45.6 (-10.9) | -28.5 (-6.8) | +1.8 (+0.4) | -1.1 (-0.3) | +61.8 (+14.8) |
+| M06-2X/ma-def2-TZVP | -96.4 (-23.0) | -259.0 (-61.9) | +4.4 (+1.0) | -23.8 (-5.7) | -37.7 (-9.0) | +1.6 (+0.4) | +1.5 (+0.4) | +62.8 (+15.0) |
+| B3LYP/ma-def2-TZVP | -84.7 (-20.2) | -236.8 (-56.6) | +16.1 (+3.8) | -1.6 (-0.4) | -50.0 (-11.9) | +1.5 (+0.4) | +2.3 (+0.5) | +63.8 (+15.3) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -88.1 (-21.0) | -243.7 (-58.2) | +12.7 (+3.0) | -8.5 (-2.0) | -44.3 (-10.6) | +0.9 (+0.2) | +1.8 (+0.4) | +62.8 (+15.0) |
 
 (b) is each species' contribution to the reaction error: ν × [computed − measured solvation], ν = −1 for reactants and +1 for products; (a) + (b) = total.
 
@@ -195,14 +197,14 @@ kJ/mol (kcal/mol), 298.15 K, 1 M (gas) → 1 M (solution).
 - The solvation of bromide carries most of the error: +62.8 (+15.0). SMD solvates bromide by -222.9 (-53.3) against -285.8 (-68.3) measured; the same at every level (+61.8 to +63.8 kJ/mol), because the solvation of a single ion barely depends on the level.
 - Hydroxide is also under-solvated, by +44.3 (+10.6); as a reactant it pulls the error the other way (-44.3 (-10.6)). The two ions together give +18.5 (+4.4): SMD's bromide − hydroxide difference is +170.8 (+40.8) against +152.3 (+36.4) measured, so SMD favours hydroxide over bromide too much.
 - That ion total does not depend on the absolute proton value behind the single-ion data (−265.9 kcal/mol, uncertain by at least 2 kcal/mol = 8.4 kJ/mol): one anion is consumed and one formed, so the proton value cancels. The split between the two ions does depend on it.
-- The neutrals add +5.4 (+1.3) (bromomethane +3.6 (+0.9), methanol +1.8 (+0.4)).
+- The neutrals add +2.7 (+0.6) (bromomethane +0.9 (+0.2), methanol +1.8 (+0.4)).
 - The gas-phase reaction free energy is off by -8.5 (-2.0). Without the solvation errors, DLPNO-CCSD(T) would give ΔrG in water within 8.5 kJ/mol of experiment.
-- The total solvation error is M06-2X-D3(0)/ma-def2-SVP +36.6 (+8.7), M06-2X/ma-def2-TZVP +30.9 (+7.4), B3LYP/ma-def2-TZVP +20.4 (+4.9), DLPNO-CCSD(T)/ma-def2-TZVP +23.9 (+5.7). The bromide term hardly changes with the level; the hydroxide term does (-28.5, -37.7, -50.0, -44.3 kJ/mol in the same order). The gas-phase part: M06-2X-D3(0)/ma-def2-SVP -45.6 (-10.9), M06-2X/ma-def2-TZVP -23.8 (-5.7), B3LYP/ma-def2-TZVP -1.6 (-0.4), DLPNO-CCSD(T)/ma-def2-TZVP -8.5 (-2.0). So M06-2X/ma-def2-TZVP's small total error (+7.1 (+1.7)) is a cancellation of a gas-phase error against the solvation error, and B3LYP/ma-def2-TZVP has the gas-phase value closest to experiment but the largest total error.
+- The total solvation error is M06-2X-D3(0)/ma-def2-SVP +33.9 (+8.1), M06-2X/ma-def2-TZVP +28.2 (+6.7), B3LYP/ma-def2-TZVP +17.7 (+4.2), DLPNO-CCSD(T)/ma-def2-TZVP +21.2 (+5.1). The bromide term hardly changes with the level; the hydroxide term does (-28.5, -37.7, -50.0, -44.3 kJ/mol in the same order). The gas-phase part: M06-2X-D3(0)/ma-def2-SVP -45.6 (-10.9), M06-2X/ma-def2-TZVP -23.8 (-5.7), B3LYP/ma-def2-TZVP -1.6 (-0.4), DLPNO-CCSD(T)/ma-def2-TZVP -8.5 (-2.0). So M06-2X/ma-def2-TZVP's small total error (+4.4 (+1.0)) is a cancellation of a gas-phase error against the solvation error, and B3LYP/ma-def2-TZVP has the gas-phase value closest to experiment but the largest total error.
 - SMD cavity radius ORCA used for Br: 3.06 Å (ORCA 6.1.1, "element-dependent radii"). The electrostatic part of the computed bromide solvation, -221.8 kJ/mol, is close to the Born value for a point charge in a sphere of that radius (-224.1 kJ/mol). The measured value would need a Born sphere of about 2.4 Å. So the bromide error follows from the size of the cavity SMD gives Br; this radius was not checked against the SMD paper (Marenich, Cramer and Truhlar 2009).
 
 **Sources and standard state.** Every solvation free energy is 1 M (gas) → 1 M (solution), 298.15 K. ORCA's G is for 1 atm in both phases, so the 1 atm → 1 M term (7.92 kJ/mol) cancels in G(solution) − G(gas). Neutrals: FreeSolv v0.52 (Mobley and Guthrie, J. Comput.-Aided Mol. Des. 2014, 28, 711), entries mobley_1636752 (methanol, −5.10 kcal/mol) and mobley_8983100 (bromomethane, −0.82 kcal/mol), experimental reference Rizzo et al., J. Chem. Theory Comput. 2006, 2, 128; FreeSolv's ±0.60 kcal/mol for these two is a default ("not presently available"), not a measured uncertainty, and FreeSolv does not state its standard state (its methanol value equals the 1 M → 1 M value of Kelly et al., Table 3). Ions: C. P. Kelly, C. J. Cramer and D. G. Truhlar, J. Phys. Chem. B 2006, 110, 16066, Table 8 ('this work'; p. 58 of the authors' final manuscript, comp.chem.umn.edu/Truhlar/docs/final744.pdf; standard state in Section 2, pp. 5–6): OH⁻ −104.7 and Br⁻ −68.3 kcal/mol with ΔG*solv(H⁺) = −265.9 kcal/mol. Cross-check, same table, column 'ref 23' (Pliego and Riveros 2002): OH⁻ −105.0, Br⁻ −68.6 kcal/mol, the same bromide − hydroxide difference.
 
-**Caveats.** The measured solution ΔrG (−100.8 kJ/mol) built CH₃Br(aq) from a Henry constant (+4.70 kJ/mol, 1 bar → 1 mol/kg); FreeSolv's value used here for bromomethane corresponds to +4.53 kJ/mol for the same step. That moves the derived gas-phase value, and the split between (a) and the bromomethane term, by 0.17 kJ/mol; the total error is unchanged. Gas-phase G uses the working-level frequencies of the gas geometry; solution G those of the SMD geometry. No structure had an imaginary frequency.
+**Caveats.** The measured solution ΔrG (−100.8 kJ/mol) built CH₃Br(aq) from a Henry constant (+4.70 kJ/mol, 1 bar → 1 mol/kg); FreeSolv's value used here for bromomethane corresponds to +4.53 kJ/mol for the same step. That moves the derived gas-phase value, and the split between (a) and the bromomethane term, by 0.17 kJ/mol; the total error is unchanged. Gas-phase G uses the working-level frequencies of the gas geometry; solution G those of the SMD geometry. No structure had an imaginary frequency. Symmetry numbers (J. Picione, 2026-12-01; `00_inputs/symmetry.toml`): bromomethane is C3v, σ = 3, in both phases; ORCA used σ = 3 for the gas structure but σ = 1 for the SMD structure (printed Cs), so the SMD free energy is corrected by RT ln 3 = 2.72 kJ/mol. The other three species need no correction.
 
 ## 10. Sensitivity check: SMD18 bromine radius (J. Picione, 2026-11-20)
 
@@ -224,10 +226,10 @@ Sensitivity check only: every other number in this summary stays on standard SMD
 
 | Level | Standard SMD (Br 3.06 Å) | SMD18 Br (2.60 Å) | Change |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | 91.5 (21.9) | 83.6 (20.0) | -7.9 (-1.9) |
-| M06-2X/ma-def2-TZVP | 94.1 (22.5) | 86.5 (20.7) | -7.6 (-1.8) |
-| B3LYP/ma-def2-TZVP | 79.4 (19.0) | 71.9 (17.2) | -7.5 (-1.8) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 100.4 (24.0) | 93.1 (22.2) | -7.3 (-1.7) |
+| M06-2X/ma-def2-SVP (working level) | 88.8 (21.2) | 80.9 (19.3) | -7.9 (-1.9) |
+| M06-2X/ma-def2-TZVP | 91.4 (21.8) | 83.8 (20.0) | -7.6 (-1.8) |
+| B3LYP/ma-def2-TZVP | 76.7 (18.3) | 69.2 (16.5) | -7.5 (-1.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 97.6 (23.3) | 90.4 (21.6) | -7.3 (-1.7) |
 | Measured | 94.9 (22.7) | | |
 
 **ΔG‡ from the reactant complex (298.15 K):**
@@ -243,16 +245,16 @@ Sensitivity check only: every other number in this summary stays on standard SMD
 
 | Level | Standard SMD (Br 3.06 Å) | SMD18 Br (2.60 Å) | Change |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | -109.8 (-26.2) | -140.3 (-33.5) | -30.5 (-7.3) |
-| M06-2X/ma-def2-TZVP | -93.7 (-22.4) | -123.4 (-29.5) | -29.7 (-7.1) |
-| B3LYP/ma-def2-TZVP | -82.0 (-19.6) | -110.6 (-26.4) | -28.6 (-6.8) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -85.3 (-20.4) | -115.2 (-27.5) | -29.9 (-7.1) |
+| M06-2X/ma-def2-SVP (working level) | -112.5 (-26.9) | -143.0 (-34.2) | -30.5 (-7.3) |
+| M06-2X/ma-def2-TZVP | -96.4 (-23.0) | -126.1 (-30.1) | -29.7 (-7.1) |
+| B3LYP/ma-def2-TZVP | -84.7 (-20.2) | -113.3 (-27.1) | -28.6 (-6.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -88.1 (-21.0) | -117.9 (-28.2) | -29.9 (-7.1) |
 | Measured | -100.8 (-24.1) | | |
 
 **Findings.**
 
-- **Barrier.** With the SMD18 radius every barrier drops by 7.3–8.0 kJ/mol (1.7–1.9 kcal/mol). The TS gains about 30 % of what free bromide gains (−9.6 against −32.2 kJ/mol at DLPNO-CCSD(T)), while bromomethane and the reactant complex gain only 2.3 kJ/mol. DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ from separated reactants goes from 100.4 to 93.1 kJ/mol, against 94.9 measured: from 5.5 kJ/mol above to 1.8 kJ/mol below.
-- **Reaction free energy.** ΔrG drops by 28.6–30.5 kJ/mol (6.8–7.3 kcal/mol), almost all of it from bromide. At DLPNO-CCSD(T) it goes from −85.3 to −115.2 kJ/mol, against −100.8 measured: the error changes from +15.5 to −14.4 kJ/mol. It is about as large as before, with the opposite sign.
-- **Why the reaction energy does not improve (with section 9).** Bromide's computed solvation becomes −255.1 kJ/mol at DLPNO-CCSD(T) (was −222.9), still 30.7 kJ/mol short of the measured −285.8. Before, that shortfall was offset by hydroxide's over-solvation (−44.3 kJ/mol in the error split); with the smaller radius the offset is too large. Bromomethane's computed solvation also moves away from experiment (−9.4 against −3.4 measured, was −7.0).
-- **With E2.** The same radius lowers the E2 barrier by 5.8 kJ/mol at DLPNO-CCSD(T) and moves it away from experiment (99.6 → 93.8 kJ/mol against 105.1 measured), so it does not improve both reactions at once.
+- **Barrier.** With the SMD18 radius every barrier drops by 7.3–8.0 kJ/mol (1.7–1.9 kcal/mol). The TS gains about 30 % of what free bromide gains (−9.6 against −32.2 kJ/mol at DLPNO-CCSD(T)), while bromomethane and the reactant complex gain only 2.3 kJ/mol. DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ from separated reactants goes from 97.6 to 90.4 kJ/mol, against 94.9 measured: from 2.7 kJ/mol above to 4.5 kJ/mol below, so the radius moves it further from experiment.
+- **Reaction free energy.** ΔrG drops by 28.6–30.5 kJ/mol (6.8–7.3 kcal/mol), almost all of it from bromide. At DLPNO-CCSD(T) it goes from −88.1 to −117.9 kJ/mol, against −100.8 measured: the error changes from +12.7 to −17.1 kJ/mol. It is larger than before, with the opposite sign.
+- **Why the reaction energy does not improve (with section 9).** Bromide's computed solvation becomes −255.1 kJ/mol at DLPNO-CCSD(T) (was −222.9), still 30.7 kJ/mol short of the measured −285.8. Before, that shortfall was offset by hydroxide's over-solvation (−44.3 kJ/mol in the error split); with the smaller radius the offset is too large. Bromomethane's computed solvation also moves away from experiment (−6.7 against −3.4 measured, was −4.3).
+- **With E2.** The same radius lowers the E2 barrier by 5.8 kJ/mol at DLPNO-CCSD(T) and moves it away from experiment (97.9 → 92.1 kJ/mol against 105.1 measured): it moves both barriers away from experiment.
 - **Geometries** are the standard-SMD ones; no structure was reoptimized with the new radius.

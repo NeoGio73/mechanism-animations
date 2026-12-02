@@ -16,10 +16,10 @@ Sensitivity check only: every other number in this summary stays on standard SMD
 
 | Level | Standard SMD (Br 3.06 Å) | SMD18 Br (2.60 Å) | Change |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | 91.5 (21.9) | 83.6 (20.0) | -7.9 (-1.9) |
-| M06-2X/ma-def2-TZVP | 94.1 (22.5) | 86.5 (20.7) | -7.6 (-1.8) |
-| B3LYP/ma-def2-TZVP | 79.4 (19.0) | 71.9 (17.2) | -7.5 (-1.8) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 100.4 (24.0) | 93.1 (22.2) | -7.3 (-1.7) |
+| M06-2X/ma-def2-SVP (working level) | 88.8 (21.2) | 80.9 (19.3) | -7.9 (-1.9) |
+| M06-2X/ma-def2-TZVP | 91.4 (21.8) | 83.8 (20.0) | -7.6 (-1.8) |
+| B3LYP/ma-def2-TZVP | 76.7 (18.3) | 69.2 (16.5) | -7.5 (-1.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 97.6 (23.3) | 90.4 (21.6) | -7.3 (-1.7) |
 | Measured | 94.9 (22.7) | | |
 
 **ΔG‡ from the reactant complex (298.15 K):**
@@ -35,16 +35,16 @@ Sensitivity check only: every other number in this summary stays on standard SMD
 
 | Level | Standard SMD (Br 3.06 Å) | SMD18 Br (2.60 Å) | Change |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | -109.8 (-26.2) | -140.3 (-33.5) | -30.5 (-7.3) |
-| M06-2X/ma-def2-TZVP | -93.7 (-22.4) | -123.4 (-29.5) | -29.7 (-7.1) |
-| B3LYP/ma-def2-TZVP | -82.0 (-19.6) | -110.6 (-26.4) | -28.6 (-6.8) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -85.3 (-20.4) | -115.2 (-27.5) | -29.9 (-7.1) |
+| M06-2X/ma-def2-SVP (working level) | -112.5 (-26.9) | -143.0 (-34.2) | -30.5 (-7.3) |
+| M06-2X/ma-def2-TZVP | -96.4 (-23.0) | -126.1 (-30.1) | -29.7 (-7.1) |
+| B3LYP/ma-def2-TZVP | -84.7 (-20.2) | -113.3 (-27.1) | -28.6 (-6.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -88.1 (-21.0) | -117.9 (-28.2) | -29.9 (-7.1) |
 | Measured | -100.8 (-24.1) | | |
 
 **Findings.**
 
-- **Barrier.** With the SMD18 radius every barrier drops by 7.3–8.0 kJ/mol (1.7–1.9 kcal/mol). The TS gains about 30 % of what free bromide gains (−9.6 against −32.2 kJ/mol at DLPNO-CCSD(T)), while bromomethane and the reactant complex gain only 2.3 kJ/mol. DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ from separated reactants goes from 100.4 to 93.1 kJ/mol, against 94.9 measured: from 5.5 kJ/mol above to 1.8 kJ/mol below.
-- **Reaction free energy.** ΔrG drops by 28.6–30.5 kJ/mol (6.8–7.3 kcal/mol), almost all of it from bromide. At DLPNO-CCSD(T) it goes from −85.3 to −115.2 kJ/mol, against −100.8 measured: the error changes from +15.5 to −14.4 kJ/mol. It is about as large as before, with the opposite sign.
-- **Why the reaction energy does not improve (with section 9).** Bromide's computed solvation becomes −255.1 kJ/mol at DLPNO-CCSD(T) (was −222.9), still 30.7 kJ/mol short of the measured −285.8. Before, that shortfall was offset by hydroxide's over-solvation (−44.3 kJ/mol in the error split); with the smaller radius the offset is too large. Bromomethane's computed solvation also moves away from experiment (−9.4 against −3.4 measured, was −7.0).
-- **With E2.** The same radius lowers the E2 barrier by 5.8 kJ/mol at DLPNO-CCSD(T) and moves it away from experiment (99.6 → 93.8 kJ/mol against 105.1 measured), so it does not improve both reactions at once.
+- **Barrier.** With the SMD18 radius every barrier drops by 7.3–8.0 kJ/mol (1.7–1.9 kcal/mol). The TS gains about 30 % of what free bromide gains (−9.6 against −32.2 kJ/mol at DLPNO-CCSD(T)), while bromomethane and the reactant complex gain only 2.3 kJ/mol. DLPNO-CCSD(T)/ma-def2-TZVP ΔG‡ from separated reactants goes from 97.6 to 90.4 kJ/mol, against 94.9 measured: from 2.7 kJ/mol above to 4.5 kJ/mol below, so the radius moves it further from experiment.
+- **Reaction free energy.** ΔrG drops by 28.6–30.5 kJ/mol (6.8–7.3 kcal/mol), almost all of it from bromide. At DLPNO-CCSD(T) it goes from −88.1 to −117.9 kJ/mol, against −100.8 measured: the error changes from +12.7 to −17.1 kJ/mol. It is larger than before, with the opposite sign.
+- **Why the reaction energy does not improve (with section 9).** Bromide's computed solvation becomes −255.1 kJ/mol at DLPNO-CCSD(T) (was −222.9), still 30.7 kJ/mol short of the measured −285.8. Before, that shortfall was offset by hydroxide's over-solvation (−44.3 kJ/mol in the error split); with the smaller radius the offset is too large. Bromomethane's computed solvation also moves away from experiment (−6.7 against −3.4 measured, was −4.3).
+- **With E2.** The same radius lowers the E2 barrier by 5.8 kJ/mol at DLPNO-CCSD(T) and moves it away from experiment (97.9 → 92.1 kJ/mol against 105.1 measured): it moves both barriers away from experiment.
 - **Geometries** are the standard-SMD ones; no structure was reoptimized with the new radius.
