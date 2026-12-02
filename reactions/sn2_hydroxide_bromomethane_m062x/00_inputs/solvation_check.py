@@ -1,7 +1,8 @@
 """SN2: per-species solvation check (J. Picione, 2026-11-19). Small jobs, no path rerun.
 
 Purpose: find where the error in the SN2 reaction free energy comes from (DLPNO-CCSD(T) -85.3 kJ/mol against
--100.8 kJ/mol measured): the gas-phase reaction energy, or the solvation of particular species.
+-100.8 kJ/mol measured; -88.1 kJ/mol after the symmetry correction of 2026-12-01): the gas-phase reaction energy,
+or the solvation of particular species.
 
 Jobs (this script):
   1. Gas phase, working level: the same keywords and settings as the SMD jobs of 01_ts/fragments, without the

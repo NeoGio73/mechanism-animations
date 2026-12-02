@@ -616,6 +616,9 @@ Status, 2026-11-17:
   frequency) was computed: 0.08 kJ/mol lower in E but 0.90 kJ/mol (0.22 kcal/mol) higher in G at the working level
   (single points, trans − gauche ΔE: M06-2X/ma-def2-TZVP −0.06, B3LYP/ma-def2-TZVP +0.46, DLPNO-CCSD(T)/ma-def2-TZVP
   +0.18 kJ/mol). **Gauche stays the reference; no E2 value changes.**
+  (Update 2026-12-01, symmetry numbers and mirror images, `docs/si_corrections.md` entry 16: gauche ethanol is
+  chiral, so its two mirror images count; trans ethanol now lies 2.62 kJ/mol (0.63 kcal/mol) above gauche in G.
+  Gauche stays the reference.)
 - **SN2** (hydroxide, bromomethane, methanol, bromide), **cyanide + acetone** (cyanide, acetone, the cyanohydrin
   alkoxide) and the remaining E2 species (ethoxide, 2-bromopropane, propene, bromide) have a single conformer
   (acetone: the first optimization stopped on a methyl-rotation saddle point, −92 cm⁻¹, and was reoptimized to the
@@ -682,6 +685,8 @@ SMD represents water as a continuum, with no explicit water molecules. It theref
 
 Purpose: find where the error in the SN2 reaction free energy comes from (DLPNO-CCSD(T)/ma-def2-TZVP −85.3 kJ/mol
 against −100.8 kJ/mol measured). Small jobs; no path rerun.
+(Update 2026-12-01, symmetry numbers, `docs/si_corrections.md` entry 16: the SN2 reaction free energy is now
+−88.1 kJ/mol at DLPNO-CCSD(T)/ma-def2-TZVP, bromomethane counted with σ = 3.)
 
 - **Gas-phase jobs.** The same keywords and settings as the SMD water jobs of `01_ts/fragments`, without the
   solvent (no `CPCM(water)`, no `%cpcm` block): Opt Freq for hydroxide, bromomethane and methanol, started from the

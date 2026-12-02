@@ -555,7 +555,13 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
     −85.3 → −88.1 kJ/mol (measured −100.8; +15.5 → +12.7). ΔS‡ from separated reactants rises by R ln 3 = 9.13 J
     mol⁻¹ K⁻¹. Barriers from the reactant complex do not change. The solvation check (section 9 of the SN2 summary)
     gains the same 2.72 kJ/mol on bromomethane's solvation free energy (DLPNO-CCSD(T) −7.0 → −4.3 kJ/mol, measured
-    −3.4); the gas-phase part does not change.
+    −3.4); the gas-phase part does not change. Bromomethane is the only species whose gas-phase and solution
+    outputs carried different ORCA symmetry numbers (gas C3v, σ = 3; solution Cs, σ = 1). Pairs checked: the SN2
+    solvation check (`03_solvation/gas` against `01_ts/fragments`): hydroxide 1/1, bromomethane 3/1, methanol 1/1,
+    bromide single atom in both; the Diels–Alder gas-phase optimizations (`03_gas_phase/opt` against
+    `01_ts/fragments` and `01_stationary/ts`): TS 1/1, ethylene 4/4, s-trans butadiene 2/2, gauche butadiene 1/1.
+    The gas-phase single points of the solvation-scheme check (entry 13) and of the Diels–Alder `01_ts/gas_phase`
+    step reuse the solution thermal corrections, so they carry no symmetry number of their own.
   - E2: the TS, both complexes and gauche ethanol are chiral; ethoxide, 2-bromopropane and propene are not. ΔG‡ from
     separated reactants and ΔrG fall by RT ln 2 = 1.72 kJ/mol; DLPNO-CCSD(T) 99.6 → 97.9 kJ/mol (measured 105.1;
     −5.5 → −7.2) and −108.3 → −110.0 kJ/mol. ΔS‡ rises by R ln 2 = 5.76 J mol⁻¹ K⁻¹. Barriers from the reactant
