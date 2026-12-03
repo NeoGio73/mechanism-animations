@@ -11,7 +11,27 @@ Textbook organic reaction mechanisms, computed rather than drawn. For each react
 4. each reaction has a card stating the level of theory, solvent model, barrier and known
    limitations.
 
-Pilot reaction: SN2, HO⁻ + CH₃Br → CH₃OH + Br⁻ (`reactions/sn2_hydroxide_bromomethane/`).
+## Reaction folders
+
+Final reactions used in the paper (working level M06-2X-D3(0)/ma-def2-SVP, SMD):
+
+- `reactions/sn2_hydroxide_bromomethane_m062x/`: SN2, hydroxide + bromomethane (water)
+- `reactions/e2_ethoxide_2_bromopropane_m062x/`: E2, ethoxide + 2-bromopropane (ethanol)
+- `reactions/nucadd_cyanide_acetone_m062x/`: nucleophilic addition, cyanide + acetone (water)
+- `reactions/da_butadiene_ethylene_m062x/`: Diels–Alder, butadiene + ethylene (toluene)
+- `reactions/hshift_2_3_dimethyl_2_butyl_m062x/`: 1,2-hydride shift, 2,3-dimethyl-2-butyl cation (dichloromethane)
+- `reactions/hshift_3_methyl_2_butyl_m062x/`: 1,2-hydride shift, 3-methyl-2-butyl cation (dichloromethane)
+
+Superseded pilot folders (B3LYP-D3(BJ) working level). No final result comes from them; the level tests and
+ORCA IRC tests in the Supporting Information do:
+
+- `reactions/sn2_hydroxide_bromomethane/` (def2-SVP; the first pilot)
+- `reactions/sn2_hydroxide_bromomethane_masvp/` (ma-def2-SVP; IRC step and integrator tests)
+- `reactions/e2_ethoxide_2_bromopropane/`
+- `reactions/nucadd_cyanide_acetone/`
+- `reactions/da_butadiene_ethylene/`
+- `reactions/hshift_2_3_dimethyl_2_butyl/`
+- `reactions/hshift_3_methyl_2_butyl/`
 
 ## Viewing
 
