@@ -13,6 +13,8 @@ free energies without any correction.
    1.72 kJ/mol; gauche butadiene (C2 and chiral, ORCA: C1) comes out unchanged.
 4. No change where every structure is chiral with σ = 1: the tertiary hydride shift's table equals ORCA's.
 5. The settings files agree with a fresh analysis of the geometries (SN2 and E2).
+6. Acetone is treated as C2v by decision (J. Picione, 2026-12-02): sigma 2, no mirror-image factor, although the
+   analysis finds a chiral C2 minimum; both are recorded in the settings file.
 Run: .venv/Scripts/python.exe -X utf8 tests/test_symmetry.py
 """
 import json
@@ -108,7 +110,8 @@ def test_chiral_minimum() -> None:
     assert sy.entry(RX / n2, end_out(o2["ep"], "reactant_complex"))["chiral"]
     assert not sy.entry(RX / n2, ts_out(o2["rx"]))["chiral"]
     assert close(t2["cx"], o2["cx"] + RT * math.log(2)), (t2["cx"], o2["cx"])
-    assert close(t2["sep"], o2["sep"]) and close(t2["rxn"], o2["rxn"])
+    # acetone is treated as C2v since 2026-12-02 (test 6): +RT ln 2 on the reactant side
+    assert close(t2["sep"], o2["sep"] - RT * math.log(2)) and close(t2["rxn"], o2["rxn"] - RT * math.log(2))
     n3 = "da_butadiene_ethylene_m062x"
     o3 = orca_rows(n3)
     e3 = sy.entry(RX / n3, frag_out("butadiene_s-cis", o3["frag"]))
@@ -125,6 +128,16 @@ def test_all_chiral_cancels() -> None:
     print(f"4. tertiary hydride shift unchanged: ΔG‡ {t['sep']:.2f}, from the open cation {t['cx']:.2f} kJ/mol")
 
 
+def test_acetone_c2v() -> None:
+    """J. Picione, 2026-12-02: acetone treated as C2v (sigma 2, no mirror-image factor) although the geometric
+    analysis finds a chiral C2 minimum; the decision is recorded next to the analysis in symmetry.toml."""
+    R = RX / "nucadd_cyanide_acetone_m062x"
+    e = sy.entry(R, "01_ts/fragments/acetone/acetone_min.out")
+    assert (e["sigma"], e["chiral"], e["analysis_sigma"], e["analysis_chiral"]) == (2, False, 2, True), e
+    assert close(sy.correction_from(e), RT * math.log(2))
+    print(f"6. acetone C2v: sigma 2, not chiral (analysis: C2, chiral); +{sy.correction_from(e):.2f} kJ/mol on its G")
+
+
 def test_settings_agree() -> None:
     for n in ("sn2_hydroxide_bromomethane_m062x", "e2_ethoxide_2_bromopropane_m062x"):
         bad = sy.check(RX / n)
@@ -137,5 +150,6 @@ if __name__ == "__main__":
     test_chiral_ts()
     test_chiral_minimum()
     test_all_chiral_cancels()
+    test_acetone_c2v()
     test_settings_agree()
     print("all passed")

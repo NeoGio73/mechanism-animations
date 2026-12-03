@@ -1,10 +1,10 @@
 # Results summary: Nucleophilic addition, cyanide + acetone
 
-`N≡C⁻ + (CH₃)₂C=O → (CH₃)₂C(O⁻)C≡N`, in water (SMD), 298.15 K. Reaction folder `reactions/nucadd_cyanide_acetone_m062x`. Written 2026-12-01 08:20 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
+`N≡C⁻ + (CH₃)₂C=O → (CH₃)₂C(O⁻)C≡N`, in water (SMD), 298.15 K. Reaction folder `reactions/nucadd_cyanide_acetone_m062x`. Written 2026-12-02 19:57 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
 
 **Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. "Separated reactants" means cyanide + acetone, each optimized on its own (single conformers). Steps that change the number of molecules use the 1 M standard state (RT ln 24.47 = 7.93 kJ/mol per mole of solute: subtracted for each molecule lost, added for each gained); steps from the reactant complex involve no change in the number of molecules, so no standard-state term applies. ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) to the electronic energy of the level named. ΔH needs no standard-state term.
 
-**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: reactant complex: chiral (mirror image 0.42 Å away), -1.72 kJ/mol (-0.41 kcal/mol). Unchanged although chiral: acetone (σ = 2 with two mirror images, the same count as ORCA's σ = 1).
+**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: reactant complex: chiral (mirror image 0.42 Å away), -1.72 kJ/mol (-0.41 kcal/mol); acetone: σ = 2 (ORCA: C1, σ = 1), +1.72 kJ/mol (+0.41 kcal/mol).
 
 ## 1. Path
 
@@ -42,10 +42,10 @@
 |---|---|---|---|---|---|
 | cyanide (`[C-]#N`, job `cyanide`) | separated reactant | C–N 1.174 Å | none | — | — |
 | acetone (`CC(C)=O`, job `acetone_min`) | separated reactant | C–C 1.500 Å, C–O 1.221 Å | none | — | — |
-| reactant complex | reactant end of the path | C(N)–C 3.208 Å, C–O 1.221 Å | none | -11.8 (-2.8) | +16.6 (+4.0) |
-| TS |  | C(N)–C 2.080 Å, C–O 1.261 Å | 1 | +27.1 (+6.5) | +67.4 (+16.1) |
-| product complex | product end of the path | C(N)–C 1.514 Å, C–O 1.376 Å | none | -22.5 (-5.4) | +26.4 (+6.3) |
-| acetone_cyanohydrin_alkoxide (`CC(C)(C#N)[O-]`) | separated product | C–C 1.513–1.540 Å, C–N 1.159 Å, C–O 1.376 Å | none | -22.8 (-5.5) | +26.3 (+6.3) |
+| reactant complex | reactant end of the path | C(N)–C 3.208 Å, C–O 1.221 Å | none | -11.8 (-2.8) | +14.9 (+3.5) |
+| TS |  | C(N)–C 2.080 Å, C–O 1.261 Å | 1 | +27.1 (+6.5) | +65.7 (+15.7) |
+| product complex | product end of the path | C(N)–C 1.514 Å, C–O 1.376 Å | none | -22.5 (-5.4) | +24.7 (+5.9) |
+| acetone_cyanohydrin_alkoxide (`CC(C)(C#N)[O-]`) | separated product | C–C 1.513–1.540 Å, C–N 1.159 Å, C–O 1.376 Å | none | -22.8 (-5.5) | +24.5 (+5.9) |
 
 The product is one molecule, so the product complex and the separated product are the same species optimized twice (from the path end and on its own); they differ by +0.36 kJ/mol in E. Reaction energies use the separated product.
 The reactant end of the path ended 0.245 Å (RMSD) from the reactant-end minimum, the product end 0.003 Å from the product-end minimum (section 6).
@@ -58,10 +58,10 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔE‡ | ΔH‡ | ΔG‡ |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | 27.1 (6.5) | 28.8 (6.9) | 67.4 (16.1) |
-| M06-2X/ma-def2-TZVP | 31.8 (7.6) | 33.5 (8.0) | 72.1 (17.2) |
-| B3LYP/ma-def2-TZVP | 36.3 (8.7) | 38.0 (9.1) | 76.6 (18.3) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 39.0 (9.3) | 40.7 (9.7) | 79.3 (19.0) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 27.1 (6.5) | 28.8 (6.9) | 65.7 (15.7) |
+| M06-2X/ma-def2-TZVP | 31.8 (7.6) | 33.5 (8.0) | 70.4 (16.8) |
+| B3LYP/ma-def2-TZVP | 36.3 (8.7) | 38.0 (9.1) | 74.9 (17.9) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 39.0 (9.3) | 40.7 (9.7) | 77.6 (18.6) |
 
 **Barriers, zero = reactant complex, 298.15 K:**
 
@@ -78,10 +78,10 @@ M06-2X/ma-def2-TZVP and B3LYP/ma-def2-TZVP give the same rounded barriers from t
 
 | Level | ΔrE | ΔrH | ΔrG | Reactant complex, ΔE / ΔG | Reverse barrier from acetone_cyanohydrin_alkoxide, ΔE‡ / ΔG‡ |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | -22.8 (-5.5) | -16.1 (-3.8) | +26.3 (+6.3) | -11.8 (-2.8) / +16.6 (+4.0) | 49.9 (11.9) / 41.1 (9.8) |
-| M06-2X/ma-def2-TZVP | -16.1 (-3.8) | -9.3 (-2.2) | +33.0 (+7.9) | -11.2 (-2.7) / +17.2 (+4.1) | 47.9 (11.4) / 39.1 (9.4) |
-| B3LYP/ma-def2-TZVP | -3.2 (-0.8) | +3.5 (+0.8) | +45.8 (+11.0) | -6.7 (-1.6) / +21.6 (+5.2) | 39.5 (9.4) / 30.8 (7.4) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -12.6 (-3.0) | -5.9 (-1.4) | +36.4 (+8.7) | -8.1 (-1.9) / +20.2 (+4.8) | 51.6 (12.3) / 42.9 (10.3) |
+| M06-2X/ma-def2-SVP (working level, geometries) | -22.8 (-5.5) | -16.1 (-3.8) | +24.5 (+5.9) | -11.8 (-2.8) / +14.9 (+3.5) | 49.9 (11.9) / 41.1 (9.8) |
+| M06-2X/ma-def2-TZVP | -16.1 (-3.8) | -9.3 (-2.2) | +31.3 (+7.5) | -11.2 (-2.7) / +15.5 (+3.7) | 47.9 (11.4) / 39.1 (9.4) |
+| B3LYP/ma-def2-TZVP | -3.2 (-0.8) | +3.5 (+0.8) | +44.1 (+10.5) | -6.7 (-1.6) / +19.9 (+4.8) | 39.5 (9.4) / 30.8 (7.4) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -12.6 (-3.0) | -5.9 (-1.4) | +34.7 (+8.3) | -8.1 (-1.9) / +18.5 (+4.4) | 51.6 (12.3) / 42.9 (10.3) |
 
 ΔrH was not asked for; it is given because it costs nothing. The reactant complex lies below separated reactants in E but above them in G at 1 M at every level: the binding energy does not pay for the entropy lost on association.
 
@@ -144,17 +144,17 @@ Experiment (water, 25 °C): cyanide addition to acetone, alkoxide formation. Equ
 | Level | ΔG‡ | ΔrG | Reverse ΔG‡ (from acetone_cyanohydrin_alkoxide) |
 |---|---|---|---|
 | Measured | 69.6 (16.6) | +10.5 (+2.5) | 59.1 (14.1) |
-| M06-2X/ma-def2-SVP (working level, geometries) | 67.4 (16.1), -2.2 (-0.5) | +26.3 (+6.3), +15.8 (+3.8) | 41.1 (9.8), -18.0 (-4.3) |
-| M06-2X/ma-def2-TZVP | 72.1 (17.2), +2.5 (+0.6) | +33.0 (+7.9), +22.5 (+5.4) | 39.1 (9.4), -20.0 (-4.8) |
-| B3LYP/ma-def2-TZVP | 76.6 (18.3), +7.0 (+1.7) | +45.8 (+11.0), +35.3 (+8.4) | 30.8 (7.4), -28.3 (-6.8) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 79.3 (19.0), +9.7 (+2.3) | +36.4 (+8.7), +25.9 (+6.2) | 42.9 (10.3), -16.2 (-3.9) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 65.7 (15.7), -3.9 (-0.9) | +24.5 (+5.9), +14.0 (+3.4) | 41.1 (9.8), -18.0 (-4.3) |
+| M06-2X/ma-def2-TZVP | 70.4 (16.8), +0.8 (+0.2) | +31.3 (+7.5), +20.8 (+5.0) | 39.1 (9.4), -20.0 (-4.8) |
+| B3LYP/ma-def2-TZVP | 74.9 (17.9), +5.3 (+1.3) | +44.1 (+10.5), +33.6 (+8.0) | 30.8 (7.4), -28.3 (-6.8) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 77.6 (18.6), +8.0 (+1.9) | +34.7 (+8.3), +24.2 (+5.8) | 42.9 (10.3), -16.2 (-3.9) |
 
 Limitations recorded for this comparison (card notes, `00_inputs/card_notes.toml`):
 
-- The path ends at the alkoxide, (CH₃)₂C(CN)O⁻, which lies above separated cyanide + acetone in free energy (ΔG = +26.3 kJ/mol (+6.3 kcal/mol) at the working level and +36.4 kJ/mol (+8.7 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP, 298 K, 1 M; electronically it is 22.8 kJ/mol (5.5 kcal/mol) and 12.6 kJ/mol (3.0 kcal/mol) below): the addition step on its own is uphill. The neutral cyanohydrin forms only after a later proton transfer (from HCN or water) that this path does not model.
-- Implicit solvent under-stabilizes the alkoxide: SMD has no explicit water molecules, so the hydrogen bonds that water donates to the alkoxide oxygen are missing. Against experiment, DLPNO-CCSD(T)/ma-def2-TZVP puts the barrier 9.7 kJ/mol (2.3 kcal/mol) too high (79.3 against 69.6 kJ/mol) and the reaction free energy 25.9 kJ/mol (6.2 kcal/mol) too high (+36.4 against +10.5 kJ/mol). The test with added water molecules (`04_explicit_water/explicit_water.md`) supports the missing hydrogen bonds for the reaction free energy. It does not explain the error in the barrier: the added waters raise the barrier by 4 to 8 kJ/mol, away from the measured value. The barrier error is left unassigned.
+- The path ends at the alkoxide, (CH₃)₂C(CN)O⁻, which lies above separated cyanide + acetone in free energy (ΔG = +24.5 kJ/mol (+5.9 kcal/mol) at the working level and +34.7 kJ/mol (+8.3 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP, 298 K, 1 M; electronically it is 22.8 kJ/mol (5.5 kcal/mol) and 12.6 kJ/mol (3.0 kcal/mol) below): the addition step on its own is uphill. The neutral cyanohydrin forms only after a later proton transfer (from HCN or water) that this path does not model.
+- Implicit solvent under-stabilizes the alkoxide: SMD has no explicit water molecules, so the hydrogen bonds that water donates to the alkoxide oxygen are missing. Against experiment, DLPNO-CCSD(T)/ma-def2-TZVP puts the barrier 8.0 kJ/mol (1.9 kcal/mol) too high (77.6 against 69.6 kJ/mol) and the reaction free energy 24.2 kJ/mol (5.8 kcal/mol) too high (+34.7 against +10.5 kJ/mol). The test with added water molecules (`04_explicit_water/explicit_water.md`) supports the missing hydrogen bonds for the reaction free energy. It does not explain the error in the barrier: the added waters raise the barrier by 4 to 8 kJ/mol, away from the measured value. The barrier error is left unassigned.
   _2026-11-27 (J. Picione): the argument that the barrier error is about 38 % of the product error, in proportion to the transition state's pyramidalization, was replaced after the explicit-water test._
-- The working-level barrier, ΔG‡ = 67.4 kJ/mol (16.1 kcal/mol), is closer to experiment (69.6 kJ/mol) than coupled cluster only through cancellation of errors: with the same functional, the larger ma-def2-TZVP basis raises it to 72.1 kJ/mol (17.2 kcal/mol).
+- The working-level barrier, ΔG‡ = 65.7 kJ/mol (15.7 kcal/mol), is closer to experiment (69.6 kJ/mol) than coupled cluster only through cancellation of errors: with the same functional, the larger ma-def2-TZVP basis raises it to 70.4 kJ/mol (16.8 kcal/mol).
 - The measured equilibrium constant rests on an estimated acidity of the cyanohydrin O–H (K₃ = 6.3 × 10⁻¹³, pKa 12.2, from a substituent-constant correlation, Ballinger and Long 1960, not a direct measurement), so ΔG° = +10.5 kJ/mol carries an uncertainty of a few kJ/mol. The forward rate constant does not depend on it. The reverse rate constant does: Schlesinger and Miller derive it rather than measure it, k₋₂ = k₂K₂ = k₂K′K_HCN/K₃ (their equation 24, p. 3734; 3.97 × 68.5 = 272 s⁻¹), so the reverse barrier from it (59.1 kJ/mol) carries the same uncertainty.
 - Table IV of Schlesinger and Miller does not state where the acetone rate constant comes from. They cite Svirbely and Roth 1953 as the earlier kinetic study of acetone, so that is its probable origin; this is not confirmed.
 - The measured rate constant refers to free cyanide (rate = k[CN⁻][R₂C=O]); observed rates depend on pH, because only CN⁻, not HCN, adds to the carbonyl.

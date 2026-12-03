@@ -201,6 +201,17 @@ NOTES = {   # hand-written notes kept in the settings file (J. Picione, 2026-12-
 }
 
 
+OVERRIDES = {   # decisions that replace the geometric verdict; the analysis values stay in the file for the record
+    ("nucadd_cyanide_acetone_m062x", "01_ts/fragments/acetone/acetone_min.out"): {
+        "sigma": 2, "chiral": False,
+        "note": "J. Picione, 2026-12-02: acetone is treated as C2v (sigma 2, no mirror-image factor). The minimum is "
+                "a C2 structure with both methyls turned about 12 deg the same way, but the C2v methyl-rotation saddle "
+                "between its two mirror images lies far below RT, so they are one molecule (B3LYP pilot: 0.17 kJ/mol, "
+                "76.8i cm-1; working level, C2v-held job 01_ts/fragments/acetone/c2v of 2026-12-02: 0.19 kJ/mol in E, "
+                "93.1i cm-1, the same stationary point as the first optimization acetone.out)."},
+}
+
+
 def hess_geometry(h: Path) -> Geometry:
     """The geometry of a frequency job (the $atoms block of its .hess file, bohr → Å)."""
     L = Path(h).read_text().splitlines()
@@ -241,6 +252,10 @@ def scan(rx_root: Path) -> list[dict]:
              "mirror_distance_A": round(d, 4), "n_atoms": len(g.symbols)}
         if (rx_root.name, rel) in NOTES:
             e["note"] = NOTES[(rx_root.name, rel)]
+        ov = OVERRIDES.get((rx_root.name, rel))
+        if ov:                                      # his decision replaces the geometric verdict; analysis kept
+            e["analysis_sigma"], e["analysis_chiral"] = e["sigma"], e["chiral"]
+            e.update(ov)
         out.append(e)
     atoms = []                                           # single atoms: thermo.atom, no frequency job
     fj = rx_root / "01_ts/fragments.json"
@@ -290,7 +305,7 @@ def write_settings(rx_root: Path) -> Path:
     for e in scan(rx_root):
         L.append("[[species]]")
         for k in ("out", "orca_point_group", "orca_sigma", "sigma", "rotations", "improper", "chiral",
-                  "mirror_distance_A", "n_atoms", "note"):
+                  "mirror_distance_A", "n_atoms", "analysis_sigma", "analysis_chiral", "note"):
             if k in e:
                 L.append(f"{k} = {_toml_value(e[k])}")
         L.append(f"correction_298K_kJ = {round(float(correction_from(e, 298.15)), 3)}")

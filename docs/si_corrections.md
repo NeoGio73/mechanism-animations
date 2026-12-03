@@ -471,26 +471,26 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
 
 | Level | n = 0 (production) | n = 1 | n = 2 | n = 3 | n = 3, earlier reference (CCC) |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | 67.4 (16.1) | 71.8 (17.2) | 71.0 (17.0) | 72.0 (17.2) | 64.1 (15.3) |
-| M06-2X/ma-def2-TZVP | 72.1 (17.2) | 75.3 (18.0) | 74.2 (17.7) | 76.2 (18.2) | 68.8 (16.4) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 79.3 (19.0) | 83.7 (20.0) | 85.8 (20.5) | 86.8 (20.7) | 75.2 (18.0) |
-| B3LYP/ma-def2-TZVP | 76.6 (18.3) | 82.5 (19.7) | 84.5 (20.2) | 84.6 (20.2) | 74.1 (17.7) |
+| M06-2X/ma-def2-SVP (working level) | 65.7 (15.7) | 70.1 (16.8) | 69.3 (16.6) | 70.2 (16.8) | 62.4 (14.9) |
+| M06-2X/ma-def2-TZVP | 70.4 (16.8) | 73.6 (17.6) | 72.5 (17.3) | 74.5 (17.8) | 67.1 (16.0) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 77.6 (18.6) | 82.0 (19.6) | 84.1 (20.1) | 85.0 (20.3) | 73.5 (17.6) |
+| B3LYP/ma-def2-TZVP | 74.9 (17.9) | 80.7 (19.3) | 82.8 (19.8) | 82.9 (19.8) | 72.4 (17.3) |
 | Measured | 69.6 (16.6) | | | | |
 
 **ΔrG:**
 
 | Level | n = 0 (production) | n = 1 | n = 2 | n = 3 | n = 3, earlier reference (CCC) |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | +26.3 (+6.3) | +18.7 (+4.5) | +9.2 (+2.2) | +0.2 (+0.0) | −7.7 (−1.8) |
-| M06-2X/ma-def2-TZVP | +33.0 (+7.9) | +25.8 (+6.2) | +17.6 (+4.2) | +10.3 (+2.5) | +2.9 (+0.7) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | +36.4 (+8.7) | +31.5 (+7.5) | +23.0 (+5.5) | +14.7 (+3.5) | +3.2 (+0.8) |
-| B3LYP/ma-def2-TZVP | +45.8 (+11.0) | +42.1 (+10.1) | +33.9 (+8.1) | +27.0 (+6.4) | +16.4 (+3.9) |
+| M06-2X/ma-def2-SVP (working level) | +24.5 (+5.9) | +16.9 (+4.0) | +7.5 (+1.8) | −1.6 (−0.4) | −9.4 (−2.2) |
+| M06-2X/ma-def2-TZVP | +31.3 (+7.5) | +24.1 (+5.8) | +15.8 (+3.8) | +8.6 (+2.0) | +1.2 (+0.3) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | +34.7 (+8.3) | +29.8 (+7.1) | +21.3 (+5.1) | +13.0 (+3.1) | +1.5 (+0.4) |
+| B3LYP/ma-def2-TZVP | +44.1 (+10.5) | +40.3 (+9.6) | +32.2 (+7.7) | +25.3 (+6.0) | +14.7 (+3.5) |
 | Measured | +10.5 (+2.5) | | | | |
 
-- **Mirror images (2026-12-01, entry 16).** Values above with the symmetry rule of entry 16. This is the only place where the 0.1 Å cut for a chiral structure matters. The kept transition-state clusters for n = 2 (OO, 0.010 Å) and n = 3 (OON, 0.069 Å) have mirror images closer than 0.1 Å and are treated as achiral: the two mirror images are closer than the thermal motion of the soft modes, so they are one well, not two (outside this test every structure lies below 0.01 Å or above 0.2 Å; among the other clusters only alkoxide·(H₂O)1 N (0.054 Å, not kept) lies in between). If both were counted as chiral, the n = 2 barrier would be 69.3 / 72.5 / 84.1 / 82.8 kJ/mol and the n = 3 barrier would be 70.2 / 74.5 / 85.0 / 82.9 kJ/mol (working level / M06-2X/ma-def2-TZVP / DLPNO-CCSD(T)/ma-def2-TZVP / B3LYP/ma-def2-TZVP).
+- **Mirror images (2026-12-01, entry 16; acetone C2v since 2026-12-02, entry 17).** Values above with the symmetry rules of entries 16 and 17. This is the only place where the 0.1 Å cut for a chiral structure matters. The kept transition-state clusters for n = 2 (OO, 0.010 Å) and n = 3 (OON, 0.069 Å) have mirror images closer than 0.1 Å and are treated as achiral: the two mirror images are closer than the thermal motion of the soft modes, so they are one well, not two (outside this test every structure lies below 0.01 Å or above 0.2 Å; among the other clusters only alkoxide·(H₂O)1 N (0.054 Å, not kept) lies in between). If both were counted as chiral, the n = 2 barrier would be 67.5 / 70.8 / 82.4 / 81.0 kJ/mol and the n = 3 barrier would be 68.5 / 72.8 / 83.3 / 81.2 kJ/mol (working level / M06-2X/ma-def2-TZVP / DLPNO-CCSD(T)/ma-def2-TZVP / B3LYP/ma-def2-TZVP).
 - **Retry of two n = 3 arrangements (2026-11-27 01:42–01:47; his rules, fixed before the run):** one more optimization each of cyanide·(H₂O)3 NNC and NCC, started 0.1 Å along the remaining imaginary mode, same level and keywords (Opt Freq), no second attempt; a true minimum joins the usable set and the lowest usable free energy is the reference; no energy from a structure with an imaginary mode is used. NNC became a true minimum (lowest frequency 17.4 cm⁻¹); NCC kept an imaginary frequency (33.2i cm⁻¹) and is not used.
   The earlier n = 3 reference, cyanide·(H₂O)3 CCC (last column), was replaced because NNC, which still had an imaginary frequency (85i cm⁻¹) after its first optimization, became a true minimum (lowest frequency 17.4 cm⁻¹) after one more optimization with the same settings and lies 7.8 kJ/mol (1.9 kcal/mol) below CCC in working-level free energy.
-- **Reading.** At DLPNO-CCSD(T)/ma-def2-TZVP the added waters raise the barrier by 4.4 to 7.5 kJ/mol (1.1 to 1.8 kcal/mol) at every n (4.4, 6.5 and 7.5 kJ/mol for n = 1, 2, 3), further from the measured 69.6 kJ/mol, and lower the reaction free energy by 4.9, 13.4 and 21.7 kJ/mol (1.2, 3.2 and 5.2 kcal/mol) for n = 1, 2, 3, to +14.7 kJ/mol at n = 3, still above the measured +10.5 kJ/mol and not yet levelled off.
+- **Reading.** At DLPNO-CCSD(T)/ma-def2-TZVP the added waters raise the barrier by 4.4 to 7.4 kJ/mol (1.1 to 1.8 kcal/mol) at every n (4.4, 6.5 and 7.4 kJ/mol for n = 1, 2, 3), further from the measured 69.6 kJ/mol, and lower the reaction free energy by 4.9, 13.4 and 21.7 kJ/mol (1.2, 3.2 and 5.2 kcal/mol) for n = 1, 2, 3, to +13.0 kJ/mol at n = 3, still above the measured +10.5 kJ/mol and not yet levelled off.
 - **Arrangements not used (22 of 25 usable):** ts·(H₂O)1 with water on N (not a transition state: it moved back to an
   acetone + cyanide·water complex, C···C 3.30 Å, 14i cm⁻¹, overlap 0.06 with the reaction mode); cyanide·(H₂O)2 CC
   (82i cm⁻¹; 4.2 kJ/mol above the kept NC in E and 3.0 kJ/mol in G); cyanide·(H₂O)3 NCC (33i cm⁻¹ after the retry).
@@ -571,6 +571,8 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
     from the complex rise by 1.72 kJ/mol (DLPNO-CCSD(T) 57.4 → 59.1 and 110.7 → 112.4 kJ/mol); the complex lies
     1.72 kJ/mol lower in G against separated reactants. Barriers from separated reactants and ΔrG do not change.
     Gauche butadiene stays 9.48 kJ/mol above s-trans in G.
+    (2026-12-02, entry 17: acetone is now treated as C2v, which changes the cyanide barrier from separated
+    reactants and ΔrG; the values in this entry are those of 2026-12-01.)
   - Cyanide explicit-water test (entry 15): n = 1 ΔG‡ −1.72 kJ/mol, n = 3 ΔG‡ +1.72 kJ/mol (also the earlier n = 3
     reference column, CCC), n = 1 and n = 2 ΔrG −1.72 kJ/mol; the kept arrangement does not change for any species
     or n.
@@ -583,3 +585,47 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
   `02_irc/barriers.json`, `03_br_radius/br_radius.json`, `03_solvation/solvation.json`,
   `04_explicit_water/explicit_water.json`, `docs/results/smd_scheme_check.md` and `.json`. ORCA's own free energies
   stay unchanged in every JSON file (`G_eh`); no ORCA job was run.
+
+## 17. Acetone treated as C2v (J. Picione, 2026-12-02)
+
+- **Decision (J. Picione):** acetone counts as C2v, symmetry number 2 and no mirror-image factor. Entry 16 had
+  counted it as chiral C2 (σ = 2, two mirror images), which nets out to ORCA's σ = 1. Its free energy rises by
+  RT ln 2 = 1.72 kJ/mol (0.41 kcal/mol) at 298.15 K.
+- **Why:** the working-level minimum (`01_ts/fragments/acetone/acetone_min`) is a C2 structure with both methyls
+  turned the same way (O=C–C–H of the in-plane hydrogens −12.3° and −12.2°; mirror image 0.36 Å away). The C2v
+  structure between the two mirror images is a methyl-rotation saddle point far below RT (2.48 kJ/mol at 298.15 K),
+  so the two mirror images are one molecule.
+  - B3LYP pilot (run log 2026-11-10 01:14): 0.17 kJ/mol (0.04 kcal/mol), 76.8i cm⁻¹.
+  - Working level, C2v-held optimization of 2026-12-02 (`01_ts/fragments/acetone/c2v`, same keywords as
+    production, the in-plane O=C–C–H dihedrals frozen at 0°, 1 core, 5 min 8 s): C2v within 0.003 Å, one imaginary
+    frequency 93.1i cm⁻¹ (methyl torsion), 0.19 kJ/mol (0.045 kcal/mol) above the minimum in E and 1.62 kJ/mol
+    (0.39 kcal/mol) in G (ORCA, imaginary mode left out). It is the same stationary point as the first production
+    optimization (`acetone.out`, 91.7i cm⁻¹, 0.19 kJ/mol).
+- **Settings:** the acetone_min entry of `00_inputs/symmetry.toml` carries σ = 2, chiral = false and the decision,
+  with the geometric analysis kept alongside (`analysis_sigma = 2`, `analysis_chiral = true`;
+  `pipeline/symmetry.OVERRIDES`). Test 6 in `tests/test_symmetry.py`.
+- **What changes (cyanide + acetone only; kJ/mol (kcal/mol), 298.15 K):**
+
+| Quantity | M06-2X/ma-def2-SVP | M06-2X/ma-def2-TZVP | B3LYP/ma-def2-TZVP | DLPNO-CCSD(T)/ma-def2-TZVP | Computed − measured, DLPNO-CCSD(T) |
+|---|---|---|---|---|---|
+| ΔG‡ from separated reactants (1 M) | 67.4 (16.1) → 65.7 (15.7) | 72.1 (17.2) → 70.4 (16.8) | 76.6 (18.3) → 74.9 (17.9) | 79.3 (19.0) → 77.6 (18.6) | +9.7 → +8.0 (measured 69.6) |
+| ΔrG (1 M) | +26.3 (+6.3) → +24.5 (+5.9) | +33.0 (+7.9) → +31.3 (+7.5) | +45.8 (+11.0) → +44.1 (+10.5) | +36.4 (+8.7) → +34.7 (+8.3) | +25.9 → +24.2 (measured +10.5) |
+| Reactant complex − separated reactants, ΔG (1 M) | +16.6 (+4.0) → +14.9 (+3.5) | +17.2 (+4.1) → +15.5 (+3.7) | +21.6 (+5.2) → +19.9 (+4.8) | +20.2 (+4.8) → +18.5 (+4.4) | — |
+| ΔG‡ from the reactant complex; reverse ΔG‡ from the product | unchanged | unchanged | unchanged | unchanged | — |
+
+Table S4 (explicit water), DLPNO-CCSD(T)/ma-def2-TZVP; every level moves by the same −1.72 kJ/mol:
+
+| n | ΔG‡ | ΔrG |
+|---|---|---|
+| 0 | 79.3 (19.0) → 77.6 (18.6) | +36.4 (+8.7) → +34.7 (+8.3) |
+| 1 | 83.7 (20.0) → 82.0 (19.6) | +31.5 (+7.5) → +29.8 (+7.1) |
+| 2 | 85.8 (20.5) → 84.1 (20.1) | +23.0 (+5.5) → +21.3 (+5.1) |
+| 3 | 86.8 (20.7) → 85.0 (20.3) | +14.7 (+3.5) → +13.0 (+3.1) |
+| 3, earlier reference CCC | 75.2 (18.0) → 73.5 (17.6) | +3.2 (+0.8) → +1.5 (+0.4) |
+Kept arrangements unchanged: True
+
+Solvation-scheme comparison, cyanide (DLPNO-CCSD(T)): ΔG‡ A 79.3 (19.0) → 77.6 (18.6), B 78.2 (18.7) → 76.5 (18.3); ΔrG A +36.4 (+8.7) → +34.7 (+8.3), B +36.3 (+8.7) → +34.6 (+8.3); B − A unchanged (-1.16 / -0.12)
+
+- **No change:** barriers from the reactant complex, the reverse barrier, the other five reactions. The barrier
+  comparison with experiment over the six reactions keeps its shape: all six within 10 kJ/mol and four within
+  4 kJ/mol (cyanide +9.7 → +8.0 kJ/mol stays between 4 and 10).

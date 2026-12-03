@@ -623,6 +623,8 @@ Status, 2026-11-17:
   alkoxide) and the remaining E2 species (ethoxide, 2-bromopropane, propene, bromide) have a single conformer
   (acetone: the first optimization stopped on a methyl-rotation saddle point, −92 cm⁻¹, and was reoptimized to the
   minimum, which is the reference); cyclohexene has one (half-chair). Already compliant.
+  (Update 2026-12-02, `docs/si_corrections.md` entry 17: acetone is treated as C2v, symmetry number 2 and no
+  mirror-image factor; the C2v methyl-rotation saddle lies 0.19 kJ/mol above the minimum in E.)
 - **Hydride shifts:** unimolecular, no separated species. The tertiary cation reference (`dimethylbutyl_cation`) is
   the lowest in G of the three forms computed for it (open cation +1.19 kJ/mol, bridged +1.38 kJ/mol); the rotamer
   search of 2026-11-19 (below) found no other C2–C3 rotamer. The secondary shift is measured from the minima its path reaches, each the lower of the
@@ -746,6 +748,8 @@ Huber, Chem. Eur. J. 2018, doi:10.1002/chem.201803652) changed the SMD Coulomb r
 Purpose: test whether the errors in the cyanide reaction free energy (+25.9 kJ/mol) and barrier (+9.7 kJ/mol;
 DLPNO-CCSD(T)/ma-def2-TZVP against 69.6 and +10.5 kJ/mol measured) come from SMD under-solvating the alkoxide oxygen.
 Stationary points only; production numbers stay as they are.
+(Update 2026-12-02, symmetry numbers, `docs/si_corrections.md` entries 16 and 17: the errors are now
++24.2 kJ/mol (reaction free energy) and +8.0 kJ/mol (barrier).)
 
 - **Model.** n = 1, 2, 3 explicit waters, the same n on both sides, everything also in SMD water:
   CN⁻·(H₂O)n + acetone (separated; acetone bare, its production structure) → TS·(H₂O)n → alkoxide·(H₂O)n.

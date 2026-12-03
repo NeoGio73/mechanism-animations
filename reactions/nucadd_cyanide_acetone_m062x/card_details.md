@@ -4,15 +4,15 @@
 
 | Level | ΔE‡ from separated reactants | ΔE‡ from the reactant complex | Reaction energy ΔrE | ΔG‡ from separated reactants (298 K, 1 M) | ΔG‡ from the reactant complex (298 K) | Reaction free energy ΔrG (298 K, 1 M) |
 |---|---|---|---|---|---|---|
-| M06-2X-D3(0)/ma-def2-SVP (geometries) | 27.1 kJ/mol (6.5 kcal/mol) | 38.8 kJ/mol (9.3 kcal/mol) | −22.8 kJ/mol (−5.5 kcal/mol) | 67.4 kJ/mol (16.1 kcal/mol) | 50.8 kJ/mol (12.1 kcal/mol) | +26.3 kJ/mol (+6.3 kcal/mol) |
-| M06-2X-D3(0)/ma-def2-TZVP | 31.8 kJ/mol (7.6 kcal/mol) | 43.0 kJ/mol (10.3 kcal/mol) | −16.1 kJ/mol (−3.8 kcal/mol) | 72.1 kJ/mol (17.2 kcal/mol) | 55.0 kJ/mol (13.1 kcal/mol) | +33.0 kJ/mol (+7.9 kcal/mol) |
-| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | 39.0 kJ/mol (9.3 kcal/mol) | 47.1 kJ/mol (11.3 kcal/mol) | −12.6 kJ/mol (−3.0 kcal/mol) | 79.3 kJ/mol (19.0 kcal/mol) | 59.1 kJ/mol (14.1 kcal/mol) | +36.4 kJ/mol (+8.7 kcal/mol) |
-| B3LYP-D3(BJ)/ma-def2-TZVP | 36.3 kJ/mol (8.7 kcal/mol) | 43.0 kJ/mol (10.3 kcal/mol) | −3.2 kJ/mol (−0.8 kcal/mol) | 76.6 kJ/mol (18.3 kcal/mol) | 55.0 kJ/mol (13.1 kcal/mol) | +45.8 kJ/mol (+11.0 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-SVP (geometries) | 27.1 kJ/mol (6.5 kcal/mol) | 38.8 kJ/mol (9.3 kcal/mol) | −22.8 kJ/mol (−5.5 kcal/mol) | 65.7 kJ/mol (15.7 kcal/mol) | 50.8 kJ/mol (12.1 kcal/mol) | +24.5 kJ/mol (+5.9 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-TZVP | 31.8 kJ/mol (7.6 kcal/mol) | 43.0 kJ/mol (10.3 kcal/mol) | −16.1 kJ/mol (−3.8 kcal/mol) | 70.4 kJ/mol (16.8 kcal/mol) | 55.0 kJ/mol (13.1 kcal/mol) | +31.3 kJ/mol (+7.5 kcal/mol) |
+| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | 39.0 kJ/mol (9.3 kcal/mol) | 47.1 kJ/mol (11.3 kcal/mol) | −12.6 kJ/mol (−3.0 kcal/mol) | 77.6 kJ/mol (18.6 kcal/mol) | 59.1 kJ/mol (14.1 kcal/mol) | +34.7 kJ/mol (+8.3 kcal/mol) |
+| B3LYP-D3(BJ)/ma-def2-TZVP | 36.3 kJ/mol (8.7 kcal/mol) | 43.0 kJ/mol (10.3 kcal/mol) | −3.2 kJ/mol (−0.8 kcal/mol) | 74.9 kJ/mol (17.9 kcal/mol) | 55.0 kJ/mol (13.1 kcal/mol) | +44.1 kJ/mol (+10.5 kcal/mol) |
 | **Measured** | — | — | — | 69.6 kJ/mol (16.6 kcal/mol) | — | +10.5 kJ/mol (+2.5 kcal/mol) |
 
 ΔG adds the M06-2X-D3(0)/ma-def2-SVP thermal corrections (298.15 K, quasi-RRHO) to each level's electronic energies, and the 1 atm → 1 M standard-state correction for steps that change the number of molecules; the reactant complex → TS step needs none.
 
-Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because its two mirror images count separately. Chiral: reactant complex. Chiral with σ = 2, so unchanged: acetone.
+Free energies count rotational symmetry numbers and mirror images (A. Fernández-Ramos, B. A. Ellingson, R. Meana-Pañeda, J. M. C. Marques and D. G. Truhlar, Theor. Chem. Acc. 2007, 118, 813–826): each species' free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of rotations that map the structure onto itself, minus RT ln 2 if the structure is chiral (its mirror image lies more than 0.1 Å from it), because its two mirror images count separately. Symmetry number different from ORCA's: acetone (σ = 2; ORCA used 1). Chiral: reactant complex.
 
 Measured ΔG‡: from the measured rate constant (water, 25 °C); measured ΔrG: from the measured equilibrium constant (water, 25 °C).
 
@@ -20,10 +20,10 @@ Measured ΔG‡: from the measured rate constant (water, 25 °C); measured ΔrG:
 
 | Level | ΔG‡ from separated reactants | Reaction free energy ΔrG |
 |---|---|---|
-| M06-2X-D3(0)/ma-def2-SVP (geometries) | −2.2 kJ/mol (−0.5 kcal/mol) | +15.8 kJ/mol (+3.8 kcal/mol) |
-| M06-2X-D3(0)/ma-def2-TZVP | +2.5 kJ/mol (+0.6 kcal/mol) | +22.5 kJ/mol (+5.4 kcal/mol) |
-| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | +9.7 kJ/mol (+2.3 kcal/mol) | +25.9 kJ/mol (+6.2 kcal/mol) |
-| B3LYP-D3(BJ)/ma-def2-TZVP | +7.0 kJ/mol (+1.7 kcal/mol) | +35.3 kJ/mol (+8.4 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-SVP (geometries) | −3.9 kJ/mol (−0.9 kcal/mol) | +14.0 kJ/mol (+3.4 kcal/mol) |
+| M06-2X-D3(0)/ma-def2-TZVP | +0.8 kJ/mol (+0.2 kcal/mol) | +20.8 kJ/mol (+5.0 kcal/mol) |
+| DLPNO-CCSD(T)/ma-def2-TZVP (default curve) | +8.0 kJ/mol (+1.9 kcal/mol) | +24.2 kJ/mol (+5.8 kcal/mol) |
+| B3LYP-D3(BJ)/ma-def2-TZVP | +5.3 kJ/mol (+1.3 kcal/mol) | +33.6 kJ/mol (+8.0 kcal/mol) |
 
 ## Reverse barrier: product → TS (ΔG‡, 298 K)
 
@@ -49,25 +49,25 @@ A sensitivity test only: every other number on this card is without added waters
 
 | Level | n = 0 (production) | n = 1 | n = 2 | n = 3 | n = 3, earlier reference (CCC) |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | 67.4 (16.1) | 71.8 (17.2) | 71.0 (17.0) | 72.0 (17.2) | 64.1 (15.3) |
-| M06-2X/ma-def2-TZVP | 72.1 (17.2) | 75.3 (18.0) | 74.2 (17.7) | 76.2 (18.2) | 68.8 (16.4) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 79.3 (19.0) | 83.7 (20.0) | 85.8 (20.5) | 86.8 (20.7) | 75.2 (18.0) |
-| B3LYP/ma-def2-TZVP | 76.6 (18.3) | 82.5 (19.7) | 84.5 (20.2) | 84.6 (20.2) | 74.1 (17.7) |
+| M06-2X/ma-def2-SVP (working level) | 65.7 (15.7) | 70.1 (16.8) | 69.3 (16.6) | 70.2 (16.8) | 62.4 (14.9) |
+| M06-2X/ma-def2-TZVP | 70.4 (16.8) | 73.6 (17.6) | 72.5 (17.3) | 74.5 (17.8) | 67.1 (16.0) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 77.6 (18.6) | 82.0 (19.6) | 84.1 (20.1) | 85.0 (20.3) | 73.5 (17.6) |
+| B3LYP/ma-def2-TZVP | 74.9 (17.9) | 80.7 (19.3) | 82.8 (19.8) | 82.9 (19.8) | 72.4 (17.3) |
 | Measured | 69.6 (16.6) | | | | |
 
 **ΔrG:**
 
 | Level | n = 0 (production) | n = 1 | n = 2 | n = 3 | n = 3, earlier reference (CCC) |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level) | +26.3 (+6.3) | +18.7 (+4.5) | +9.2 (+2.2) | +0.2 (+0.0) | −7.7 (−1.8) |
-| M06-2X/ma-def2-TZVP | +33.0 (+7.9) | +25.8 (+6.2) | +17.6 (+4.2) | +10.3 (+2.5) | +2.9 (+0.7) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | +36.4 (+8.7) | +31.5 (+7.5) | +23.0 (+5.5) | +14.7 (+3.5) | +3.2 (+0.8) |
-| B3LYP/ma-def2-TZVP | +45.8 (+11.0) | +42.1 (+10.1) | +33.9 (+8.1) | +27.0 (+6.4) | +16.4 (+3.9) |
+| M06-2X/ma-def2-SVP (working level) | +24.5 (+5.9) | +16.9 (+4.0) | +7.5 (+1.8) | −1.6 (−0.4) | −9.4 (−2.2) |
+| M06-2X/ma-def2-TZVP | +31.3 (+7.5) | +24.1 (+5.8) | +15.8 (+3.8) | +8.6 (+2.0) | +1.2 (+0.3) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | +34.7 (+8.3) | +29.8 (+7.1) | +21.3 (+5.1) | +13.0 (+3.1) | +1.5 (+0.4) |
+| B3LYP/ma-def2-TZVP | +44.1 (+10.5) | +40.3 (+9.6) | +32.2 (+7.7) | +25.3 (+6.0) | +14.7 (+3.5) |
 | Measured | +10.5 (+2.5) | | | | |
 
-**Mirror images in this table.** This is the only place where the 0.1 Å cut for a chiral structure matters. The kept transition-state clusters for n = 2 (OO, 0.010 Å) and n = 3 (OON, 0.069 Å) have mirror images closer than 0.1 Å and are treated as achiral: the two mirror images are closer than the thermal motion of the soft modes, so they are one well, not two (outside this test every structure lies below 0.01 Å or above 0.2 Å; among the other clusters only alkoxide·(H₂O)1 N (0.054 Å, not kept) lies in between). If both were counted as chiral, the n = 2 barrier would be 69.3 / 72.5 / 84.1 / 82.8 kJ/mol and the n = 3 barrier would be 70.2 / 74.5 / 85.0 / 82.9 kJ/mol (working level / M06-2X/ma-def2-TZVP / DLPNO-CCSD(T)/ma-def2-TZVP / B3LYP/ma-def2-TZVP).
+**Mirror images in this table.** This is the only place where the 0.1 Å cut for a chiral structure matters. The kept transition-state clusters for n = 2 (OO, 0.010 Å) and n = 3 (OON, 0.069 Å) have mirror images closer than 0.1 Å and are treated as achiral: the two mirror images are closer than the thermal motion of the soft modes, so they are one well, not two (outside this test every structure lies below 0.01 Å or above 0.2 Å; among the other clusters only alkoxide·(H₂O)1 N (0.054 Å, not kept) lies in between). If both were counted as chiral, the n = 2 barrier would be 67.5 / 70.8 / 82.4 / 81.0 kJ/mol and the n = 3 barrier would be 68.5 / 72.8 / 83.3 / 81.2 kJ/mol (working level / M06-2X/ma-def2-TZVP / DLPNO-CCSD(T)/ma-def2-TZVP / B3LYP/ma-def2-TZVP).
 
-**Reading.** At DLPNO-CCSD(T)/ma-def2-TZVP the added waters raise the barrier by 4.4 to 7.5 kJ/mol (1.1 to 1.8 kcal/mol) at every n (4.4, 6.5 and 7.5 kJ/mol for n = 1, 2, 3), further from the measured 69.6 kJ/mol, and lower the reaction free energy by 4.9, 13.4 and 21.7 kJ/mol (1.2, 3.2 and 5.2 kcal/mol) for n = 1, 2, 3, to +14.7 kJ/mol at n = 3, still above the measured +10.5 kJ/mol and not yet levelled off.
+**Reading.** At DLPNO-CCSD(T)/ma-def2-TZVP the added waters raise the barrier by 4.4 to 7.4 kJ/mol (1.1 to 1.8 kcal/mol) at every n (4.4, 6.5 and 7.4 kJ/mol for n = 1, 2, 3), further from the measured 69.6 kJ/mol, and lower the reaction free energy by 4.9, 13.4 and 21.7 kJ/mol (1.2, 3.2 and 5.2 kcal/mol) for n = 1, 2, 3, to +13.0 kJ/mol at n = 3, still above the measured +10.5 kJ/mol and not yet levelled off.
 
 The earlier n = 3 reference, cyanide·(H₂O)3 CCC (last column), was replaced because NNC, which still had an imaginary frequency (85i cm⁻¹) after its first optimization, became a true minimum (lowest frequency 17.4 cm⁻¹) after one more optimization with the same settings and lies 7.8 kJ/mol (1.9 kcal/mol) below CCC in working-level free energy.
 
@@ -101,16 +101,16 @@ Files: `04_explicit_water/explicit_water.md` and `.json` (with the lowest freque
 
 ## Technical notes
 
-- M06-2X underestimates this barrier: ΔG‡ = 72.1 kJ/mol (17.2 kcal/mol) at M06-2X-D3(0)/ma-def2-TZVP versus 79.3 kJ/mol (19.0 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP (7 kJ/mol lower). The measured value is in the table above, with the differences below it.
+- M06-2X underestimates this barrier: ΔG‡ = 70.4 kJ/mol (16.8 kcal/mol) at M06-2X-D3(0)/ma-def2-TZVP versus 77.6 kJ/mol (18.6 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP (7 kJ/mol lower). The measured value is in the table above, with the differences below it.
 - Ion–dipole wells: the reactant complex lies 11.8 kJ/mol (2.8 kcal/mol) below separated reactants on the working-level curve but only 11.2 kJ/mol (2.7 kcal/mol) below at ma-def2-TZVP, and 8.1 kJ/mol (1.9 kcal/mol) below at DLPNO-CCSD(T)/ma-def2-TZVP. In water the deep double well of gas-phase ion–molecule reactions is largely washed out; what remains here is a shallow, partly artificial well (a teaching point, not a failure).
 - Implicit solvent only: no explicit water molecules, so no specific hydrogen bonds to the nucleophile or the product anion.
 - The product end of the path was truncated where the energy had flattened: the IRC was stopped by the IRC stopping rule (docs/protocol.md) at s = 4.41 bohr·amu½ (IRC step 94), after the bonds had finished changing; the product-end minimum was optimized from that last point.
 - The reactant end of the path was truncated where the energy had flattened: the IRC was stopped by the IRC stopping rule (docs/protocol.md) at s = −7.89 bohr·amu½ (IRC step 158), after the bonds had finished changing; beyond it only the separating fragments drift apart. The reactant complex was optimized from that last point.
 - One conformer only: the path starts from a single hand-built TS guess; other rotamers of the reactants were not searched.
 - The canonical HOMO changes character abruptly along the path (near frame 148); canonical orbitals are delocalized and re-ordered by energy, which is why the localized IBOs are the default view.
-- The path ends at the alkoxide, (CH₃)₂C(CN)O⁻, which lies above separated cyanide + acetone in free energy (ΔG = +26.3 kJ/mol (+6.3 kcal/mol) at the working level and +36.4 kJ/mol (+8.7 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP, 298 K, 1 M; electronically it is 22.8 kJ/mol (5.5 kcal/mol) and 12.6 kJ/mol (3.0 kcal/mol) below): the addition step on its own is uphill. The neutral cyanohydrin forms only after a later proton transfer (from HCN or water) that this path does not model.
-- Implicit solvent under-stabilizes the alkoxide: SMD has no explicit water molecules, so the hydrogen bonds that water donates to the alkoxide oxygen are missing. Against experiment, DLPNO-CCSD(T)/ma-def2-TZVP puts the barrier 9.7 kJ/mol (2.3 kcal/mol) too high (79.3 against 69.6 kJ/mol) and the reaction free energy 25.9 kJ/mol (6.2 kcal/mol) too high (+36.4 against +10.5 kJ/mol). The test with added water molecules (section above) supports the missing hydrogen bonds for the reaction free energy. It does not explain the error in the barrier: the added waters raise the barrier by 4 to 8 kJ/mol, away from the measured value. The barrier error is left unassigned.
-- The working-level barrier, ΔG‡ = 67.4 kJ/mol (16.1 kcal/mol), is closer to experiment (69.6 kJ/mol) than coupled cluster only through cancellation of errors: with the same functional, the larger ma-def2-TZVP basis raises it to 72.1 kJ/mol (17.2 kcal/mol).
+- The path ends at the alkoxide, (CH₃)₂C(CN)O⁻, which lies above separated cyanide + acetone in free energy (ΔG = +24.5 kJ/mol (+5.9 kcal/mol) at the working level and +34.7 kJ/mol (+8.3 kcal/mol) at DLPNO-CCSD(T)/ma-def2-TZVP, 298 K, 1 M; electronically it is 22.8 kJ/mol (5.5 kcal/mol) and 12.6 kJ/mol (3.0 kcal/mol) below): the addition step on its own is uphill. The neutral cyanohydrin forms only after a later proton transfer (from HCN or water) that this path does not model.
+- Implicit solvent under-stabilizes the alkoxide: SMD has no explicit water molecules, so the hydrogen bonds that water donates to the alkoxide oxygen are missing. Against experiment, DLPNO-CCSD(T)/ma-def2-TZVP puts the barrier 8.0 kJ/mol (1.9 kcal/mol) too high (77.6 against 69.6 kJ/mol) and the reaction free energy 24.2 kJ/mol (5.8 kcal/mol) too high (+34.7 against +10.5 kJ/mol). The test with added water molecules (section above) supports the missing hydrogen bonds for the reaction free energy. It does not explain the error in the barrier: the added waters raise the barrier by 4 to 8 kJ/mol, away from the measured value. The barrier error is left unassigned.
+- The working-level barrier, ΔG‡ = 65.7 kJ/mol (15.7 kcal/mol), is closer to experiment (69.6 kJ/mol) than coupled cluster only through cancellation of errors: with the same functional, the larger ma-def2-TZVP basis raises it to 70.4 kJ/mol (16.8 kcal/mol).
 - The measured equilibrium constant rests on an estimated acidity of the cyanohydrin O–H (K₃ = 6.3 × 10⁻¹³, pKa 12.2, from a substituent-constant correlation, Ballinger and Long 1960, not a direct measurement), so ΔG° = +10.5 kJ/mol carries an uncertainty of a few kJ/mol. The forward rate constant does not depend on it. The reverse rate constant does: Schlesinger and Miller derive it rather than measure it, k₋₂ = k₂K₂ = k₂K′K_HCN/K₃ (their equation 24, p. 3734; 3.97 × 68.5 = 272 s⁻¹), so the reverse barrier from it (59.1 kJ/mol) carries the same uncertainty.
 - Table IV of Schlesinger and Miller does not state where the acetone rate constant comes from. They cite Svirbely and Roth 1953 as the earlier kinetic study of acetone, so that is its probable origin; this is not confirmed.
 - The measured rate constant refers to free cyanide (rate = k[CN⁻][R₂C=O]); observed rates depend on pH, because only CN⁻, not HCN, adds to the carbonyl.

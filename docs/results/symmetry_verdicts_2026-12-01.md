@@ -34,7 +34,7 @@ Other frequency outputs in the folder (not in any reported value):
 | reactant complex | `01_stationary/reactant_complex/reactant_complex.out` | C1, 1 | 1 | yes | 0.4244 | -1.72 |
 | product complex | `01_stationary/product_complex/product_complex.out` | C1, 1 | 1 | no | 0.0061 | +0.00 |
 | cyanide | `01_ts/fragments/cyanide/cyanide.out` | C(inf)v, 1 | 1 | no | 0.0000 | +0.00 |
-| acetone | `01_ts/fragments/acetone/acetone_min.out` | C1, 1 | 2 | yes | 0.3637 | +0.00 |
+| acetone | `01_ts/fragments/acetone/acetone_min.out` | C1, 1 | 2 | no | 0.3637 | +1.72 | J. Picione, 2026-12-02: acetone is treated as C2v (sigma 2, no mirror-image factor). The minimum is a C2 structure with both methyls turned about 12 deg the same way, but the C2v methyl-rotation saddle between its two mirror images lies far below RT, so they are one molecule (B3LYP pilot: 0.17 kJ/mol, 76.8i cm-1; working level, C2v-held job 01_ts/fragments/acetone/c2v of 2026-12-02: 0.19 kJ/mol in E, 93.1i cm-1, the same stationary point as the first optimization acetone.out).
 | alkoxide | `01_ts/fragments/acetone_cyanohydrin_alkoxide/acetone_cyanohydrin_alkoxide.out` | C1, 1 | 1 | no | 0.0076 | +0.00 |
 | alkoxide·(H₂O)3 OOO (explicit-water test, kept) | `04_explicit_water/opt/alkoxide_w3/OOO/alkoxide_w3_OOO_min.out` | C1, 1 | 1 | yes | 0.3244 | -1.72 |
 | cyanide·(H₂O)1 N (explicit-water test, not kept) | `04_explicit_water/opt/cyanide_w1/N/cyanide_w1_N.out` | Cs, 1 | 1 | no | 0.0000 | +0.00 |
@@ -64,6 +64,7 @@ Other frequency outputs in the folder (not in any reported value):
 | Output | ORCA: point group, σ | σ | Chiral | Mirror distance (Å) |
 |---|---|---|---|---|
 | `01_ts/fragments/acetone/acetone.out` | C1, 1 | 2 | no | 0.0090 |
+| `01_ts/fragments/acetone/c2v/acetone_c2v.out` | C1, 1 | 2 | no | 0.0022 |
 | `02_irc/true_irc/end_check/backward/opt.out` | Cs, 1 | 1 | no | 0.0002 |
 | `02_irc/true_irc/end_check/backward/opt_tight.out` | C1, 1 | 1 | yes | 0.3849 |
 | `02_irc/true_irc/end_check_all/forward/opt.out` | C1, 1 | 1 | no | 0.0086 |

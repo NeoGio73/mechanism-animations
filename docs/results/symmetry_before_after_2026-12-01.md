@@ -60,3 +60,27 @@ Rule of J. Picione (SI entry 16): G = G(ORCA) + RT ln(σ/σ_ORCA) − RT ln 2 if
 |---|---|---|---|---|---|
 | SN2, HO⁻ + CH₃Br (water) | 100.35 → 97.63 | 103.36 → 100.63 | -85.35 → -88.07 | -78.77 → -81.49 | unchanged (+3.01 / +6.58) |
 | E2, EtO⁻ + 2-bromopropane (ethanol) | 99.63 → 97.91 | 102.78 → 101.06 | -108.25 → -109.97 | -104.27 → -105.99 | unchanged (+3.16 / +3.99) |
+
+## Update 2026-12-02: acetone treated as C2v (J. Picione; SI entry 17)
+
+Acetone: σ = 2 and no mirror-image factor (it had counted as chiral C2, net σ = 1): +1.72 kJ/mol (+0.41 kcal/mol) on its G. Each cell: value after 2026-12-01 → value now, kJ/mol (kcal/mol). Only cyanide + acetone changes.
+
+| Quantity | M06-2X/ma-def2-SVP | M06-2X/ma-def2-TZVP | B3LYP/ma-def2-TZVP | DLPNO-CCSD(T)/ma-def2-TZVP | Computed − measured, DLPNO-CCSD(T) |
+|---|---|---|---|---|---|
+| ΔG‡ from separated reactants (1 M) | 67.4 (16.1) → 65.7 (15.7) | 72.1 (17.2) → 70.4 (16.8) | 76.6 (18.3) → 74.9 (17.9) | 79.3 (19.0) → 77.6 (18.6) | +9.7 → +8.0 (measured 69.6) |
+| ΔrG (1 M) | +26.3 (+6.3) → +24.5 (+5.9) | +33.0 (+7.9) → +31.3 (+7.5) | +45.8 (+11.0) → +44.1 (+10.5) | +36.4 (+8.7) → +34.7 (+8.3) | +25.9 → +24.2 (measured +10.5) |
+| Reactant complex − separated reactants, ΔG (1 M) | +16.6 (+4.0) → +14.9 (+3.5) | +17.2 (+4.1) → +15.5 (+3.7) | +21.6 (+5.2) → +19.9 (+4.8) | +20.2 (+4.8) → +18.5 (+4.4) | — |
+| ΔG‡ from the reactant complex; reverse ΔG‡ from the product | unchanged | unchanged | unchanged | unchanged | — |
+
+Table S4 (explicit water), DLPNO-CCSD(T)/ma-def2-TZVP; every level moves by the same −1.72 kJ/mol:
+
+| n | ΔG‡ | ΔrG |
+|---|---|---|
+| 0 | 79.3 (19.0) → 77.6 (18.6) | +36.4 (+8.7) → +34.7 (+8.3) |
+| 1 | 83.7 (20.0) → 82.0 (19.6) | +31.5 (+7.5) → +29.8 (+7.1) |
+| 2 | 85.8 (20.5) → 84.1 (20.1) | +23.0 (+5.5) → +21.3 (+5.1) |
+| 3 | 86.8 (20.7) → 85.0 (20.3) | +14.7 (+3.5) → +13.0 (+3.1) |
+| 3, earlier reference CCC | 75.2 (18.0) → 73.5 (17.6) | +3.2 (+0.8) → +1.5 (+0.4) |
+Kept arrangements unchanged: True
+
+Solvation-scheme comparison, cyanide (DLPNO-CCSD(T)): ΔG‡ A 79.3 (19.0) → 77.6 (18.6), B 78.2 (18.7) → 76.5 (18.3); ΔrG A +36.4 (+8.7) → +34.7 (+8.3), B +36.3 (+8.7) → +34.6 (+8.3); B − A unchanged (-1.16 / -0.12)

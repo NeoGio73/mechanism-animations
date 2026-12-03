@@ -8,7 +8,7 @@ Scheme A (as in the paper): DLPNO-CCSD(T)/ma-def2-TZVP with SMD. Scheme B: gas-p
 |---|---|---|---|---|---|---|
 | SN2, HO⁻ + CH₃Br (water) | 97.6 (23.3) | 100.6 (24.1) | +3.01 (+0.72) | -88.1 (-21.0) | -81.5 (-19.5) | +6.58 (+1.57) |
 | E2, EtO⁻ + 2-bromopropane (ethanol) | 97.9 (23.4) | 101.1 (24.2) | +3.16 (+0.75) | -110.0 (-26.3) | -106.0 (-25.3) | +3.99 (+0.95) |
-| CN⁻ + acetone (water) | 79.3 (19.0) | 78.2 (18.7) | -1.16 (-0.28) | 36.4 (8.7) | 36.3 (8.7) | -0.12 (-0.03) |
+| CN⁻ + acetone (water) | 77.6 (18.6) | 76.5 (18.3) | -1.16 (-0.28) | 34.7 (8.3) | 34.6 (8.3) | -0.12 (-0.03) |
 | Diels–Alder, butadiene + ethylene (SMD as in the paper) | 144.4 (34.5) | 144.8 (34.6) | +0.48 (+0.11) | -123.3 (-29.5) | -122.6 (-29.3) | +0.63 (+0.15) |
 | 1,2-H shift, 3-methyl-2-butyl cation (DCM) (path shown, from the eclipsed form) | 11.1 (2.7) | 11.5 (2.8) | +0.40 (+0.10) | -45.4 (-10.9) | -45.2 (-10.8) | +0.29 (+0.07) |
 | 1,2-H shift, 2,3-dimethyl-2-butyl cation (DCM) | 17.0 (4.1) | 17.4 (4.1) | +0.33 (+0.08) | 0.0 (0.0) | 0.0 (0.0) | +0.00 (+0.00) |
@@ -25,8 +25,8 @@ Scheme A stays in every table, for consistency with the paths, cards and videos,
 | SN2, HO⁻ + CH₃Br (water) | ΔrG | -100.8 (-24.1) | +12.7 (+3.0) | +19.3 (+4.6) | away from the measured value, by 6.6 kJ/mol |
 | E2, EtO⁻ + 2-bromopropane (ethanol) | ΔG‡ | 105.1 (25.1) | -7.2 (-1.7) | -4.0 (-1.0) | toward the measured value, by 3.2 kJ/mol |
 | E2, EtO⁻ + 2-bromopropane (ethanol) | ΔrG | not measured | – | – | – |
-| CN⁻ + acetone (water) | ΔG‡ | 69.6 (16.6) | +9.7 (+2.3) | +8.6 (+2.1) | toward the measured value, by 1.2 kJ/mol |
-| CN⁻ + acetone (water) | ΔrG | 10.5 (2.5) | +25.9 (+6.2) | +25.8 (+6.2) | toward the measured value, by 0.1 kJ/mol |
+| CN⁻ + acetone (water) | ΔG‡ | 69.6 (16.6) | +8.0 (+1.9) | +6.9 (+1.6) | toward the measured value, by 1.2 kJ/mol |
+| CN⁻ + acetone (water) | ΔrG | 10.5 (2.5) | +24.2 (+5.8) | +24.1 (+5.8) | toward the measured value, by 0.1 kJ/mol |
 
 ## Per species
 
