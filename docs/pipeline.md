@@ -117,5 +117,7 @@ Then add one line for the reaction to `REACTIONS` in `web/index.html`. The viewe
 ORCA 6.1.1 (`F:\ORCA`, change with the `ORCA_DIR` environment variable), Microsoft MPI 10.1,
 Python 3.15 venv (`rdkit numpy scipy matplotlib scikit-image trimesh fast-simplification
 cclib imageio-ffmpeg pillow`), Blender 5.2 (EEVEE, headless; no add-ons needed).
+Exact package versions (2026-12-03): `requirements-lock.txt` (`.venv`, Python 3.15.0) and
+`requirements-lock-pysis.txt` (`.venv-pysis`, Python 3.12.15, pysisyphus IRC runs).
 On this machine, McAfee real-time scanning made ORCA up to 10 × slower; see
 `docs/environment_checks.md`.

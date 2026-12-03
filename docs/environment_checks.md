@@ -11,6 +11,9 @@ Machine: AMD Ryzen 7 9800X3D (8 cores / 16 threads), 32 GB RAM.
 | Python | 3.15.0, project venv `.venv\` | rdkit, numpy, scipy, scikit-image, trimesh, cclib, fast-simplification available; pymeshlab and open3d have no 3.15 wheels |
 | xtb | — | not installed (optional) |
 
+Exact package versions of both interpreters (added 2026-12-03): `requirements-lock.txt` (`.venv`) and
+`requirements-lock-pysis.txt` (`.venv-pysis`, the pysisyphus IRC runs); scikit-image is 0.27.0rc1.
+
 ## Timings
 
 Water, B3LYP/def2-SVP single point (final energy −76.321119597 Eh in every run):
