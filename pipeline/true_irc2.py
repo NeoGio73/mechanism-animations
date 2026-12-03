@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Subclasses and adapts code from pysisyphus 1.0.0 (GPL-3.0-only); see patches/pysisyphus/LICENSE.
 """Mass-weighted IRC runs for J. Picione's five items of 2026-11-12 (evening): native mass-weighted step,
 Hessian recalculation, a second integrator, isotopes, and the project's own stopping rule.
 Runs in .venv-pysis (pysisyphus 1.0.0); every energy, gradient and Hessian is one ORCA 6.1.1 job,

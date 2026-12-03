@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Subclasses and adapts code from pysisyphus 1.0.0 (GPL-3.0-only); see patches/pysisyphus/LICENSE.
 """Production mass-weighted IRC at the working level (J. Picione's rule, 2026-11-13).
 
 The method validated on SN2 (pipeline/true_irc2.py, run final_gs_s005): pysisyphus 1.0.0

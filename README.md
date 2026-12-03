@@ -65,9 +65,9 @@ Three licences, by path:
 
 | Licence | File | Covers |
 |---|---|---|
-| MIT | `LICENSE` | All code: `pipeline/`, `tests/`, the viewer code in `web/` (`.html`, `.js`, `.css`), `Open viewer.bat`, and every script file (`.py`, `.sh`, `.ps1`, `.bat`) anywhere else in the repository, for example `reactions/*/00_inputs/*.py` and `docs/estimate_sp/*.py`. Not `patches/pysisyphus/`. |
+| MIT | `LICENSE` | All code: `pipeline/`, `tests/`, the viewer code in `web/` (`.html`, `.js`, `.css`), `Open viewer.bat`, and every script file (`.py`, `.sh`, `.ps1`, `.bat`) anywhere else in the repository, for example `reactions/*/00_inputs/*.py` and `docs/estimate_sp/*.py`. Not `patches/pysisyphus/`, `pipeline/true_irc2.py` or `pipeline/true_irc_prod.py`. |
 | CC BY 4.0 | `LICENSE-CONTENT` | All content: everything in `reactions/` that is not a script (structures, ORCA inputs and outputs, energies, meshes, orbital data, images, videos, reaction cards, run logs), `figures/`, `docs/` (except its script files), and this README. |
-| GPL-3.0-only | `patches/pysisyphus/LICENSE` | `patches/pysisyphus/` only. These patches modify pysisyphus 1.0.0, which declares GPLv3 (no "or later"), so they carry the same licence. |
+| GPL-3.0-only | `patches/pysisyphus/LICENSE` | `patches/pysisyphus/`, `pipeline/true_irc2.py` and `pipeline/true_irc_prod.py`. The patches modify pysisyphus 1.0.0, which declares GPLv3 (no "or later"), and the two pipeline files subclass it and re-implement one of its methods, so they carry the same licence (each file says so in an SPDX line at its top). |
 
 Please cite this repository (see `CITATION.cff`) and ORCA:
 
