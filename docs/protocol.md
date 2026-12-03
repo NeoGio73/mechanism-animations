@@ -625,6 +625,8 @@ Status, 2026-11-17:
   minimum, which is the reference); cyclohexene has one (half-chair). Already compliant.
   (Update 2026-12-02, `docs/si_corrections.md` entry 17: acetone is treated as C2v, symmetry number 2 and no
   mirror-image factor; the C2v methyl-rotation saddle lies 0.19 kJ/mol above the minimum in E.)
+  (Update 2026-12-02, entry 18: the cyanide and Diels–Alder reactant complexes count as one structure each;
+  the barrier between their mirror images is at most about 0.9 and 0.63 kJ/mol in E, below RT.)
 - **Hydride shifts:** unimolecular, no separated species. The tertiary cation reference (`dimethylbutyl_cation`) is
   the lowest in G of the three forms computed for it (open cation +1.19 kJ/mol, bridged +1.38 kJ/mol); the rotamer
   search of 2026-11-19 (below) found no other C2–C3 rotamer. The secondary shift is measured from the minima its path reaches, each the lower of the

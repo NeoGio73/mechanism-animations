@@ -15,6 +15,8 @@ free energies without any correction.
 5. The settings files agree with a fresh analysis of the geometries (SN2 and E2).
 6. Acetone is treated as C2v by decision (J. Picione, 2026-12-02): sigma 2, no mirror-image factor, although the
    analysis finds a chiral C2 minimum; both are recorded in the settings file.
+7. The cyanide and Diels-Alder reactant complexes count as one structure each by decision (J. Picione, 2026-12-02):
+   the barrier between their mirror images lies below RT.
 Run: .venv/Scripts/python.exe -X utf8 tests/test_symmetry.py
 """
 import json
@@ -107,9 +109,10 @@ def test_chiral_minimum() -> None:
     assert close(t["rxn"], o["rxn"] - RT * math.log(2)), (t["rxn"], o["rxn"])
     n2 = "nucadd_cyanide_acetone_m062x"
     o2, t2 = orca_rows(n2), table(n2)
-    assert sy.entry(RX / n2, end_out(o2["ep"], "reactant_complex"))["chiral"]
+    # reactant complex: chiral geometry, counted as one structure by decision since 2026-12-02 (test 7)
+    assert not sy.entry(RX / n2, end_out(o2["ep"], "reactant_complex"))["chiral"]
     assert not sy.entry(RX / n2, ts_out(o2["rx"]))["chiral"]
-    assert close(t2["cx"], o2["cx"] + RT * math.log(2)), (t2["cx"], o2["cx"])
+    assert close(t2["cx"], o2["cx"]), (t2["cx"], o2["cx"])
     # acetone is treated as C2v since 2026-12-02 (test 6): +RT ln 2 on the reactant side
     assert close(t2["sep"], o2["sep"] - RT * math.log(2)) and close(t2["rxn"], o2["rxn"] - RT * math.log(2))
     n3 = "da_butadiene_ethylene_m062x"
@@ -138,6 +141,18 @@ def test_acetone_c2v() -> None:
     print(f"6. acetone C2v: sigma 2, not chiral (analysis: C2, chiral); +{sy.correction_from(e):.2f} kJ/mol on its G")
 
 
+def test_complexes_one_structure() -> None:
+    """J. Picione, 2026-12-02: the cyanide and Diels-Alder reactant complexes are chiral geometrically, but their mirror
+    images lie below RT apart, so each counts as one structure; the barrier from the complex equals ORCA's again."""
+    for n in ("nucadd_cyanide_acetone_m062x", "da_butadiene_ethylene_m062x"):
+        o, t = orca_rows(n), table(n)
+        e = sy.entry(RX / n, end_out(o["ep"], "reactant_complex"))
+        assert e["analysis_chiral"] and not e["chiral"] and e["mirror_distance_A"] > 0.2, e
+        assert close(sy.correction_from(e), 0.0)
+        assert close(t["cx"], o["cx"]), (n, t["cx"], o["cx"])
+    print("7. cyanide and Diels-Alder reactant complexes: one structure each; barriers from the complex as ORCA's")
+
+
 def test_settings_agree() -> None:
     for n in ("sn2_hydroxide_bromomethane_m062x", "e2_ethoxide_2_bromopropane_m062x"):
         bad = sy.check(RX / n)
@@ -151,5 +166,6 @@ if __name__ == "__main__":
     test_chiral_minimum()
     test_all_chiral_cancels()
     test_acetone_c2v()
+    test_complexes_one_structure()
     test_settings_agree()
     print("all passed")

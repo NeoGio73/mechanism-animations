@@ -31,7 +31,7 @@ Other frequency outputs in the folder (not in any reported value):
 | Species | Output (reaction folder) | ORCA: point group, σ | σ | Chiral | Mirror distance (Å) | Correction (kJ/mol) |
 |---|---|---|---|---|---|---|
 | TS | `01_stationary/ts/ts.out` | Cs, 1 | 1 | no | 0.0000 | +0.00 |
-| reactant complex | `01_stationary/reactant_complex/reactant_complex.out` | C1, 1 | 1 | yes | 0.4244 | -1.72 |
+| reactant complex | `01_stationary/reactant_complex/reactant_complex.out` | C1, 1 | 1 | no | 0.4244 | +0.00 | J. Picione, 2026-12-02: the reactant complex counts as one structure, no mirror-image factor (as acetone). Its two mirror images are separated by at most about 0.9 kJ/mol in E, below RT (2.48 kJ/mol at 298.15 K): the Cs structure 02_irc/true_irc/end_check/backward/opt (68.0i and 31.8i cm-1) lies 0.92 kJ/mol above this complex in E.
 | product complex | `01_stationary/product_complex/product_complex.out` | C1, 1 | 1 | no | 0.0061 | +0.00 |
 | cyanide | `01_ts/fragments/cyanide/cyanide.out` | C(inf)v, 1 | 1 | no | 0.0000 | +0.00 |
 | acetone | `01_ts/fragments/acetone/acetone_min.out` | C1, 1 | 2 | no | 0.3637 | +1.72 | J. Picione, 2026-12-02: acetone is treated as C2v (sigma 2, no mirror-image factor). The minimum is a C2 structure with both methyls turned about 12 deg the same way, but the C2v methyl-rotation saddle between its two mirror images lies far below RT, so they are one molecule (B3LYP pilot: 0.17 kJ/mol, 76.8i cm-1; working level, C2v-held job 01_ts/fragments/acetone/c2v of 2026-12-02: 0.19 kJ/mol in E, 93.1i cm-1, the same stationary point as the first optimization acetone.out).
@@ -86,7 +86,7 @@ Other frequency outputs in the folder (not in any reported value):
 | Species | Output (reaction folder) | ORCA: point group, σ | σ | Chiral | Mirror distance (Å) | Correction (kJ/mol) |
 |---|---|---|---|---|---|---|
 | TS | `01_stationary/ts/ts.out` | Cs, 1 | 1 | no | 0.0000 | +0.00 |
-| reactant complex | `02_irc/true_irc/end_check_all/backward/opt_tight.out` | C1, 1 | 1 | yes | 0.5827 | -1.72 |
+| reactant complex | `02_irc/true_irc/end_check_all/backward/opt_tight.out` | C1, 1 | 1 | no | 0.5827 | +0.00 | J. Picione, 2026-12-02: the reactant complex counts as one structure, no mirror-image factor (as acetone). Its two mirror images are separated by 0.63 kJ/mol in E, below RT (2.48 kJ/mol at 298.15 K): the Cs structure 02_irc/true_irc/end_check_all/backward/opt (one imaginary frequency, 92.7i cm-1) lies 0.63 kJ/mol above it in E.
 | product complex | `01_stationary/product_complex/product_complex.out` | C1, 1 | 1 | no | 0.0078 | +0.00 |
 | ethylene | `01_ts/fragments/ethylene/ethylene.out` | D2h, 4 | 4 | no | 0.0000 | +0.00 |
 | s-trans butadiene (zero) | `01_ts/fragments/butadiene_s-trans/butadiene_s-trans.out` | C2h, 2 | 2 | no | 0.0000 | +0.00 |
@@ -102,6 +102,8 @@ Other frequency outputs in the folder (not in any reported value):
 | Output | ORCA: point group, σ | σ | Chiral | Mirror distance (Å) |
 |---|---|---|---|---|
 | `01_stationary/reactant_complex/reactant_complex.out` | C1, 1 | 1 | yes | 0.3475 |
+| `01_ts/fragments/butadiene_s-cis/planar/planar.out` | C1, 1 | 2 | no | 0.0007 |
+| `01_ts/fragments/cyclohexene/boat/boat.out` | C1, 1 | 1 | no | 0.0136 |
 | `02_irc/true_irc/end_check_all/backward/opt.out` | C1, 1 | 1 | no | 0.0018 |
 | `02_irc/true_irc/end_check_all/forward/opt.out` | C1, 1 | 1 | no | 0.0019 |
 

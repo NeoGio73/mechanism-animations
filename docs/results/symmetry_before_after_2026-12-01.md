@@ -84,3 +84,14 @@ Table S4 (explicit water), DLPNO-CCSD(T)/ma-def2-TZVP; every level moves by the 
 Kept arrangements unchanged: True
 
 Solvation-scheme comparison, cyanide (DLPNO-CCSD(T)): ΔG‡ A 79.3 (19.0) → 77.6 (18.6), B 78.2 (18.7) → 76.5 (18.3); ΔrG A +36.4 (+8.7) → +34.7 (+8.3), B +36.3 (+8.7) → +34.6 (+8.3); B − A unchanged (-1.16 / -0.12)
+
+## Update 2026-12-02: cyanide and Diels–Alder reactant complexes counted as one structure (J. Picione; SI entry 18)
+
+Each complex: no mirror-image factor (it had counted as chiral): +1.72 kJ/mol (+0.41 kcal/mol) on its G. Each cell: value before this update → value now, kJ/mol (kcal/mol).
+
+| Reaction | Quantity | M06-2X/ma-def2-SVP | M06-2X/ma-def2-TZVP | B3LYP/ma-def2-TZVP | DLPNO-CCSD(T)/ma-def2-TZVP |
+|---|---|---|---|---|---|
+| Cyanide + acetone | ΔG‡ from the reactant complex | 50.8 (12.1) → 49.1 (11.7) | 55.0 (13.1) → 53.3 (12.7) | 55.0 (13.1) → 53.3 (12.7) | 59.1 (14.1) → 57.4 (13.7) |
+| Cyanide + acetone | Reactant complex − separated reactants, ΔG (1 M) | +14.9 (+3.5) → +16.6 (+4.0) | +15.5 (+3.7) → +17.2 (+4.1) | +19.9 (+4.8) → +21.6 (+5.2) | +18.5 (+4.4) → +20.2 (+4.8) |
+| Diels–Alder | ΔG‡ from the reactant complex | 97.9 (23.4) → 96.2 (23.0) | 102.3 (24.4) → 100.5 (24.0) | 94.8 (22.6) → 93.0 (22.2) | 112.4 (26.9) → 110.7 (26.5) |
+| Diels–Alder | Reactant complex − separated reactants, ΔG (1 M) | +28.2 (+6.7) → +29.9 (+7.1) | +29.6 (+7.1) → +31.4 (+7.5) | +32.7 (+7.8) → +34.4 (+8.2) | +31.9 (+7.6) → +33.7 (+8.0) |

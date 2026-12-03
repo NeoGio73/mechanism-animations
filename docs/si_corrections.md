@@ -571,6 +571,8 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
     from the complex rise by 1.72 kJ/mol (DLPNO-CCSD(T) 57.4 → 59.1 and 110.7 → 112.4 kJ/mol); the complex lies
     1.72 kJ/mol lower in G against separated reactants. Barriers from separated reactants and ΔrG do not change.
     Gauche butadiene stays 9.48 kJ/mol above s-trans in G.
+    (2026-12-02, entry 18: both reactant complexes now count as one structure, which undoes the change of the
+    barriers from the complex and of the complex − separated free energies given here.)
     (2026-12-02, entry 17: acetone is now treated as C2v, which changes the cyanide barrier from separated
     reactants and ΔrG; the values in this entry are those of 2026-12-01.)
   - Cyanide explicit-water test (entry 15): n = 1 ΔG‡ −1.72 kJ/mol, n = 3 ΔG‡ +1.72 kJ/mol (also the earlier n = 3
@@ -629,3 +631,26 @@ Solvation-scheme comparison, cyanide (DLPNO-CCSD(T)): ΔG‡ A 79.3 (19.0) → 7
 - **No change:** barriers from the reactant complex, the reverse barrier, the other five reactions. The barrier
   comparison with experiment over the six reactions keeps its shape: all six within 10 kJ/mol and four within
   4 kJ/mol (cyanide +9.7 → +8.0 kJ/mol stays between 4 and 10).
+
+## 18. Cyanide and Diels–Alder reactant complexes counted as one structure (J. Picione, 2026-12-02)
+
+- **Decision (J. Picione):** as for acetone (entry 17), each reactant complex counts as one structure with no
+  mirror-image factor. Entry 16 had counted both as chiral (mirror images 0.42 and 0.58 Å apart).
+- **Why:** the barrier between the two mirror images lies below RT (2.48 kJ/mol at 298.15 K):
+  - cyanide + acetone: the Cs structure `02_irc/true_irc/end_check/backward/opt` (two imaginary frequencies, 68.0i
+    and 31.8i cm⁻¹) lies 0.92 kJ/mol above the complex in E, so the barrier is at most about 0.9 kJ/mol;
+  - Diels–Alder: the Cs structure `02_irc/true_irc/end_check_all/backward/opt` (one imaginary frequency, 92.7i cm⁻¹)
+    lies 0.63 kJ/mol above the complex (`opt_tight`) in E.
+- **Settings:** both entries of `00_inputs/symmetry.toml` carry chiral = false with the decision, the geometric analysis
+  kept alongside (`analysis_chiral = true`; `pipeline/symmetry.OVERRIDES`). Test 7 in `tests/test_symmetry.py`.
+- **What changes (kJ/mol (kcal/mol), 298.15 K; every level by 1.72 kJ/mol, back to the values before entry 16):**
+
+| Reaction | Quantity | M06-2X/ma-def2-SVP | M06-2X/ma-def2-TZVP | B3LYP/ma-def2-TZVP | DLPNO-CCSD(T)/ma-def2-TZVP |
+|---|---|---|---|---|---|
+| Cyanide + acetone | ΔG‡ from the reactant complex | 50.8 (12.1) → 49.1 (11.7) | 55.0 (13.1) → 53.3 (12.7) | 55.0 (13.1) → 53.3 (12.7) | 59.1 (14.1) → 57.4 (13.7) |
+| Cyanide + acetone | Reactant complex − separated reactants, ΔG (1 M) | +14.9 (+3.5) → +16.6 (+4.0) | +15.5 (+3.7) → +17.2 (+4.1) | +19.9 (+4.8) → +21.6 (+5.2) | +18.5 (+4.4) → +20.2 (+4.8) |
+| Diels–Alder | ΔG‡ from the reactant complex | 97.9 (23.4) → 96.2 (23.0) | 102.3 (24.4) → 100.5 (24.0) | 94.8 (22.6) → 93.0 (22.2) | 112.4 (26.9) → 110.7 (26.5) |
+| Diels–Alder | Reactant complex − separated reactants, ΔG (1 M) | +28.2 (+6.7) → +29.9 (+7.1) | +29.6 (+7.1) → +31.4 (+7.5) | +32.7 (+7.8) → +34.4 (+8.2) | +31.9 (+7.6) → +33.7 (+8.0) |
+
+- **No change:** barriers from separated reactants, reaction free energies, every card page, the other four
+  reactions, the explicit-water test.

@@ -1,10 +1,10 @@
 # Results summary: Nucleophilic addition, cyanide + acetone
 
-`N≡C⁻ + (CH₃)₂C=O → (CH₃)₂C(O⁻)C≡N`, in water (SMD), 298.15 K. Reaction folder `reactions/nucadd_cyanide_acetone_m062x`. Written 2026-12-02 19:57 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
+`N≡C⁻ + (CH₃)₂C=O → (CH₃)₂C(O⁻)C≡N`, in water (SMD), 298.15 K. Reaction folder `reactions/nucadd_cyanide_acetone_m062x`. Written 2026-12-02 20:06 by `pipeline/results_summary.py` from the finished jobs; no new calculation.
 
 **Units and zeros.** Energies in kJ/mol with kcal/mol in brackets. Every number names its zero. "Separated reactants" means cyanide + acetone, each optimized on its own (single conformers). Steps that change the number of molecules use the 1 M standard state (RT ln 24.47 = 7.93 kJ/mol per mole of solute: subtracted for each molecule lost, added for each gained); steps from the reactant complex involve no change in the number of molecules, so no standard-state term applies. ΔE is electronic. ΔH and ΔG add the M06-2X/ma-def2-SVP thermal correction (quasi-RRHO, Grimme 2012, 100 cm⁻¹) to the electronic energy of the level named. ΔH needs no standard-state term.
 
-**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: reactant complex: chiral (mirror image 0.42 Å away), -1.72 kJ/mol (-0.41 kcal/mol); acetone: σ = 2 (ORCA: C1, σ = 1), +1.72 kJ/mol (+0.41 kcal/mol).
+**Symmetry numbers and mirror images** (rule of J. Picione, 2026-12-01, after A. Fernández-Ramos et al., Theor. Chem. Acc. 2007, 118, 813–826; settings `00_inputs/symmetry.toml`): every free energy is ORCA's plus RT ln(σ/σ_ORCA), σ being the number of proper rotations that map the structure onto itself and σ_ORCA the number ORCA used, minus RT ln 2 for a chiral structure, whose two mirror images count separately (chiral: its mirror image lies more than 0.1 Å, all-atom RMSD, from it). Changed here: acetone: σ = 2 (ORCA: C1, σ = 1), +1.72 kJ/mol (+0.41 kcal/mol). Counted as one structure although its geometry is chiral, because the barrier between its two mirror images lies below RT (J. Picione, 2026-12-02; SI entries 17 and 18): reactant complex, acetone.
 
 ## 1. Path
 
@@ -42,7 +42,7 @@
 |---|---|---|---|---|---|
 | cyanide (`[C-]#N`, job `cyanide`) | separated reactant | C–N 1.174 Å | none | — | — |
 | acetone (`CC(C)=O`, job `acetone_min`) | separated reactant | C–C 1.500 Å, C–O 1.221 Å | none | — | — |
-| reactant complex | reactant end of the path | C(N)–C 3.208 Å, C–O 1.221 Å | none | -11.8 (-2.8) | +14.9 (+3.5) |
+| reactant complex | reactant end of the path | C(N)–C 3.208 Å, C–O 1.221 Å | none | -11.8 (-2.8) | +16.6 (+4.0) |
 | TS |  | C(N)–C 2.080 Å, C–O 1.261 Å | 1 | +27.1 (+6.5) | +65.7 (+15.7) |
 | product complex | product end of the path | C(N)–C 1.514 Å, C–O 1.376 Å | none | -22.5 (-5.4) | +24.7 (+5.9) |
 | acetone_cyanohydrin_alkoxide (`CC(C)(C#N)[O-]`) | separated product | C–C 1.513–1.540 Å, C–N 1.159 Å, C–O 1.376 Å | none | -22.8 (-5.5) | +24.5 (+5.9) |
@@ -67,21 +67,21 @@ All at M06-2X/ma-def2-SVP geometries. Electronic energies at the level named; Δ
 
 | Level | ΔE‡ | ΔH‡ | ΔG‡ |
 |---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | 38.8 (9.3) | 36.8 (8.8) | 50.8 (12.1) |
-| M06-2X/ma-def2-TZVP | 43.0 (10.3) | 41.0 (9.8) | 55.0 (13.1) |
-| B3LYP/ma-def2-TZVP | 43.0 (10.3) | 41.0 (9.8) | 55.0 (13.1) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | 47.1 (11.3) | 45.1 (10.8) | 59.1 (14.1) |
+| M06-2X/ma-def2-SVP (working level, geometries) | 38.8 (9.3) | 36.8 (8.8) | 49.1 (11.7) |
+| M06-2X/ma-def2-TZVP | 43.0 (10.3) | 41.0 (9.8) | 53.3 (12.7) |
+| B3LYP/ma-def2-TZVP | 43.0 (10.3) | 41.0 (9.8) | 53.3 (12.7) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 47.1 (11.3) | 45.1 (10.8) | 57.4 (13.7) |
 
-M06-2X/ma-def2-TZVP and B3LYP/ma-def2-TZVP give the same rounded barriers from the complex by coincidence, not by copying: ΔE‡ 42.98 and 42.99 kJ/mol, ΔG‡ 54.97 and 54.99 kJ/mol (their barriers from separated reactants differ by 4.5 kJ/mol, and so do their complex binding energies).
+M06-2X/ma-def2-TZVP and B3LYP/ma-def2-TZVP give the same rounded barriers from the complex by coincidence, not by copying: ΔE‡ 42.98 and 42.99 kJ/mol, ΔG‡ 53.26 and 53.27 kJ/mol (their barriers from separated reactants differ by 4.5 kJ/mol, and so do their complex binding energies).
 
 **Reaction, zero = separated reactants; product = separated acetone_cyanohydrin_alkoxide, 298.15 K, ΔG at 1 M:**
 
 | Level | ΔrE | ΔrH | ΔrG | Reactant complex, ΔE / ΔG | Reverse barrier from acetone_cyanohydrin_alkoxide, ΔE‡ / ΔG‡ |
 |---|---|---|---|---|---|
-| M06-2X/ma-def2-SVP (working level, geometries) | -22.8 (-5.5) | -16.1 (-3.8) | +24.5 (+5.9) | -11.8 (-2.8) / +14.9 (+3.5) | 49.9 (11.9) / 41.1 (9.8) |
-| M06-2X/ma-def2-TZVP | -16.1 (-3.8) | -9.3 (-2.2) | +31.3 (+7.5) | -11.2 (-2.7) / +15.5 (+3.7) | 47.9 (11.4) / 39.1 (9.4) |
-| B3LYP/ma-def2-TZVP | -3.2 (-0.8) | +3.5 (+0.8) | +44.1 (+10.5) | -6.7 (-1.6) / +19.9 (+4.8) | 39.5 (9.4) / 30.8 (7.4) |
-| DLPNO-CCSD(T)/ma-def2-TZVP | -12.6 (-3.0) | -5.9 (-1.4) | +34.7 (+8.3) | -8.1 (-1.9) / +18.5 (+4.4) | 51.6 (12.3) / 42.9 (10.3) |
+| M06-2X/ma-def2-SVP (working level, geometries) | -22.8 (-5.5) | -16.1 (-3.8) | +24.5 (+5.9) | -11.8 (-2.8) / +16.6 (+4.0) | 49.9 (11.9) / 41.1 (9.8) |
+| M06-2X/ma-def2-TZVP | -16.1 (-3.8) | -9.3 (-2.2) | +31.3 (+7.5) | -11.2 (-2.7) / +17.2 (+4.1) | 47.9 (11.4) / 39.1 (9.4) |
+| B3LYP/ma-def2-TZVP | -3.2 (-0.8) | +3.5 (+0.8) | +44.1 (+10.5) | -6.7 (-1.6) / +21.6 (+5.2) | 39.5 (9.4) / 30.8 (7.4) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | -12.6 (-3.0) | -5.9 (-1.4) | +34.7 (+8.3) | -8.1 (-1.9) / +20.2 (+4.8) | 51.6 (12.3) / 42.9 (10.3) |
 
 ΔrH was not asked for; it is given because it costs nothing. The reactant complex lies below separated reactants in E but above them in G at 1 M at every level: the binding energy does not pay for the entropy lost on association.
 

@@ -209,6 +209,18 @@ OVERRIDES = {   # decisions that replace the geometric verdict; the analysis val
                 "between its two mirror images lies far below RT, so they are one molecule (B3LYP pilot: 0.17 kJ/mol, "
                 "76.8i cm-1; working level, C2v-held job 01_ts/fragments/acetone/c2v of 2026-12-02: 0.19 kJ/mol in E, "
                 "93.1i cm-1, the same stationary point as the first optimization acetone.out)."},
+    ("nucadd_cyanide_acetone_m062x", "01_stationary/reactant_complex/reactant_complex.out"): {
+        "chiral": False,
+        "note": "J. Picione, 2026-12-02: the reactant complex counts as one structure, no mirror-image factor (as acetone). "
+                "Its two mirror images are separated by at most about 0.9 kJ/mol in E, below RT (2.48 kJ/mol at 298.15 "
+                "K): the Cs structure 02_irc/true_irc/end_check/backward/opt (68.0i and 31.8i cm-1) lies 0.92 kJ/mol "
+                "above this complex in E."},
+    ("da_butadiene_ethylene_m062x", "02_irc/true_irc/end_check_all/backward/opt_tight.out"): {
+        "chiral": False,
+        "note": "J. Picione, 2026-12-02: the reactant complex counts as one structure, no mirror-image factor (as acetone). "
+                "Its two mirror images are separated by 0.63 kJ/mol in E, below RT (2.48 kJ/mol at 298.15 K): the Cs "
+                "structure 02_irc/true_irc/end_check_all/backward/opt (one imaginary frequency, 92.7i cm-1) lies 0.63 "
+                "kJ/mol above it in E."},
 }
 
 

@@ -136,6 +136,10 @@ def sym_sentence(R: Path, outs: dict, symc: dict, used: list) -> str:
     if cz:
         txt += (" Unchanged although chiral: " + ", ".join(nice(k) for k in cz) + " (σ = 2 with two mirror images, "
                 "the same count as ORCA's σ = 1).")
+    one = [k for k in used if entry(R, outs[k]).get("analysis_chiral") and not entry(R, outs[k])["chiral"]]
+    if one:
+        txt += (" Counted as one structure although its geometry is chiral, because the barrier between its two mirror "
+                "images lies below RT (J. Picione, 2026-12-02; SI entries 17 and 18): " + ", ".join(nice(k) for k in one) + ".")
     return head + txt
 
 

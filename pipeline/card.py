@@ -160,9 +160,11 @@ def _sym_note(rx: Reaction) -> str:
     for c in rx.cfg.get("zero_conformers", []):
         j = _read_json(r / c["result"])
         outs[c["name"]] = f"{j['job']}.out"
-    ch, sg, c2 = [], [], []
+    ch, sg, c2, one = [], [], [], []
     for name, o in dict.fromkeys(outs.items()):
         e = entry(r, o)
+        if e.get("analysis_chiral") and not e["chiral"]:
+            one.append(name)
         if e["sigma"] != e["orca_sigma"] and not e["chiral"]:
             sg.append(f"{name} (σ = {e['sigma']}; ORCA used {e['orca_sigma']})")
         elif e["chiral"] and abs(correction_from(e)) < 1e-9:
@@ -182,6 +184,9 @@ def _sym_note(rx: Reaction) -> str:
         txt += f" Chiral: {', '.join(ch)}."
     if c2:
         txt += f" Chiral with σ = 2, so unchanged: {', '.join(c2)}."
+    if one:
+        txt += (f" Counted as one structure although its geometry is chiral, because the barrier between its two mirror "
+                f"images lies below RT: {', '.join(one)}.")
     return txt
 
 
