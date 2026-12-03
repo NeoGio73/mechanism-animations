@@ -28,8 +28,17 @@ EXPECT = {("sn2_hydroxide_bromomethane_m062x", "backward"): 153, ("sn2_hydroxide
 FIRST_RUN = {"hshift_3_methyl_2_butyl_m062x": "02_irc/attempts/first_run_early_stop_flat_ts/true_irc"}
 
 
-STOPPED_SHORT = {"hshift_3_methyl_2_butyl_m062x": "02_irc/attempts/backward_stopped_short_0546",
+STOPPED_SHORT = {"hshift_3_methyl_2_butyl_m062x": "02_irc/true_irc/backward_part1",   # see attempts/backward_stopped_short_0546/WHY.txt
                  "hshift_2_3_dimethyl_2_butyl_m062x": "02_irc/attempts/open_side_stopped_short_1218"}
+
+
+def ts_energy(R, js):
+    """TS energy of a side. A side continued downhill from an earlier side's last frame (J. Picione, 2026-11-16; e.g.
+    the tertiary open side) does not repeat it: its path.json names the earlier side under continuation["from"]
+    (relative to 02_irc/), whose path.json holds E_TS_eh."""
+    while "E_TS_eh" not in js:
+        js = json.loads((R / "02_irc" / js["continuation"]["from"] / "path.json").read_text(encoding="utf-8"))
+    return js["E_TS_eh"]
 
 
 def frames_of(rxn, d, where=None):
@@ -40,9 +49,10 @@ def frames_of(rxn, d, where=None):
     if not (base / d / "path.json").exists() and rxn in STOPPED_SHORT:     # side being redone: replay the archived run
         base = R / STOPPED_SHORT[rxn]
     sym, xts = _xyz_frames(R / "01_stationary/ts/ts.xyz")[0]
-    js = json.loads((base / d / "path.json").read_text(encoding="utf-8"))
-    fr = _xyz_frames(base / d / "path.xyz")
-    frames = [G(sym, xts, f"TS E {js['E_TS_eh']:.12f}")] + [G(s, x, f"x E {e:.12f}") for (s, x), e in zip(fr, js["energies"])]
+    side = base if (base / "path.json").exists() else base / d
+    js = json.loads((side / "path.json").read_text(encoding="utf-8"))
+    fr = _xyz_frames(side / "path.xyz")
+    frames = [G(sym, xts, f"TS E {ts_energy(R, js):.12f}")] + [G(s, x, f"x E {e:.12f}") for (s, x), e in zip(fr, js["energies"])]
     return Reaction.load(R), frames, js["gradients"]
 
 
