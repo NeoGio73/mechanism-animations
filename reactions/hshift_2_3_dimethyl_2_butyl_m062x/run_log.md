@@ -2828,3 +2828,24 @@ No ORCA job. `docs/results/paper_tables.md`: the tertiary row now counts only fr
 ## 2026-12-01 08:23 — symmetry numbers and mirror images in the free energies (J. Picione, 2026-12-01)
 
 No ORCA job. Rule (docs/si_corrections.md entry 16): G = G(ORCA) + RT ln(σ/σ_ORCA) − RT ln 2 if the structure is chiral (mirror image more than 0.1 Å RMSD away); settings in `00_inputs/symmetry.toml` (ORCA's point group and σ kept alongside), applied by `pipeline/symmetry.py`. Every species is chiral with σ = 1 (TS: nearest C2 axis 0.048 Å, σ = 1, noted in the settings), so the correction cancels in every difference: numbers unchanged (diagnostics.json differs by < 1e-11 kJ/mol, floating point), 135 K comparison unchanged. Card and summary gain the convention sentence.
+
+## 2026-12-03 06:29 — gas-phase single points at the production TS and cation, 135 K comparison (J. Picione, 2026-12-03; report only)
+
+| Started | Job | Settings | Wall time | Result | Note |
+|---|---|---|---|---|---|
+| 2026-12-03 06:29 | `01_ts/gas_singlepoints/B3LYP_ma-def2-TZVP/ts/ts` | `B3LYP D3BJ ma-def2-TZVP def2/J RIJCOSX VeryTightSCF`, 8 cores | 16 s | E = -236.11429219 Eh | production B3LYP keywords minus the solvent; geometry `01_stationary/ts/ts.xyz` (as the dichloromethane single point, which ran on 4 cores; J. Picione, 2026-12-03: the core count changes only speed) |
+| 2026-12-03 06:29 | `01_ts/gas_singlepoints/B3LYP_ma-def2-TZVP/dimethylbutyl_cation/dimethylbutyl_cation` | `B3LYP D3BJ ma-def2-TZVP def2/J RIJCOSX VeryTightSCF`, 8 cores | 15 s | E = -236.12534909 Eh | geometry `01_ts/fragments/dimethylbutyl_cation/dimethylbutyl_cation.xyz` (dichloromethane single point on 4 cores) |
+
+The M06-2X/ma-def2-TZVP and DLPNO-CCSD(T)/ma-def2-TZVP gas-phase single points are reused from
+`01_ts/smd_scheme/gas/` (same geometries, keywords and core counts as the dichloromethane single points in
+`01_ts/diagnostics/`, 4 and 2 cores, apart from the solvent; checked 2026-12-03, coordinates equal within 5 × 10⁻⁹ Å;
+ORCA 6.1.1 throughout). ΔG‡(135 K) = ΔE‡ + [G − E](TS) − [G − E](cation), both thermal corrections from the
+dichloromethane frequencies at 135 K (−2.12 kJ/mol), as in `01_ts/rotamer_zero.json`. Zero: the open cation.
+
+| Level | ΔE‡ gas | ΔE‡ dichloromethane | ΔG‡(135 K) gas | ΔG‡(135 K) dichloromethane |
+|---|---|---|---|---|
+| M06-2X/ma-def2-TZVP | 19.78 kJ/mol (4.73 kcal/mol) | 19.18 kJ/mol (4.58 kcal/mol) | 17.66 kJ/mol (4.22 kcal/mol) | 17.06 kJ/mol (4.08 kcal/mol) |
+| B3LYP/ma-def2-TZVP | 29.03 kJ/mol (6.94 kcal/mol) | 28.51 kJ/mol (6.81 kcal/mol) | 26.91 kJ/mol (6.43 kcal/mol) | 26.39 kJ/mol (6.31 kcal/mol) |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 19.12 kJ/mol (4.57 kcal/mol) | 18.19 kJ/mol (4.35 kcal/mol) | 17.00 kJ/mol (4.06 kcal/mol) | 16.07 kJ/mol (3.84 kcal/mol) |
+
+Measured ΔG‡(135 K) 13.0 ± 0.4 kJ/mol. Report only: no table or card changed.

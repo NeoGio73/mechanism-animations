@@ -10,13 +10,16 @@ free energies without any correction.
    from the complex does not change.
 3. Chiral minimum: gauche ethanol (C1, chiral) gets −RT ln 2, so the E2 ΔrG falls by 1.72 kJ/mol; the cyanide
    reactant complex (chiral) gets −RT ln 2 while its TS (Cs) does not, so the barrier from the complex rises by
-   1.72 kJ/mol; gauche butadiene (C2 and chiral, ORCA: C1) comes out unchanged.
+   1.72 kJ/mol.
 4. No change where every structure is chiral with σ = 1: the tertiary hydride shift's table equals ORCA's.
 5. The settings files agree with a fresh analysis of the geometries (SN2 and E2).
 6. Acetone is treated as C2v by decision (J. Picione, 2026-12-02): sigma 2, no mirror-image factor, although the
    analysis finds a chiral C2 minimum; both are recorded in the settings file.
 7. The cyanide and Diels-Alder reactant complexes count as one structure each by decision (J. Picione, 2026-12-02):
    the barrier between their mirror images lies below RT.
+8. Gauche butadiene counts as one structure by decision (J. Picione, 2026-12-03): sigma 2, no mirror-image factor,
+   in solution and in the gas-phase conformer fit; the planar s-cis saddle lies below RT above it. Its G rises by
+   RT ln 2; the solution barriers (s-trans is the zero) do not change, and the gas-phase fit counts it once.
 Run: .venv/Scripts/python.exe -X utf8 tests/test_symmetry.py
 """
 import json
@@ -115,12 +118,8 @@ def test_chiral_minimum() -> None:
     assert close(t2["cx"], o2["cx"]), (t2["cx"], o2["cx"])
     # acetone is treated as C2v since 2026-12-02 (test 6): +RT ln 2 on the reactant side
     assert close(t2["sep"], o2["sep"] - RT * math.log(2)) and close(t2["rxn"], o2["rxn"] - RT * math.log(2))
-    n3 = "da_butadiene_ethylene_m062x"
-    o3 = orca_rows(n3)
-    e3 = sy.entry(RX / n3, frag_out("butadiene_s-cis", o3["frag"]))
-    assert (e3["sigma"], e3["orca_sigma"], e3["chiral"]) == (2, 1, True) and close(sy.correction_from(e3), 0.0), e3
     print(f"3. chiral minimum: E2 ΔrG {o['rxn']:.2f} → {t['rxn']:.2f}; cyanide barrier from the complex "
-          f"{o2['cx']:.2f} → {t2['cx']:.2f} kJ/mol; gauche butadiene (C2, chiral) unchanged")
+          f"{o2['cx']:.2f} → {t2['cx']:.2f} kJ/mol")
 
 
 def test_all_chiral_cancels() -> None:
@@ -153,6 +152,34 @@ def test_complexes_one_structure() -> None:
     print("7. cyanide and Diels-Alder reactant complexes: one structure each; barriers from the complex as ORCA's")
 
 
+def test_gauche_butadiene_one_structure() -> None:
+    """J. Picione, 2026-12-03: gauche butadiene is C2 and chiral geometrically, but the planar s-cis saddle between its
+    mirror images lies below RT (1.80 kJ/mol in SMD toluene, 2.19 kJ/mol in the gas phase, in E), so it counts as one
+    structure with sigma 2, in solution and in the gas-phase conformer fit."""
+    n = "da_butadiene_ethylene_m062x"
+    R = RX / n
+    o, t = orca_rows(n), table(n)
+    for rel in (frag_out("butadiene_s-cis", o["frag"]), "03_gas_phase/opt/butadiene_gauche/butadiene_gauche.out"):
+        e = sy.entry(R, rel)
+        assert (e["sigma"], e["orca_sigma"], e["chiral"], e["analysis_chiral"]) == (2, 1, False, True), (rel, e)
+        assert e["mirror_distance_A"] > 0.5 and close(sy.correction_from(e), RT * math.log(2)), e
+    # s-trans butadiene is the zero: no solution barrier or reaction free energy uses gauche
+    for k in ("sep", "cx", "rxn"):
+        assert close(t[k], o[k]), (k, t[k], o[k])
+    c = json.loads((R / "03_gas_phase/conformers.json").read_text(encoding="utf-8"))
+    assert c["gauche_mirror_images_counted"] == 1, c["gauche_mirror_images_counted"]
+    g = json.loads((R / "03_gas_phase/gas_phase.json").read_text(encoding="utf-8"))["conformers"]
+    assert close(g["dG298_kJ"] - g["dG298_orca_kJ"], RT * math.log(2)), g
+    # mixture partition function with the gauche term counted once
+    r = next(x for x in c["rows"] if x["level"].startswith("DLPNO"))
+    p = next(q for q in r["per_T"] if q["T_K"] == 840.0)
+    RT840 = 8.314462618e-3 * 840.0
+    z = 1.0 + math.exp(-p["dG_gauche_minus_trans_one_enantiomer_kJ"] / RT840)
+    assert close(p["gauche_fraction"], 1.0 - 1.0 / z, 1e-6), p   # with the factor 2 it would be 0.30
+    print(f"8. gauche butadiene: one structure (sigma 2), +{RT * math.log(2):.2f} kJ/mol on its G; solution barriers "
+          f"unchanged; gas fit DLPNO-CCSD(T) Ea {r['mixture']['Ea_kJ']:.1f} kJ/mol, gauche {p['gauche_fraction']*100:.1f} % at 840 K")
+
+
 def test_settings_agree() -> None:
     for n in ("sn2_hydroxide_bromomethane_m062x", "e2_ethoxide_2_bromopropane_m062x"):
         bad = sy.check(RX / n)
@@ -167,5 +194,6 @@ if __name__ == "__main__":
     test_all_chiral_cancels()
     test_acetone_c2v()
     test_complexes_one_structure()
+    test_gauche_butadiene_one_structure()
     test_settings_agree()
     print("all passed")

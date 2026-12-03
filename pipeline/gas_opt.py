@@ -263,9 +263,15 @@ def analyse(rx: Reaction) -> dict:
     gauche = opt.get("butadiene_gauche", {})
     conf = None
     if gauche.get("usable"):
+        # symmetry numbers and mirror images from 00_inputs/symmetry.toml (SI entry 16; gauche butadiene counted
+        # as one structure, J. Picione 2026-12-03, SI entry 20): G = G(ORCA) + correction, 298.15 K
+        from . import symmetry
+        corr = {sp: symmetry.correction_kj(rx.root, f"{opt[sp]['dir']}/{opt[sp]['job']}.out")
+                for sp in ("butadiene_gauche", "butadiene_s-trans")}
+        dG298 = kj(gauche["G298_eh"] - opt["butadiene_s-trans"]["G298_eh"]) + corr["butadiene_gauche"] - corr["butadiene_s-trans"]
         conf = {"dE_kJ": kj(gauche["E_eh"] - opt["butadiene_s-trans"]["E_eh"]),
-                "dG298_kJ": kj(gauche["G298_eh"] - opt["butadiene_s-trans"]["G298_eh"]),
-                "lowest": "butadiene_s-trans" if gauche["G298_eh"] > opt["butadiene_s-trans"]["G298_eh"] else "butadiene_gauche"}
+                "dG298_kJ": dG298, "dG298_orca_kJ": kj(gauche["G298_eh"] - opt["butadiene_s-trans"]["G298_eh"]),
+                "lowest": "butadiene_s-trans" if dG298 > 0 else "butadiene_gauche"}
     out = {"T_K": T, "experiment": {"source": g["experimental_source"], "Ea_kJ": Ea_exp,
                                     "Ea_err_kJ": g.get("experimental_Ea_err_kJ"), "A_L_mol_s": A_exp_L,
                                     "A_cm3_mol_s": A_exp_L * 1000.0,
@@ -327,7 +333,8 @@ def write_md(rx: Reaction, out: dict) -> None:
     c = out["conformers"]
     if c:
         L += ["", f"**Butadiene conformers (gas phase, working level):** the gauche s-cis form lies "
-                  f"{fmt_kj(c['dE_kJ'])} in E and {fmt_kj(c['dG298_kJ'])} in G (298.15 K) above s-trans; "
+                  f"{fmt_kj(c['dE_kJ'])} in E and {fmt_kj(c['dG298_kJ'])} in G (298.15 K; gauche counted as one "
+                  f"structure with σ = 2, SI entry 20) above s-trans; "
                   f"the lowest conformer is {c['lowest'].replace('butadiene_', '').replace('gauche', 'gauche s-cis')}."]
     fnd = rx.root / SUB / "findings.md"
     if fnd.exists():

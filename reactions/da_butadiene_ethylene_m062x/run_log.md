@@ -899,3 +899,21 @@ No ORCA job. Decision recorded in `00_inputs/symmetry.toml` (chiral = false, geo
 
 | 2026-12-02 20:04 | `01_ts/fragments/butadiene_s-cis/planar/planar` | `M062X D3ZERO ma-def2-SVP def2/J RIJCOSX VeryTightSCF DefGrid3 CPCM(toluene) Opt Freq` + C=C–C=C frozen at 0°, 4 cores | 167 s | E = -155.79264047 Eh; opt converged; 1 imaginary freq (-123.3 cm⁻¹) | planar s-cis butadiene (J. Picione, 2026-12-02, approved on his card), started from the gauche minimum; C2v; 1.80 kJ/mol (0.43 kcal/mol) above gauche in E, 3.73 kJ/mol (0.89 kcal/mol) in G (ORCA, imaginary mode left out); report only |
 | 2026-12-02 20:04 | `01_ts/fragments/cyclohexene/boat/boat` | `M062X D3ZERO ma-def2-SVP def2/J RIJCOSX VeryTightSCF DefGrid3 CPCM(toluene) OptTS Freq` + Calc_Hess, 4 cores | 681 s | E = -234.35536803 Eh; OptTS converged (5 cycles); 0 imaginary freq (lowest 43.4 cm⁻¹) | cyclohexene boat (J. Picione, 2026-12-02, approved on his card), started from an MMFF boat guess (`boat_guess.xyz`, CH2–CH2 torsion held at 0°; starting Hessian 2 negative eigenvalues); converged boat, Cs within 0.014 Å, is not a first-order saddle; 22.96 kJ/mol (5.49 kcal/mol) above the half-chair in E, 21.11 kJ/mol (5.05 kcal/mol) in G; not a TS, so not a result for the inversion barrier; one attempt, not rerun; report only |
+
+## 2026-12-03 06:27 — gas-phase planar s-cis butadiene; gauche butadiene counted as one structure; cyclohexene boat recorded (J. Picione, 2026-12-03)
+
+| Started | Job | Settings | Wall time | Result | Note |
+|---|---|---|---|---|---|
+| 2026-12-03 06:27 | `03_gas_phase/opt/butadiene_planar/butadiene_planar` | `M062X D3ZERO ma-def2-SVP def2/J RIJCOSX VeryTightSCF DefGrid3 Opt Freq` (gas-phase production keywords for butadiene) + C=C–C=C frozen at 0°, 8 cores | 91 s | E = -155.78800953 Eh, G = -155.72892398 Eh; opt converged; 1 imaginary freq (-137.2 cm⁻¹) | planar s-cis butadiene in the gas phase (approved on his card of 2026-12-03), started from the gas-phase gauche minimum; 2.19 kJ/mol (0.52 kcal/mol) above gauche in E, 3.30 kJ/mol (0.79 kcal/mol) in G (298.15 K); below RT at 760 K (6.32 kJ/mol), so his decision applies to the gas-phase fit too |
+
+No other ORCA job. Gauche butadiene counts as one structure (σ = 2, no mirror-image factor) in solution and in the
+gas-phase conformer fit (`00_inputs/symmetry.toml`, `docs/si_corrections.md` entry 20; `pipeline/gas_conf.py` takes the
+mirror-image factor from the settings). Rebuilt from files: `03_gas_phase/gas_phase.json`/`.md`, `conformers.json`/`.md`
+(`findings_conformers.md` updated by hand), `01_ts/diagnostics.json` (no number changed), the results summary and the
+card (one page). Changes: gauche − s-trans ΔG (working level, 298.15 K) 9.48 → 11.20 kJ/mol (2.27 → 2.68 kcal/mol) in
+SMD toluene, 9.16 → 10.88 kJ/mol (2.19 → 2.60 kcal/mol) in the gas phase; gas-phase DLPNO-CCSD(T) Ea of the conformer
+mixture 114.9 → 116.4 kJ/mol (27.5 → 27.8 kcal/mol), computed − measured −0.2 → +1.3 kJ/mol; A / measured A
+0.17 → 0.25; k(840 K) / measured k 0.17 → 0.21; gauche fraction at 840 K 30.4 → 17.9 %. No solution-phase barrier or
+reaction free energy changes. Cyclohexene: by his decision no further transition-state search; the boat (22.96 kJ/mol,
+5.49 kcal/mol, above the half-chair in E, no imaginary frequency) is recorded in `docs/si_corrections.md` entry 19 and
+the half-chair keeps σ = 2 with two mirror images (no number changes).

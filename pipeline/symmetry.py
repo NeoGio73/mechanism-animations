@@ -215,6 +215,18 @@ OVERRIDES = {   # decisions that replace the geometric verdict; the analysis val
                 "Its two mirror images are separated by at most about 0.9 kJ/mol in E, below RT (2.48 kJ/mol at 298.15 "
                 "K): the Cs structure 02_irc/true_irc/end_check/backward/opt (68.0i and 31.8i cm-1) lies 0.92 kJ/mol "
                 "above this complex in E."},
+    ("da_butadiene_ethylene_m062x", "01_ts/fragments/butadiene_s-cis/butadiene_s-cis.out"): {
+        "sigma": 2, "chiral": False,
+        "note": "J. Picione, 2026-12-03: gauche butadiene counts as one structure (sigma 2, no mirror-image factor), as "
+                "acetone. Its mirror images interconvert through the planar s-cis saddle (C2v, 123.3i cm-1), 1.80 kJ/mol "
+                "above it in E in SMD toluene (01_ts/fragments/butadiene_s-cis/planar, 2026-12-02), below RT at 298 K "
+                "(2.48 kJ/mol)."},
+    ("da_butadiene_ethylene_m062x", "03_gas_phase/opt/butadiene_gauche/butadiene_gauche.out"): {
+        "sigma": 2, "chiral": False,
+        "note": "J. Picione, 2026-12-03: gauche butadiene counts as one structure in the gas phase as well (sigma 2, no "
+                "mirror-image factor in the conformer mixture of pipeline/gas_conf.py). The gas-phase planar s-cis saddle "
+                "(03_gas_phase/opt/butadiene_planar, C=C-C=C held at 0 deg, 137.2i cm-1, 2026-12-03) lies 2.19 kJ/mol "
+                "above it in E (3.30 kJ/mol in G at 298 K), below RT at 760 K (6.32 kJ/mol), his condition."},
     ("da_butadiene_ethylene_m062x", "02_irc/true_irc/end_check_all/backward/opt_tight.out"): {
         "chiral": False,
         "note": "J. Picione, 2026-12-02: the reactant complex counts as one structure, no mirror-image factor (as acetone). "

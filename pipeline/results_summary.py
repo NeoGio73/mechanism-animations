@@ -138,8 +138,10 @@ def sym_sentence(R: Path, outs: dict, symc: dict, used: list) -> str:
                 "the same count as ORCA's σ = 1).")
     one = [k for k in used if entry(R, outs[k]).get("analysis_chiral") and not entry(R, outs[k])["chiral"]]
     if one:
+        late = any("2026-12-03" in entry(R, outs[k]).get("note", "") for k in one)   # gauche butadiene, SI entry 20
+        when = "2026-12-02 and 2026-12-03; SI entries 17, 18 and 20" if late else "2026-12-02; SI entries 17 and 18"
         txt += (" Counted as one structure although its geometry is chiral, because the barrier between its two mirror "
-                "images lies below RT (J. Picione, 2026-12-02; SI entries 17 and 18): " + ", ".join(nice(k) for k in one) + ".")
+                f"images lies below RT (J. Picione, {when}): " + ", ".join(nice(k) for k in one) + ".")
     return head + txt
 
 

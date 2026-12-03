@@ -90,12 +90,12 @@ Other frequency outputs in the folder (not in any reported value):
 | product complex | `01_stationary/product_complex/product_complex.out` | C1, 1 | 1 | no | 0.0078 | +0.00 |
 | ethylene | `01_ts/fragments/ethylene/ethylene.out` | D2h, 4 | 4 | no | 0.0000 | +0.00 |
 | s-trans butadiene (zero) | `01_ts/fragments/butadiene_s-trans/butadiene_s-trans.out` | C2h, 2 | 2 | no | 0.0000 | +0.00 |
-| gauche butadiene (conformer on record) | `01_ts/fragments/butadiene_s-cis/butadiene_s-cis.out` | C1, 1 | 2 | yes | 0.5774 | +0.00 |
+| gauche butadiene (conformer on record) | `01_ts/fragments/butadiene_s-cis/butadiene_s-cis.out` | C1, 1 | 2 | no | 0.5774 | +1.72 | J. Picione, 2026-12-03: gauche butadiene counts as one structure (sigma 2, no mirror-image factor), as acetone. Its mirror images interconvert through the planar s-cis saddle (C2v, 123.3i cm-1), 1.80 kJ/mol above it in E in SMD toluene (01_ts/fragments/butadiene_s-cis/planar, 2026-12-02), below RT at 298 K (2.48 kJ/mol).
 | cyclohexene | `01_ts/fragments/cyclohexene/cyclohexene.out` | C1, 1 | 2 | yes | 0.4782 | +0.00 |
 | TS, gas (Arrhenius fit) | `03_gas_phase/opt/ts/ts.out` | Cs, 1 | 1 | no | 0.0000 | +0.00 |
 | ethylene, gas | `03_gas_phase/opt/ethylene/ethylene.out` | D2h, 4 | 4 | no | 0.0000 | +0.00 |
 | s-trans butadiene, gas | `03_gas_phase/opt/butadiene_s-trans/butadiene_s-trans.out` | C2h, 2 | 2 | no | 0.0000 | +0.00 |
-| gauche butadiene, gas | `03_gas_phase/opt/butadiene_gauche/butadiene_gauche.out` | C1, 1 | 2 | yes | 0.6012 | +0.00 |
+| gauche butadiene, gas | `03_gas_phase/opt/butadiene_gauche/butadiene_gauche.out` | C1, 1 | 2 | no | 0.6012 | +1.72 | J. Picione, 2026-12-03: gauche butadiene counts as one structure in the gas phase as well (sigma 2, no mirror-image factor in the conformer mixture of pipeline/gas_conf.py). The gas-phase planar s-cis saddle (03_gas_phase/opt/butadiene_planar, C=C-C=C held at 0 deg, 137.2i cm-1, 2026-12-03) lies 2.19 kJ/mol above it in E (3.30 kJ/mol in G at 298 K), below RT at 760 K (6.32 kJ/mol), his condition.
 
 Other frequency outputs in the folder (not in any reported value):
 
@@ -106,6 +106,7 @@ Other frequency outputs in the folder (not in any reported value):
 | `01_ts/fragments/cyclohexene/boat/boat.out` | C1, 1 | 1 | no | 0.0136 |
 | `02_irc/true_irc/end_check_all/backward/opt.out` | C1, 1 | 1 | no | 0.0018 |
 | `02_irc/true_irc/end_check_all/forward/opt.out` | C1, 1 | 1 | no | 0.0019 |
+| `03_gas_phase/opt/butadiene_planar/butadiene_planar.out` | C1, 1 | 2 | no | 0.0004 |
 
 ## E2, ethoxide + 2-bromopropane
 

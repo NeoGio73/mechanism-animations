@@ -571,6 +571,7 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
     from the complex rise by 1.72 kJ/mol (DLPNO-CCSD(T) 57.4 → 59.1 and 110.7 → 112.4 kJ/mol); the complex lies
     1.72 kJ/mol lower in G against separated reactants. Barriers from separated reactants and ΔrG do not change.
     Gauche butadiene stays 9.48 kJ/mol above s-trans in G.
+    (2026-12-03, entry 20: gauche butadiene now counts as one structure; it lies 11.20 kJ/mol above s-trans in G.)
     (2026-12-02, entry 18: both reactant complexes now count as one structure, which undoes the change of the
     barriers from the complex and of the complex − separated free energies given here.)
     (2026-12-02, entry 17: acetone is now treated as C2v, which changes the cyanide barrier from separated
@@ -583,6 +584,8 @@ waters (n = 0). The test shows the size of the effect, not a corrected value.
 - **No change:** both hydride shifts (every species is chiral with σ = 1, so −RT ln 2 cancels in every difference,
   at 298.15 K and at 135 K); the gas-phase Diels–Alder fit (`pipeline/gas_conf.py` already used σ = 2 for gauche
   butadiene with the two mirror images counted, and its TS is achiral); every reference conformer.
+  (2026-12-03, entry 20: gauche butadiene now counts as one structure in solution and in the gas-phase fit,
+  which changes the gas-phase fit; the values in this entry are those of 2026-12-01.)
 - **Files:** `docs/results/*.md` (the four reactions above), cards and card details, `01_ts/diagnostics.json`,
   `02_irc/barriers.json`, `03_br_radius/br_radius.json`, `03_solvation/solvation.json`,
   `04_explicit_water/explicit_water.json`, `docs/results/smd_scheme_check.md` and `.json`. ORCA's own free energies
@@ -654,3 +657,60 @@ Solvation-scheme comparison, cyanide (DLPNO-CCSD(T)): ΔG‡ A 79.3 (19.0) → 7
 
 - **No change:** barriers from separated reactants, reaction free energies, every card page, the other four
   reactions, the explicit-water test.
+
+## 19. Cyclohexene: boat form recorded, treatment unchanged (J. Picione, 2026-12-03)
+
+- **Decision (J. Picione):** no further transition-state search for the ring inversion of cyclohexene. The current
+  treatment stays: the half-chair minimum is C2 and chiral, σ = 2 with two mirror images (entry 16), which nets out to
+  ORCA's σ = 1, so no cyclohexene free energy changes.
+- **The boat job** (`01_ts/fragments/cyclohexene/boat`, 2026-12-02; production keywords, SMD toluene, OptTS Freq from a
+  boat guess, 4 cores): the optimization converged to a boat structure (Cs within 0.014 Å) with no imaginary
+  frequency (lowest 43.4 cm⁻¹), so it is not the inversion transition state. It lies 22.96 kJ/mol (5.49 kcal/mol)
+  above the half-chair in E and 21.11 kJ/mol (5.05 kcal/mol) in G (298.15 K).
+- **Why the treatment stays (his reasoning):** the inversion between the two half-chair mirror images passes through
+  a region at least as high as this boat, so the true inversion barrier can only be higher than 22.96 kJ/mol. That
+  is about 3RT even at the highest temperature used, 921 K (3RT = 22.97 kJ/mol; the boat value equals it within
+  0.01 kJ/mol), 3.6RT at 760 K and 9.3RT at 298.15 K, where the cyclohexene free energies are used. The two half-chair
+  mirror images are therefore separate minima and are counted as two.
+- **No change:** no number changes; `00_inputs/symmetry.toml` lists the boat output (σ = 1, not chiral) for the record.
+
+## 20. Gauche butadiene counted as one structure (J. Picione, 2026-12-03)
+
+- **Decision (J. Picione):** as for acetone (entry 17), gauche butadiene counts as one structure: σ = 2 (C2) and no
+  mirror-image factor. Entry 16 had counted it as chiral C2 (σ = 2, two mirror images), which nets out to ORCA's
+  σ = 1. Its free energy rises by RT ln 2 = 1.72 kJ/mol (0.41 kcal/mol) at 298.15 K.
+- **Why:** the two mirror images (C=C–C=C about +33° and −33°) interconvert through the planar s-cis saddle point
+  (C=C–C=C held at 0°):
+  - SMD toluene, `01_ts/fragments/butadiene_s-cis/planar` (2026-12-02): 1.80 kJ/mol (0.43 kcal/mol) above gauche in E,
+    one imaginary frequency, 123.3i cm⁻¹; below RT at 298.15 K (2.48 kJ/mol).
+  - Gas phase, `03_gas_phase/opt/butadiene_planar` (2026-12-03; gas-phase production keywords for butadiene,
+    `M062X D3ZERO ma-def2-SVP def2/J RIJCOSX VeryTightSCF DefGrid3 Opt Freq`, C=C–C=C frozen at 0°, started from the
+    gas-phase gauche structure, 8 cores, 1 min 31 s): 2.19 kJ/mol (0.52 kcal/mol) above gauche in E and 3.30 kJ/mol
+    (0.79 kcal/mol) in G (298.15 K), one imaginary frequency, 137.2i cm⁻¹. His condition for the gas-phase fit was a
+    barrier below RT at 760 K (6.32 kJ/mol); 2.19 kJ/mol meets it, so the fit changes too.
+- **Settings:** the two gauche entries of `00_inputs/symmetry.toml` (`01_ts/fragments/butadiene_s-cis` and
+  `03_gas_phase/opt/butadiene_gauche`) carry σ = 2, chiral = false and the decision, with the geometric analysis kept
+  alongside (`analysis_chiral = true`; `pipeline/symmetry.OVERRIDES`). `pipeline/gas_conf.py` now takes the
+  mirror-image factor of the conformer mixture from the settings file (G(mixture) = −RT ln[exp(−G(s-trans)/RT) +
+  exp(−G(gauche)/RT)]); `pipeline/gas_opt.py` applies the settings to the gas-phase gauche − s-trans gap. Test 8 in
+  `tests/test_symmetry.py`.
+- **What changes (kJ/mol (kcal/mol)):**
+
+| Quantity (working level, 298.15 K) | Before | After |
+|---|---|---|
+| Gauche − s-trans butadiene, ΔG, SMD toluene (`01_ts/fragments`) | 9.48 (2.27) | 11.20 (2.68) |
+| Gauche − s-trans butadiene, ΔG, gas phase (`03_gas_phase/opt`) | 9.16 (2.19) | 10.88 (2.60) |
+
+Gas-phase comparison with Rowley and Steiner (conformer mixture, ln k against 1/T over 760–921 K):
+
+| Level | Ea, fit 760–921 K | Ea − measured (115.1 ± 3.4) | A / measured A | k(840 K) / measured k | Gauche fraction, 840 K |
+|---|---|---|---|---|---|
+| M06-2X/ma-def2-SVP (working) | 96.5 (23.1) → 98.0 (23.4) | −18.6 (−4.4) → −17.1 (−4.1) | 0.16 → 0.24 | 2.34 → 2.80 | 32.6 % → 19.5 % |
+| M06-2X/ma-def2-TZVP | 102.1 (24.4) → 103.6 (24.8) | −13.0 (−3.1) → −11.5 (−2.7) | 0.17 → 0.25 | 1.08 → 1.28 | 30.9 % → 18.2 % |
+| B3LYP/ma-def2-TZVP | 98.1 (23.4) → 99.5 (23.8) | −17.0 (−4.1) → −15.6 (−3.7) | 0.19 → 0.27 | 2.16 → 2.47 | 24.9 % → 14.3 % |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 114.9 (27.5) → 116.4 (27.8) | −0.2 (−0.05) → +1.3 (+0.3) | 0.17 → 0.25 | 0.17 → 0.21 | 30.4 % → 17.9 % |
+
+- **No change:** every solution-phase barrier and reaction free energy (s-trans butadiene is the zero, and gauche
+  butadiene enters no barrier), the s-trans-only gas-phase values (DLPNO-CCSD(T) Ea 118.6 kJ/mol, +3.5), the other
+  five reactions. The barrier comparison with experiment over the six reactions keeps its shape: all six within
+  10 kJ/mol and four within 4 kJ/mol (Diels–Alder −0.2 → +1.3 kJ/mol stays within 4).

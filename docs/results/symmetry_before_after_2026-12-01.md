@@ -95,3 +95,21 @@ Each complex: no mirror-image factor (it had counted as chiral): +1.72 kJ/mol (+
 | Cyanide + acetone | Reactant complex − separated reactants, ΔG (1 M) | +14.9 (+3.5) → +16.6 (+4.0) | +15.5 (+3.7) → +17.2 (+4.1) | +19.9 (+4.8) → +21.6 (+5.2) | +18.5 (+4.4) → +20.2 (+4.8) |
 | Diels–Alder | ΔG‡ from the reactant complex | 97.9 (23.4) → 96.2 (23.0) | 102.3 (24.4) → 100.5 (24.0) | 94.8 (22.6) → 93.0 (22.2) | 112.4 (26.9) → 110.7 (26.5) |
 | Diels–Alder | Reactant complex − separated reactants, ΔG (1 M) | +28.2 (+6.7) → +29.9 (+7.1) | +29.6 (+7.1) → +31.4 (+7.5) | +32.7 (+7.8) → +34.4 (+8.2) | +31.9 (+7.6) → +33.7 (+8.0) |
+
+## Update 2026-12-03: gauche butadiene counted as one structure (J. Picione; SI entry 20)
+
+Gauche butadiene: no mirror-image factor (it had counted as chiral C2): +1.72 kJ/mol (+0.41 kcal/mol) on its G at 298.15 K. Each cell: value before this update → value now, kJ/mol (kcal/mol). No solution-phase barrier or reaction free energy changes.
+
+| Quantity (working level, 298.15 K) | Before | After |
+|---|---|---|
+| Gauche − s-trans butadiene, ΔG, SMD toluene (`01_ts/fragments`) | 9.48 (2.27) | 11.20 (2.68) |
+| Gauche − s-trans butadiene, ΔG, gas phase (`03_gas_phase/opt`) | 9.16 (2.19) | 10.88 (2.60) |
+
+Gas-phase fit (conformer mixture):
+
+| Level | Ea, fit 760–921 K | Ea − measured (115.1 ± 3.4) | A / measured A | k(840 K) / measured k | Gauche fraction, 840 K |
+|---|---|---|---|---|---|
+| M06-2X/ma-def2-SVP (working) | 96.5 (23.1) → 98.0 (23.4) | −18.6 (−4.4) → −17.1 (−4.1) | 0.16 → 0.24 | 2.34 → 2.80 | 32.6 % → 19.5 % |
+| M06-2X/ma-def2-TZVP | 102.1 (24.4) → 103.6 (24.8) | −13.0 (−3.1) → −11.5 (−2.7) | 0.17 → 0.25 | 1.08 → 1.28 | 30.9 % → 18.2 % |
+| B3LYP/ma-def2-TZVP | 98.1 (23.4) → 99.5 (23.8) | −17.0 (−4.1) → −15.6 (−3.7) | 0.19 → 0.27 | 2.16 → 2.47 | 24.9 % → 14.3 % |
+| DLPNO-CCSD(T)/ma-def2-TZVP | 114.9 (27.5) → 116.4 (27.8) | −0.2 (−0.05) → +1.3 (+0.3) | 0.17 → 0.25 | 0.17 → 0.21 | 30.4 % → 17.9 % |

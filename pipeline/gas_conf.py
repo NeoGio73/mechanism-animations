@@ -6,10 +6,12 @@ Follows pipeline/gas_opt.py (03_gas_phase). At 760–921 K the gauche s-cis form
 minority, so the reactant is the equilibrium conformer mixture, as in the experiment:
   1. gas-phase single points on the already optimized gauche butadiene at the three single-point levels
      (run only after his machine block is released: the job waits for docs/level_test_queue/window_release);
-  2. conformer-weighted butadiene partition function: s-trans + both mirror-image gauche forms,
-       G(butadiene, mixture) = −RT ln[ exp(−G_trans/RT) + 2 exp(−G_gauche/RT) ],
+  2. conformer-weighted butadiene partition function: s-trans + gauche (s-cis),
+       G(butadiene, mixture) = −RT ln[ exp(−G_trans/RT) + m exp(−G_gauche/RT) ],
      each G = E(level) + [G(T) − E] from the working-level gas-phase frequencies (quasi-RRHO, 1 atm), with
-     σ(s-trans, C2h) = 2 and σ(gauche, C2) = 2 for one enantiomer; the factor 2 counts the two enantiomers;
+     σ(s-trans, C2h) = 2 and σ(gauche, C2) = 2; m = 2 if the settings file (00_inputs/symmetry.toml) counts gauche
+     butadiene as chiral, else 1. Since 2026-12-03 (J. Picione, SI entry 20) m = 1: the gas-phase planar s-cis
+     saddle between the two mirror images lies 2.19 kJ/mol above gauche in E, below RT at 760 K (6.32 kJ/mol);
   3. k(TST) = (kB T/h)(RT/p°) exp(−ΔG‡/RT) at 760, 800, 840, 880 and 921 K, then a least-squares fit of
      ln k against 1/T (as Rowley and Steiner did) gives Ea = −R·slope and A = exp(intercept), for the mixture
      and, with the same fit, for s-trans butadiene alone.
@@ -25,7 +27,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from . import gas_opt, orca, thermo
+from . import gas_opt, orca, symmetry, thermo
 from .gas_opt import SUB, _sci, levels
 from .geometry import read_xyz
 from .steps import Reaction, _read_json, _write_json
@@ -136,6 +138,9 @@ def analyse(rx: Reaction) -> dict:
     x = gp["experiment"]
     A_exp, Ea_exp = x["A_L_mol_s"], x["Ea_kJ"]
     sig = {"ts": 1, "ethylene": 4, "butadiene_s-trans": 2, "butadiene_gauche": 2}
+    g_set = symmetry.entry(rx.root, f"{opt['butadiene_gauche']['dir']}/{opt['butadiene_gauche']['job']}.out")
+    assert g_set["sigma"] == sig["butadiene_gauche"], g_set
+    m_g = 2.0 if g_set["chiral"] else 1.0                # mirror images counted (J. Picione, 2026-12-03: not)
     orca_sig = {sp: thermo.symmetry_number(rx.root / opt[sp]["dir"] / f"{opt[sp]['job']}.out") for sp in sig}
     c2 = c2_check(rx.root / opt["butadiene_gauche"]["dir"] / "butadiene_gauche.xyz")
     th = {T: {sp: _th(rx, opt[sp], T, sig[sp]) for sp in sig} for T in TEMPS + [298.15]}
@@ -151,7 +156,7 @@ def analyse(rx: Reaction) -> dict:
         for T in TEMPS + [298.15]:
             RT = R_KJ * T
             gt, gg = G("butadiene_s-trans", T), G("butadiene_gauche", T)
-            z = 1.0 + 2.0 * math.exp(-(gg - gt) / RT)
+            z = 1.0 + m_g * math.exp(-(gg - gt) / RT)
             G_mix = gt - RT * math.log(z)
             frac_g = 1.0 - 1.0 / z
             kT_h = thermo.KB * T / thermo.H_PL
@@ -175,6 +180,7 @@ def analyse(rx: Reaction) -> dict:
                      "mixture": {"Ea_kJ": Ea_m, "A_L_mol_s": A_m, "A_ratio": A_m / A_exp, "Ea_minus_exp_kJ": Ea_m - Ea_exp,
                                  "max_fit_residual_ln_k": r_m, "k840_ratio": p840["k_mixture_L_mol_s"] / p840["k_exp_L_mol_s"]}})
     out = {"temperatures_K": TEMPS, "symmetry_numbers_used": sig, "orca_symmetry_numbers": orca_sig,
+           "gauche_mirror_images_counted": int(m_g), "gauche_settings_note": g_set.get("note", ""),
            "gauche_c2_check": c2, "rows": rows,
            "experiment": {"Ea_kJ": Ea_exp, "Ea_err_kJ": x["Ea_err_kJ"], "A_L_mol_s": A_exp},
            "levels_missing_gauche_sp": [l for l in ORDER if l not in Eg]}
@@ -196,7 +202,7 @@ def write_md(out: dict) -> None:
     x = out["experiment"]
     c2 = out["gauche_c2_check"]
     L = ["**Butadiene conformer ensemble (J. Picione, 2026-11-21).** At 760–921 K the reactant is the equilibrium "
-         "mixture of s-trans butadiene and the two mirror-image gauche (s-cis) forms, as in the experiment. "
+         "mixture of s-trans and gauche (s-cis) butadiene, as in the experiment. "
          "k(TST) was computed at 760, 800, 840, 880 and 921 K and ln k fitted against 1/T, as Rowley and Steiner did; "
          "Ea = −R × slope, A = exp(intercept), in L mol⁻¹ s⁻¹. The s-trans-only values below use the same fit, so "
          "they differ slightly from the 840 K point values (Ea = ΔH‡ + 2RT) in the table above.", "",
@@ -209,23 +215,35 @@ def write_md(out: dict) -> None:
                      f"{_sci(f['A_L_mol_s'])} | {f['A_ratio']:.2f} | {f['k840_ratio']:.2f} |")
     L.append(f"| Measured (Rowley and Steiner 1951) | equilibrium mixture | {x['Ea_kJ']:.1f} ± {x['Ea_err_kJ']} kJ/mol "
              f"({x['Ea_kJ'] / 4.184:.1f} ± {x['Ea_err_kJ'] / 4.184:.1f} kcal/mol) | | {_sci(x['A_L_mol_s'])} | 1 | 1 |")
-    L += ["", "**Gauche fraction of butadiene** (both enantiomers together; equilibrium in the gas phase):", "",
-          "| Level | 298 K | 760 K | 840 K | 921 K | G(gauche, one enantiomer) − G(s-trans), 840 K |", "|---|---|---|---|---|---|"]
+    one = out.get("gauche_mirror_images_counted", 2) == 1
+    L += ["", "**Gauche fraction of butadiene** (equilibrium in the gas phase):", "",
+          f"| Level | 298 K | 760 K | 840 K | 921 K | G(gauche{'' if one else ', one enantiomer'}) − G(s-trans), 840 K |",
+          "|---|---|---|---|---|---|"]
     for r in out["rows"]:
         p = {q["T_K"]: q for q in r["per_T"]}
         L.append(f"| {r['level']} | {p[298.15]['gauche_fraction'] * 100:.1f} % | {p[760.0]['gauche_fraction'] * 100:.1f} % | "
                  f"{p[840.0]['gauche_fraction'] * 100:.1f} % | {p[921.0]['gauche_fraction'] * 100:.1f} % | "
                  f"{fmt_kj(p[840.0]['dG_gauche_minus_trans_one_enantiomer_kJ'])} |")
     os_ = out["orca_symmetry_numbers"]
-    L += ["", "**How the symmetry numbers and the two enantiomers are counted.** G(butadiene, mixture) = "
-          "−RT ln[exp(−G(s-trans)/RT) + 2 exp(−G(gauche)/RT)]. s-trans butadiene is C2h, σ = 2. Gauche butadiene is "
-          f"C2 (CCCC dihedral {abs(c2['CCCC_dihedral_deg']):.1f}°; the optimized structure matches its own 180° rotation "
-          f"within {c2['c2_rmsd_A']:.4f} Å RMSD), so one enantiomer has σ = 2; the factor 2 in front of its term counts "
-          "the two mirror-image forms, which are separate minima with equal energy. Together the pair therefore "
-          "counts like one structure with σ = 1 (2/σ = 1). "
-          f"ORCA's point-group detection labelled the optimized gauche form C1 (σ = {os_['butadiene_gauche']}), "
-          "so its own G (and the 9.2 kJ/mol gauche–s-trans ΔG quoted above) already equals the pair value; here σ = 2 "
-          "is set explicitly and the factor 2 added. Ethylene σ = 4 (D2h), TS σ = 1 (Cs, achiral, one TS)."]
+    if one:
+        L += ["", "**How the symmetry numbers are counted.** G(butadiene, mixture) = "
+              "−RT ln[exp(−G(s-trans)/RT) + exp(−G(gauche)/RT)]. s-trans butadiene is C2h, σ = 2. Gauche butadiene is "
+              f"C2 (CCCC dihedral {abs(c2['CCCC_dihedral_deg']):.1f}°; the optimized structure matches its own 180° rotation "
+              f"within {c2['c2_rmsd_A']:.4f} Å RMSD), σ = 2, and counts as one structure with no mirror-image factor "
+              "(J. Picione, 2026-12-03; SI entry 20): its two mirror images interconvert through the planar s-cis saddle "
+              "(C=C–C=C held at 0°, one imaginary frequency, 137.2i cm⁻¹), which lies 2.19 kJ/mol (0.52 kcal/mol) above "
+              "gauche in E and 3.30 kJ/mol (0.79 kcal/mol) in G at 298 K in the gas phase, below RT at 760 K "
+              "(6.32 kJ/mol). Until 2026-12-03 the two mirror images were counted as separate minima (factor 2). "
+              f"ORCA's point-group detection labelled the optimized gauche form C1 (σ = {os_['butadiene_gauche']}); here "
+              "σ = 2 is set explicitly. Ethylene σ = 4 (D2h), TS σ = 1 (Cs, achiral, one TS)."]
+    else:
+        L += ["", "**How the symmetry numbers and the two enantiomers are counted.** G(butadiene, mixture) = "
+              "−RT ln[exp(−G(s-trans)/RT) + 2 exp(−G(gauche)/RT)]. s-trans butadiene is C2h, σ = 2. Gauche butadiene is "
+              f"C2 (CCCC dihedral {abs(c2['CCCC_dihedral_deg']):.1f}°; the optimized structure matches its own 180° rotation "
+              f"within {c2['c2_rmsd_A']:.4f} Å RMSD), so one enantiomer has σ = 2; the factor 2 in front of its term counts "
+              "the two mirror-image forms, which are separate minima with equal energy. "
+              f"ORCA's point-group detection labelled the optimized gauche form C1 (σ = {os_['butadiene_gauche']}); "
+              "here σ = 2 is set explicitly and the factor 2 added. Ethylene σ = 4 (D2h), TS σ = 1 (Cs, achiral, one TS)."]
     if out["levels_missing_gauche_sp"]:
         L += ["", "Not yet computed: gauche single points at " + ", ".join(out["levels_missing_gauche_sp"]) + "."]
     root_md = Path(_ROOT[0]) / "conformers.md"

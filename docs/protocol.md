@@ -612,6 +612,11 @@ Status, 2026-11-17:
   DLPNO-CCSD(T)/ma-def2-TZVP ΔE‡ 84.28 → 96.68 kJ/mol (20.14 → 23.11 kcal/mol), ΔG‡ 134.18 → 144.36 kJ/mol
   (32.07 → 34.50 kcal/mol). Reaction free energy at M06-2X/ma-def2-TZVP −141.78 → −131.77 kJ/mol (−33.89 →
   −31.49 kcal/mol). The gas-phase comparison with Rowley and Steiner already used s-trans.
+  (Update 2026-12-03, `docs/si_corrections.md` entry 20: gauche butadiene counts as one structure, σ = 2 and no
+  mirror-image factor, in solution and in the gas-phase conformer fit; the planar s-cis saddle between its mirror
+  images lies 1.80 kJ/mol (SMD toluene) and 2.19 kJ/mol (gas phase) above it in E. s-trans now lies 11.20 kJ/mol
+  (2.68 kcal/mol) below gauche in G; the gas-phase DLPNO-CCSD(T) Ea of the mixture is 116.4 kJ/mol, +1.3 from
+  experiment.)
 - **E2:** the ethanol product optimized from SMILES is gauche (H–O–C–C 61°). Trans ethanol (179.5°, no imaginary
   frequency) was computed: 0.08 kJ/mol lower in E but 0.90 kJ/mol (0.22 kcal/mol) higher in G at the working level
   (single points, trans − gauche ΔE: M06-2X/ma-def2-TZVP −0.06, B3LYP/ma-def2-TZVP +0.46, DLPNO-CCSD(T)/ma-def2-TZVP
@@ -623,6 +628,10 @@ Status, 2026-11-17:
   alkoxide) and the remaining E2 species (ethoxide, 2-bromopropane, propene, bromide) have a single conformer
   (acetone: the first optimization stopped on a methyl-rotation saddle point, −92 cm⁻¹, and was reoptimized to the
   minimum, which is the reference); cyclohexene has one (half-chair). Already compliant.
+  (Update 2026-12-03, `docs/si_corrections.md` entry 19: the cyclohexene boat, 22.96 kJ/mol (5.49 kcal/mol) above
+  the half-chair in E with no imaginary frequency, bounds the ring-inversion barrier from below at about 3RT even
+  at 921 K; by J. Picione's decision there is no further transition-state search, and the half-chair keeps σ = 2
+  with two mirror images.)
   (Update 2026-12-02, `docs/si_corrections.md` entry 17: acetone is treated as C2v, symmetry number 2 and no
   mirror-image factor; the C2v methyl-rotation saddle lies 0.19 kJ/mol above the minimum in E.)
   (Update 2026-12-02, entry 18: the cyanide and Diels–Alder reactant complexes count as one structure each;

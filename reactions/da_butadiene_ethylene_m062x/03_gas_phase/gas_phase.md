@@ -16,7 +16,7 @@ Method: ΔH‡(840 K) = ΔE‡ + Δ[H(840 K) − E]; Ea = ΔH‡ + 2RT; ΔG‡(8
 
 **Gas-phase TS:** one imaginary frequency, −514 cm⁻¹; overlap with the toluene TS mode 1.00; forming bonds C1–C6 2.265 Å and C4–C5 2.265 Å (spread 0.000 Å, stretch-rate ratio 1.00): synchronous, accepted by the folder's TS rules. Toluene TS: 2.263 Å.
 
-**Butadiene conformers (gas phase, working level):** the gauche s-cis form lies 11.6 kJ/mol (2.8 kcal/mol) in E and 9.2 kJ/mol (2.2 kcal/mol) in G (298.15 K) above s-trans; the lowest conformer is s-trans.
+**Butadiene conformers (gas phase, working level):** the gauche s-cis form lies 11.6 kJ/mol (2.8 kcal/mol) in E and 10.9 kJ/mol (2.6 kcal/mol) in G (298.15 K; gauche counted as one structure with σ = 2, SI entry 20) above s-trans; the lowest conformer is s-trans.
 
 **Findings (2026-11-20 20:52).**
 
@@ -28,36 +28,37 @@ Method: ΔH‡(840 K) = ΔE‡ + Δ[H(840 K) − E]; Ea = ΔH‡ + 2RT; ΔG‡(8
 - **Checks.** Every job ended normally. The minima have no imaginary frequency. The TS has one (−514 cm⁻¹), synchronous, with overlap 1.00 with the toluene TS mode. The thermal terms reproduce ORCA's 298.15 K H and G within 0.001 kJ/mol. The largest DLPNO-CCSD(T) T1 is 0.0113.
 - **Job time:** 2092 s in total (4 optimizations 820 s, 9 single points 1272 s, 4 cores each), 20:24–20:52, ahead of the path single points.
 
-**Butadiene conformer ensemble (J. Picione, 2026-11-21).** At 760–921 K the reactant is the equilibrium mixture of s-trans butadiene and the two mirror-image gauche (s-cis) forms, as in the experiment. k(TST) was computed at 760, 800, 840, 880 and 921 K and ln k fitted against 1/T, as Rowley and Steiner did; Ea = −R × slope, A = exp(intercept), in L mol⁻¹ s⁻¹. The s-trans-only values below use the same fit, so they differ slightly from the 840 K point values (Ea = ΔH‡ + 2RT) in the table above.
+**Butadiene conformer ensemble (J. Picione, 2026-11-21).** At 760–921 K the reactant is the equilibrium mixture of s-trans and gauche (s-cis) butadiene, as in the experiment. k(TST) was computed at 760, 800, 840, 880 and 921 K and ln k fitted against 1/T, as Rowley and Steiner did; Ea = −R × slope, A = exp(intercept), in L mol⁻¹ s⁻¹. The s-trans-only values below use the same fit, so they differ slightly from the 840 K point values (Ea = ΔH‡ + 2RT) in the table above.
 
 | Level | Reactant butadiene | Ea (fit, 760–921 K) | Ea − measured | A (L mol⁻¹ s⁻¹) | A / measured A | k(840 K) / measured k |
 |---|---|---|---|---|---|---|
 | M06-2X_ma-def2-SVP (working) | s-trans only | 100.2 kJ/mol (24.0 kcal/mol) | −14.9 kJ/mol (−3.6 kcal/mol) | 1.24 × 10⁷ | 0.41 | 3.48 |
-|  | conformer mixture | 96.5 kJ/mol (23.1 kcal/mol) | −18.6 kJ/mol (−4.4 kcal/mol) | 4.94 × 10⁶ | 0.16 | 2.34 |
+|  | conformer mixture | 98.0 kJ/mol (23.4 kcal/mol) | −17.1 kJ/mol (−4.1 kcal/mol) | 7.30 × 10⁶ | 0.24 | 2.80 |
 | M06-2X_ma-def2-TZVP | s-trans only | 105.8 kJ/mol (25.3 kcal/mol) | −9.3 kJ/mol (−2.2 kcal/mol) | 1.24 × 10⁷ | 0.41 | 1.57 |
-|  | conformer mixture | 102.1 kJ/mol (24.4 kcal/mol) | −13.0 kJ/mol (−3.1 kcal/mol) | 5.08 × 10⁶ | 0.17 | 1.08 |
+|  | conformer mixture | 103.6 kJ/mol (24.8 kcal/mol) | −11.5 kJ/mol (−2.7 kcal/mol) | 7.45 × 10⁶ | 0.25 | 1.28 |
 | B3LYP_ma-def2-TZVP | s-trans only | 101.5 kJ/mol (24.3 kcal/mol) | −13.6 kJ/mol (−3.2 kcal/mol) | 1.24 × 10⁷ | 0.41 | 2.88 |
-|  | conformer mixture | 98.1 kJ/mol (23.4 kcal/mol) | −17.0 kJ/mol (−4.1 kcal/mol) | 5.68 × 10⁶ | 0.19 | 2.16 |
+|  | conformer mixture | 99.5 kJ/mol (23.8 kcal/mol) | −15.6 kJ/mol (−3.7 kcal/mol) | 8.03 × 10⁶ | 0.27 | 2.47 |
 | DLPNO-CCSD(T)_ma-def2-TZVP | s-trans only | 118.6 kJ/mol (28.3 kcal/mol) | +3.5 kJ/mol (+0.8 kcal/mol) | 1.24 × 10⁷ | 0.41 | 0.25 |
-|  | conformer mixture | 114.9 kJ/mol (27.5 kcal/mol) | −0.2 kJ/mol (−0.05 kcal/mol) | 5.13 × 10⁶ | 0.17 | 0.17 |
+|  | conformer mixture | 116.4 kJ/mol (27.8 kcal/mol) | +1.3 kJ/mol (+0.3 kcal/mol) | 7.50 × 10⁶ | 0.25 | 0.21 |
 | Measured (Rowley and Steiner 1951) | equilibrium mixture | 115.1 ± 3.4 kJ/mol (27.5 ± 0.8 kcal/mol) | | 3.00 × 10⁷ | 1 | 1 |
 
-**Gauche fraction of butadiene** (both enantiomers together; equilibrium in the gas phase):
+**Gauche fraction of butadiene** (equilibrium in the gas phase):
 
-| Level | 298 K | 760 K | 840 K | 921 K | G(gauche, one enantiomer) − G(s-trans), 840 K |
+| Level | 298 K | 760 K | 840 K | 921 K | G(gauche) − G(s-trans), 840 K |
 |---|---|---|---|---|---|
-| M06-2X_ma-def2-SVP (working) | 2.4 % | 28.9 % | 32.6 % | 35.8 % | 9.9 kJ/mol (2.4 kcal/mol) |
-| M06-2X_ma-def2-TZVP | 1.9 % | 27.2 % | 30.9 % | 34.2 % | 10.5 kJ/mol (2.5 kcal/mol) |
-| B3LYP_ma-def2-TZVP | 0.9 % | 21.2 % | 24.9 % | 28.4 % | 12.5 kJ/mol (3.0 kcal/mol) |
-| DLPNO-CCSD(T)_ma-def2-TZVP | 1.8 % | 26.6 % | 30.4 % | 33.7 % | 10.6 kJ/mol (2.5 kcal/mol) |
+| M06-2X_ma-def2-SVP (working) | 1.2 % | 16.9 % | 19.5 % | 21.8 % | 9.9 kJ/mol (2.4 kcal/mol) |
+| M06-2X_ma-def2-TZVP | 1.0 % | 15.7 % | 18.2 % | 20.6 % | 10.5 kJ/mol (2.5 kcal/mol) |
+| B3LYP_ma-def2-TZVP | 0.4 % | 11.9 % | 14.3 % | 16.6 % | 12.5 kJ/mol (3.0 kcal/mol) |
+| DLPNO-CCSD(T)_ma-def2-TZVP | 0.9 % | 15.4 % | 17.9 % | 20.3 % | 10.6 kJ/mol (2.5 kcal/mol) |
 
-**How the symmetry numbers and the two enantiomers are counted.** G(butadiene, mixture) = −RT ln[exp(−G(s-trans)/RT) + 2 exp(−G(gauche)/RT)]. s-trans butadiene is C2h, σ = 2. Gauche butadiene is C2 (CCCC dihedral 33.5°; the optimized structure matches its own 180° rotation within 0.0002 Å RMSD), so one enantiomer has σ = 2; the factor 2 in front of its term counts the two mirror-image forms, which are separate minima with equal energy. Together the pair therefore counts like one structure with σ = 1 (2/σ = 1). ORCA's point-group detection labelled the optimized gauche form C1 (σ = 1), so its own G (and the 9.2 kJ/mol gauche–s-trans ΔG quoted above) already equals the pair value; here σ = 2 is set explicitly and the factor 2 added. Ethylene σ = 4 (D2h), TS σ = 1 (Cs, achiral, one TS).
+**How the symmetry numbers are counted.** G(butadiene, mixture) = −RT ln[exp(−G(s-trans)/RT) + exp(−G(gauche)/RT)]. s-trans butadiene is C2h, σ = 2. Gauche butadiene is C2 (CCCC dihedral 33.5°; the optimized structure matches its own 180° rotation within 0.0002 Å RMSD), σ = 2, and counts as one structure with no mirror-image factor (J. Picione, 2026-12-03; SI entry 20): its two mirror images interconvert through the planar s-cis saddle (C=C–C=C held at 0°, one imaginary frequency, 137.2i cm⁻¹), which lies 2.19 kJ/mol (0.52 kcal/mol) above gauche in E and 3.30 kJ/mol (0.79 kcal/mol) in G at 298 K in the gas phase, below RT at 760 K (6.32 kJ/mol). Until 2026-12-03 the two mirror images were counted as separate minima (factor 2). ORCA's point-group detection labelled the optimized gauche form C1 (σ = 1); here σ = 2 is set explicitly. Ethylene σ = 4 (D2h), TS σ = 1 (Cs, achiral, one TS).
 
-**Findings, conformer ensemble (2026-11-21 05:09).**
+**Findings, conformer ensemble (2026-11-21 05:09; numbers updated 2026-12-03 for SI entry 20).**
 
-- **Activation energy.** With the equilibrium conformer mixture as the reactant, DLPNO-CCSD(T)/ma-def2-TZVP gives Ea = 114.9 kJ/mol (27.5 kcal/mol) from the 760–921 K fit, 0.2 kJ/mol (0.05 kcal/mol) below the measured 115.1 ± 3.4 kJ/mol. From s-trans butadiene alone the same fit gives 118.6 kJ/mol (28.3 kcal/mol), 3.5 kJ/mol above. Every level drops by 3.4–3.7 kJ/mol (0.8–0.9 kcal/mol): at these temperatures about 30 % of the butadiene is gauche, which lies 12.2 kJ/mol (2.9 kcal/mol) above s-trans in H at 840 K (DLPNO-CCSD(T)), so the average reactant enthalpy is higher. M06-2X/ma-def2-TZVP is now 13.0 kJ/mol (3.1 kcal/mol) below the measured value, B3LYP/ma-def2-TZVP 17.0 kJ/mol (4.1 kcal/mol) below.
-- **Pre-exponential factor.** A falls from 1.24 × 10⁷ (s-trans only, same fit) to 5.1 × 10⁶ L mol⁻¹ s⁻¹ at DLPNO-CCSD(T), 0.17 times the measured 3.0 × 10⁷ L mol⁻¹ s⁻¹ (0.17–0.19 at every level). Only the s-trans part reacts in this model, and its share falls with temperature, which lowers both the fitted Ea and A. The ±3.4 kJ/mol fit error in Ea corresponds to about a factor of 1.6 in A, so the computed A is low by clearly more than the measurement's uncertainty.
-- **Rate at 840 K.** The mixture lowers k(TST) to 0.70 of the s-trans-only value (the s-trans fraction). DLPNO-CCSD(T) gives 0.17 times the measured k, a free-energy gap of 12.4 kJ/mol (3.0 kcal/mol) at 840 K that now comes almost entirely from the entropy of activation (computed ΔS‡ more negative than measured by about R ln 6 ≈ 15 J mol⁻¹ K⁻¹). Likely contributors, not tested here: the harmonic (quasi-RRHO) treatment of the low-frequency modes of the TS and of the butadiene torsion at 840 K.
-- **What changes.** The earlier conclusion (s-trans butadiene only, 2026-11-20) was that DLPNO-CCSD(T) puts Ea 4.2 kJ/mol above experiment, just outside the error, with A 0.45 times the measured value. With the conformer mixture the coupled-cluster Ea agrees with experiment, and the remaining disagreement is in A (0.17 times). M06-2X/ma-def2-TZVP comes within 1.08 times the measured k only because its Ea, 13.0 kJ/mol too low, cancels the low A.
-- **Gauche fraction** (DLPNO-CCSD(T)): 1.8 % at 298 K, 26.6 % at 760 K, 30.4 % at 840 K, 33.7 % at 921 K. B3LYP gives fewer gauche (24.9 % at 840 K), because it puts gauche 2.0 kJ/mol higher.
-- **Checks.** The three gauche single points ended normally (largest DLPNO-CCSD(T) T1 0.0111). The ln k against 1/T fits are straight within 0.007 in ln k at every level. Job time: 3 single points, 05:06–05:09, right after J. Picione's machine block.
+- **Activation energy.** With the equilibrium conformer mixture as the reactant, DLPNO-CCSD(T)/ma-def2-TZVP gives Ea = 116.4 kJ/mol (27.8 kcal/mol) from the 760–921 K fit, 1.3 kJ/mol (0.3 kcal/mol) above the measured 115.1 ± 3.4 kJ/mol. From s-trans butadiene alone the same fit gives 118.6 kJ/mol (28.3 kcal/mol), 3.5 kJ/mol above. Every level drops by 2.0–2.2 kJ/mol (0.5 kcal/mol): at these temperatures about 18 % of the butadiene is gauche, which lies 12.2 kJ/mol (2.9 kcal/mol) above s-trans in H at 840 K (DLPNO-CCSD(T)), so the average reactant enthalpy is higher. M06-2X/ma-def2-TZVP is 11.5 kJ/mol (2.7 kcal/mol) below the measured value, B3LYP/ma-def2-TZVP 15.6 kJ/mol (3.7 kcal/mol) below.
+- **Gauche butadiene counted as one structure (J. Picione, 2026-12-03; SI entry 20).** Its two mirror images interconvert through the planar s-cis saddle, 2.19 kJ/mol (0.52 kcal/mol) above gauche in E in the gas phase (`opt/butadiene_planar`, 137.2i cm⁻¹), below RT at 760 K (6.32 kJ/mol), so the factor 2 for the two mirror images is no longer applied. Before this, with the factor 2 (about 30 % gauche at 840 K), the numbers were: DLPNO-CCSD(T) Ea 114.9 kJ/mol (27.5 kcal/mol), 0.2 kJ/mol (0.05 kcal/mol) below the measured value; A 0.17 times the measured one (0.17–0.19 at every level); k(840 K) 0.17 times; M06-2X/ma-def2-TZVP Ea 13.0 kJ/mol below.
+- **Pre-exponential factor.** A falls from 1.24 × 10⁷ (s-trans only, same fit) to 7.5 × 10⁶ L mol⁻¹ s⁻¹ at DLPNO-CCSD(T), 0.25 times the measured 3.0 × 10⁷ L mol⁻¹ s⁻¹ (0.24–0.27 at every level). Only the s-trans part reacts in this model, and its share falls with temperature, which lowers both the fitted Ea and A. The ±3.4 kJ/mol fit error in Ea corresponds to about a factor of 1.6 in A, so the computed A is low by clearly more than the measurement's uncertainty.
+- **Rate at 840 K.** The mixture lowers k(TST) to 0.82 of the s-trans-only value (the s-trans fraction). DLPNO-CCSD(T) gives 0.21 times the measured k, a free-energy gap of 11.0 kJ/mol (2.6 kcal/mol) at 840 K that comes almost entirely from the entropy of activation (computed ΔS‡ more negative than measured by about R ln 4 ≈ 12 J mol⁻¹ K⁻¹). Likely contributors, not tested here: the harmonic (quasi-RRHO) treatment of the low-frequency modes of the TS and of the butadiene torsion at 840 K.
+- **What changes.** The earlier conclusion (s-trans butadiene only, 2026-11-20) was that DLPNO-CCSD(T) puts Ea 4.2 kJ/mol above experiment, just outside the error, with A 0.45 times the measured value. With the conformer mixture the coupled-cluster Ea agrees with experiment within its error, and the remaining disagreement is in A (0.25 times). M06-2X/ma-def2-TZVP comes within 1.28 times the measured k only because its Ea, 11.5 kJ/mol too low, cancels the low A.
+- **Gauche fraction** (DLPNO-CCSD(T)): 0.9 % at 298 K, 15.4 % at 760 K, 17.9 % at 840 K, 20.3 % at 921 K. B3LYP gives fewer gauche (14.3 % at 840 K), because it puts gauche 2.0 kJ/mol higher.
+- **Checks.** The three gauche single points ended normally (largest DLPNO-CCSD(T) T1 0.0111). The ln k against 1/T fits are straight within 0.006 in ln k at every level. Job time: 3 single points, 05:06–05:09, right after J. Picione's machine block.
