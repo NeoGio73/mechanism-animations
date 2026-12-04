@@ -2,6 +2,10 @@
 
 Machine: AMD Ryzen 7 9800X3D (8 cores / 16 threads), 32 GB RAM.
 
+Memory upgrade (J. Picione): 64 GB RAM since 2 December 2026; 32 GB before, so every calculation up to
+and including 1 December ran with 32 GB. Windows reports 68.7 × 10⁹ bytes in the modules (64 GiB) on
+2026-12-03.
+
 | Component | Version / location | Status |
 |---|---|---|
 | ORCA | 6.1.1, `F:\ORCA\` | works |

@@ -245,8 +245,9 @@ The path animated is the eclip-side one (lower at every level and in both phases
 
 M06-2X geometry optimizations and frequencies from 2026-11-11 on use DefGrid3 (ORCA 6 default:
 DefGrid2), because meta-GGA functionals such as M06-2X are sensitive to the integration grid.
-M06-2X/ma-def2-TZVP single points stay on the default grid, as for the single points already on
-the cards.
+M06-2X/ma-def2-TZVP single points in the six final reactions use DefGrid3 as well (every one of their
+2,532 inputs; checked 2026-12-04). Only the earlier B3LYP-geometry pilot folders ran their M06-2X/ma-def2-TZVP
+single points on ORCA's default grid (DefGrid2).
 
 ### First IRC step from the TS (decided by J. Picione, 2026-11-11)
 
