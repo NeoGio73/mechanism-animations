@@ -41,7 +41,7 @@ SECTIONS = [
     ]),
     ("Diels–Alder: butadiene and ethylene", [
         ("s-trans-Butadiene", DA, "01_ts/fragments/butadiene_s-trans/butadiene_s-trans.out", ""),
-        ("gauche-Butadiene (s-cis)", DA, "01_ts/fragments/butadiene_s-cis/butadiene_s-cis.out", ""),
+        ("gauche-Butadiene", DA, "01_ts/fragments/butadiene_s-cis/butadiene_s-cis.out", ""),
         ("Planar s-cis-butadiene", DA, "01_ts/fragments/butadiene_s-cis/planar/planar.out",
          "C=C–C=C held at 0°; Note S5"),
         ("Ethylene", DA, "01_ts/fragments/ethylene/ethylene.out", ""),
@@ -158,7 +158,7 @@ def main(out_path: str) -> None:
             label = f"**{name}**" + (f" ({note})" if note else "")
             L += [label, "",
                   f"Charge {fmt_charge(d['charge'])}, multiplicity {d['mult']}; {d['solvent']}; {fq}; "
-                  f"E = {d['energy'].replace('-', '−')} Eh; {len(d['atoms'])} atoms.", "",
+                  f"E = {d['energy'].replace('-', '−')} Eh; {len(d['atoms'])} atom{'' if len(d['atoms']) == 1 else 's'}.", "",
                   "```"]
             L += [f"{el:<2s} {x:12.6f} {y:12.6f} {z:12.6f}" for el, x, y, z in d["atoms"]]
             L += ["```", ""]
